@@ -145,6 +145,7 @@ export async function POST(req: NextRequest, { params }: { params: { token: stri
       assinatura_url: urlFinal,
       ip_assinatura: ip,
       assinado_em: new Date().toISOString(),
+      token_acesso: null, // invalida o token apos assinatura
     })
     .eq('id', assinante.id)
     .neq('status', 'assinado')

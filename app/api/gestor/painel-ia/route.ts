@@ -37,6 +37,9 @@ export async function POST(req: NextRequest) {
 
   const { mensagem } = await req.json()
   if (!mensagem?.trim()) return NextResponse.json({ error: 'Mensagem vazia' }, { status: 400 })
+  if (typeof mensagem !== 'string' || mensagem.length > 2000) {
+    return NextResponse.json({ error: 'Mensagem muito longa (máx 2000 caracteres).' }, { status: 400 })
+  }
 
   // Busca historico recente (ultimas 20 mensagens)
   const { data: historico } = await (admin as any).from('gestor_chat_ia')
@@ -58,7 +61,8 @@ export async function POST(req: NextRequest) {
     system: SYSTEM_PROMPT,
     messages: [
       ...mensagensAnteriores,
-      { role: 'user', content: mensagem },
+      // Prefixo separa dado do usuario de instrucoes do sistema — dificulta prompt injection
+      { role: 'user', content: `[MENSAGEM DO GESTOR]\n${mensagem}\n[FIM DA MENSAGEM]` },
     ],
   })
 
