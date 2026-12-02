@@ -1,6 +1,6 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
-import { createServiceRoleClient } from '@/lib/supabase-server'
+import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { gerarPDFContrato } from '@/lib/contrato-pdf'
 import { getSiteConfig } from '@/lib/site-config'
 import { audit, getIp } from '@/lib/audit'
@@ -8,6 +8,10 @@ import { audit, getIp } from '@/lib/audit'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
+
   const { searchParams } = new URL(req.url)
   const wpp = searchParams.get('wpp')
   if (!wpp) return NextResponse.json(null)

@@ -1,6 +1,7 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { validateImageMagicBytes } from '@/lib/upload-validate'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +26,10 @@ export async function POST(req: NextRequest) {
 
   const arrayBuffer = await file.arrayBuffer()
   const buffer = Buffer.from(arrayBuffer)
+
+  if (!validateImageMagicBytes(buffer)) {
+    return NextResponse.json({ error: 'Arquivo inválido. Envie uma imagem JPEG ou PNG.' }, { status: 400 })
+  }
 
   const { error } = await adminClient.storage.from(bucket).upload(path, buffer, {
     upsert: true,
