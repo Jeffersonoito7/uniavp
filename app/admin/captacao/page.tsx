@@ -13,9 +13,11 @@ export default async function CaptacaoPage() {
  if (!user) redirect('/entrar?p=adm')
 
  const adminClient = createServiceRoleClient()
- const { data: adminRecord } = await adminClient.from('admins')
- .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- if (!adminRecord) redirect('/entrar?p=adm')
+ const [{ data: adminRecord }, { data: superRecord }] = await Promise.all([
+   adminClient.from('admins').select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
+   adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
+ ])
+ if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
 
  const { data: gestores } = await adminClient.from('gestores')
  .select('id, nome, whatsapp').eq('ativo', true).order('nome')
@@ -25,7 +27,7 @@ export default async function CaptacaoPage() {
  const siteConfig = await getSiteConfig(host)
  const baseUrl = siteConfig.dominioCustomizado
  ? `https://${siteConfig.dominioCustomizado}`
- : await getAppUrl(adminRecord.tenant_id)
+ : await getAppUrl(adminRecord?.tenant_id ?? null)
 
  return (
     <>
