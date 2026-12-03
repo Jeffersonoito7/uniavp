@@ -78,7 +78,8 @@ export default function RedefinirSenhaForm({ logoUrl, siteNome }: { logoUrl: str
  setMsgErro('expirado')
  setEstado('erro')
  } else {
- setEstado('verificando_identidade')
+ // Link de e-mail já prova identidade — vai direto ao formulário
+ setEstado('formulario')
  }
  })
  return

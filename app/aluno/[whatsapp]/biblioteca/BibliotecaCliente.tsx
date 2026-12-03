@@ -273,13 +273,24 @@ export default function BibliotecaCliente({ items, whatsapp }: { items: Item[]; 
  </p>
  {ativo.autor && <p style={{ color: '#6b7280', fontSize: 11, margin: 0 }}>{ativo.autor}</p>}
  </div>
+ <div style={{ display: 'flex', gap: 8, flexShrink: 0, marginLeft: 12 }}>
+ {ativo.tipo !== 'youtube' && (
+ <a href={ativo.url} download target="_blank" rel="noreferrer" style={{
+ background: 'rgba(167,139,250,0.15)', border: '1px solid rgba(167,139,250,0.3)',
+ borderRadius: 6, padding: '5px 12px', color: '#a78bfa', fontSize: 12,
+ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 5,
+ }}>
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+ Baixar
+ </a>
+ )}
  <button onClick={() => setAtivo(null)} style={{
  background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: 6,
  padding: '5px 12px', color: '#9ca3af', cursor: 'pointer', fontSize: 12,
- flexShrink: 0, marginLeft: 12,
  }}>
  Fechar
  </button>
+ </div>
  </div>
  <Player item={ativo} />
  </div>

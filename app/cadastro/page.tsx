@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { createBrowserClient } from '@supabase/ssr'
 import SiteLogoHeader from '@/app/components/SiteLogoHeader'
 import PhoneInput from '@/app/components/PhoneInput'
 
@@ -70,8 +71,18 @@ export default function CadastroPage() {
  })
  const data = await res.json()
  if (data.aluno) {
- setSucesso('Conta criada com sucesso!')
- setTimeout(() => router.push('/login'), 1500)
+ setSucesso('Conta criada! Entrando...')
+ // Faz login automatico para nao precisar digitar tudo de novo
+ const supabase = createBrowserClient(
+   process.env.NEXT_PUBLIC_SUPABASE_URL!,
+   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+ )
+ const { error: loginErr } = await supabase.auth.signInWithPassword({
+   email: form.email,
+   password: form.senha,
+ })
+ const destino = loginErr ? '/login' : `/aluno/${data.aluno.whatsapp}`
+ router.push(destino)
  } else {
  setErro(data.erro ?? data.error ?? 'Erro ao criar conta.')
  }
