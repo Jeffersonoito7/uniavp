@@ -1,6 +1,7 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,9 +11,8 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { progresso_id, espera_horas } = await req.json()
   if (!progresso_id) return NextResponse.json({ error: 'progresso_id obrigatório' }, { status: 400 })
@@ -34,9 +34,8 @@ export async function GET(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { data: pendentes } = await adminClient.from('progresso')
     .select('id, aluno_id, aula_id, percentual, aprovado, tentativa_numero, created_at, aluno:alunos(nome, whatsapp, gestor_nome), aula:aulas(titulo, quiz_aprovacao_minima, liberacao_modo, modulo:modulos(titulo))')

@@ -1,6 +1,7 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,8 +10,8 @@ async function getAdmin() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null
   const admin = createServiceRoleClient()
-  const { data } = await admin.from('admins').select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  return data ? { user, admin, tenantId: data.tenant_id } : null
+  const ctx = await getAdminContext(user.id, admin)
+  return ctx ? { user, admin, tenantId: ctx.tenantId } : null
 }
 
 export async function GET() {

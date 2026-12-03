@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,16 +12,15 @@ export async function GET(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { searchParams } = new URL(req.url)
   const whatsapp = searchParams.get('whatsapp')?.replace(/\D/g, '')
   if (!whatsapp) return NextResponse.json({ error: 'whatsapp obrigatório' }, { status: 400 })
 
   let q = adminClient.from('alunos').select('id, nome, whatsapp, tenant_id').eq('whatsapp', whatsapp)
-  if (adminRecord.tenant_id) q = q.eq('tenant_id', adminRecord.tenant_id)
+  if (ctx.tenantId) q = q.eq('tenant_id', ctx.tenantId)
   const { data: aluno } = await q.maybeSingle()
   if (!aluno) return NextResponse.json({ error: 'Aluno não encontrado' }, { status: 404 })
 

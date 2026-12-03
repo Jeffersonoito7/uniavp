@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,15 +11,14 @@ export async function GET(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   // Busca alunos do tenant para garantir isolamento correto (filtro em join não é confiável)
   let alunoIds: string[] = []
-  if (adminRecord.tenant_id) {
+  if (ctx.tenantId) {
     const { data: alunos } = await adminClient.from('alunos')
-      .select('id').eq('tenant_id', adminRecord.tenant_id)
+      .select('id').eq('tenant_id', ctx.tenantId)
     alunoIds = (alunos ?? []).map(a => a.id)
     if (alunoIds.length === 0) return NextResponse.json({ aguardando: [] })
   }
@@ -68,19 +68,18 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { progresso_id } = await req.json()
   if (!progresso_id) return NextResponse.json({ error: 'progresso_id obrigatório' }, { status: 400 })
 
   // Verifica se o progresso pertence a um aluno do tenant do admin (isolamento cross-tenant)
-  if (adminRecord.tenant_id) {
+  if (ctx.tenantId) {
     const { data: prog } = await adminClient.from('progresso')
       .select('aluno_id, aluno:alunos(tenant_id)').eq('id', progresso_id).maybeSingle()
     const tenantDoAluno = (prog?.aluno as any)?.tenant_id
-    if (!tenantDoAluno || tenantDoAluno !== adminRecord.tenant_id)
+    if (!tenantDoAluno || tenantDoAluno !== ctx.tenantId)
       return NextResponse.json({ error: 'Sem permissão para liberar este progresso' }, { status: 403 })
   }
 

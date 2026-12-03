@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,9 +10,8 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: me } = await adminClient.from('admins')
-    .select('id, role, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!me) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { nome, email, senha } = await req.json()
   if (!nome || !email || !senha || senha.length < 6)
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
 
     // Inserir na tabela admins herdando o tenant do admin que criou
     const { data: novo, error: dbErr } = await adminClient.from('admins')
-      .insert({ user_id: authUser.user!.id, nome, email, ativo: true, role: 'admin', tenant_id: me.tenant_id ?? null })
+      .insert({ user_id: authUser.user!.id, nome, email, ativo: true, role: 'admin', tenant_id: ctx.tenantId ?? null })
       .select('id, nome, email, role, ativo, created_at').single()
     if (dbErr) {
       await adminClient.auth.admin.deleteUser(authUser.user!.id).catch(() => {})
@@ -46,9 +46,8 @@ export async function DELETE(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: me } = await adminClient.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!me) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { id } = await req.json()
   if (!id) return NextResponse.json({ error: 'id obrigatório' }, { status: 400 })
@@ -78,9 +77,8 @@ export async function PUT(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: me } = await adminClient.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!me) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { id, ativo, nova_senha } = await req.json()
   if (!id) return NextResponse.json({ error: 'id obrigatório' }, { status: 400 })

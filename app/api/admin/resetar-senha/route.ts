@@ -1,6 +1,7 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,9 +11,8 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const { user_id, nova_senha } = await req.json()
   if (!user_id || !nova_senha || nova_senha.length < 6)
@@ -21,10 +21,10 @@ export async function POST(req: NextRequest) {
   try {
     // Verifica se o user_id pertence a um aluno ou gestor do tenant do admin
     // Impede que admin de tenant A resete senha de usuários de outros tenants
-    if (adminRecord.tenant_id) {
+    if (ctx.tenantId) {
       const [{ data: alunoDoTenant }, { data: gestorDoTenant }] = await Promise.all([
-        adminClient.from('alunos').select('id').eq('user_id', user_id).eq('tenant_id', adminRecord.tenant_id).maybeSingle(),
-        adminClient.from('gestores').select('id').eq('user_id', user_id).eq('tenant_id', adminRecord.tenant_id).maybeSingle(),
+        adminClient.from('alunos').select('id').eq('user_id', user_id).eq('tenant_id', ctx.tenantId).maybeSingle(),
+        adminClient.from('gestores').select('id').eq('user_id', user_id).eq('tenant_id', ctx.tenantId).maybeSingle(),
       ])
       if (!alunoDoTenant && !gestorDoTenant)
         return NextResponse.json({ error: 'Sem permissão para redefinir a senha deste usuário' }, { status: 403 })
