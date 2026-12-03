@@ -48,7 +48,7 @@ function Player({ item }: { item: Item }) {
  )
  }
  return (
- <audio controls autoPlay style={{ width: '100%', borderRadius: 8, height: 40 }}>
+ <audio controls style={{ width: '100%', borderRadius: 8, height: 40 }}>
  <source src={item.url} />
  </audio>
  )
