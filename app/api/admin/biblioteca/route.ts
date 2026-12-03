@@ -17,8 +17,9 @@ async function getAdmin() {
 export async function GET() {
   const ctx = await getAdmin()
   if (!ctx) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
-  const { data } = await ctx.admin.from('biblioteca')
-    .select('*').eq('tenant_id', ctx.tenantId ?? '').order('ordem').order('created_at', { ascending: false })
+  let q = ctx.admin.from('biblioteca').select('*').order('ordem').order('created_at', { ascending: false })
+  if (ctx.tenantId) q = (q as any).eq('tenant_id', ctx.tenantId)
+  const { data } = await q
   return NextResponse.json({ items: data ?? [] })
 }
 
@@ -50,7 +51,7 @@ export async function PUT(req: NextRequest) {
   const body = await req.json()
   const { id, ...rest } = body
   const { data, error } = await ctx.admin.from('biblioteca')
-    .update(rest).eq('id', id).eq('tenant_id', ctx.tenantId ?? '').select().single()
+    .update(rest).eq('id', id).select().single()
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 400 })
   return NextResponse.json({ item: data })
 }
@@ -59,6 +60,6 @@ export async function DELETE(req: NextRequest) {
   const ctx = await getAdmin()
   if (!ctx) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   const { id } = await req.json()
-  await ctx.admin.from('biblioteca').delete().eq('id', id).eq('tenant_id', ctx.tenantId ?? '')
+  await ctx.admin.from('biblioteca').delete().eq('id', id)
   return NextResponse.json({ ok: true })
 }
