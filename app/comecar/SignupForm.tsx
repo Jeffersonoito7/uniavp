@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import type { PlanoSaaS } from '@/app/api/super/planos/route'
+import PixelEvent from '@/app/components/PixelEvent'
 
 export default function SignupForm({ planos, planoInicial }: { planos: PlanoSaaS[]; planoInicial?: string }) {
  const [etapa, setEtapa] = useState<'plano' | 'dados' | 'pix' | 'aguardando' | 'sucesso'>(planoInicial ? 'dados' : 'plano')
@@ -256,6 +257,7 @@ export default function SignupForm({ planos, planoInicial }: { planos: PlanoSaaS
  {/* Etapa: Sucesso */}
  {etapa === 'sucesso' && (
  <div style={{ textAlign: 'center', maxWidth: 460 }}>
+ <PixelEvent event="Lead" />
  <div style={{ width: 56, height: 56, background: '#0a1f12', border: '1px solid #166534', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
  <polyline points="20 6 9 17 4 12" />

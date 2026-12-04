@@ -22,6 +22,8 @@ export type SiteConfig = {
   dominioCustomizado: string
   planosAtivo: boolean
   isDominioMaster: boolean
+  metaPixelId: string
+  googleTagId: string
 }
 
 import { DOMINIO_MASTER } from './constants'
@@ -45,6 +47,8 @@ const CONFIG_MASTER: SiteConfig = {
   dominioCustomizado: '',
   planosAtivo: false,
   isDominioMaster: true,
+  metaPixelId: '',
+  googleTagId: '',
 }
 
 export async function getSiteConfig(host?: string): Promise<SiteConfig> {
@@ -69,6 +73,7 @@ export async function getSiteConfig(host?: string): Promise<SiteConfig> {
       'site_cor_primaria', 'site_cor_secundaria',
       'cor_fundo', 'cor_card', 'cor_borda', 'cor_texto', 'cor_sidebar',
       'whatsapp_suporte', 'dominio_customizado', 'planos_ativo',
+      'meta_pixel_id', 'google_tag_id',
     ])
 
   const map: Record<string, string> = {}
@@ -95,6 +100,8 @@ export async function getSiteConfig(host?: string): Promise<SiteConfig> {
     dominioCustomizado: map['dominio_customizado'] || '',
     planosAtivo: map['planos_ativo'] === 'true',
     isDominioMaster: false,
+    metaPixelId: map['meta_pixel_id'] || '',
+    googleTagId: map['google_tag_id'] || '',
   }
 
   configCache.set(domain, { config, ts: Date.now() })

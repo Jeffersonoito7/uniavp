@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { QrCode, CheckCircle, CreditCard, Zap, ExternalLink } from 'lucide-react'
+import PixelEvent from '@/app/components/PixelEvent'
 import { useRouter } from 'next/navigation'
 
 type Pagamento = {
@@ -41,7 +42,12 @@ export default function AssinarProPage() {
  try {
  const r = await fetch('/api/consultor/assinar-pro')
  const d = await r.json()
- if (d.jaEhPro) { clearInterval(id); router.push('/gestor') }
+ if (d.jaEhPro) {
+        clearInterval(id)
+        if ((window as any).fbq) (window as any).fbq('track', 'Purchase', { value: info?.valorPlano ?? 0, currency: 'BRL' })
+        if ((window as any).dataLayer) (window as any).dataLayer.push({ event: 'conversion_purchase', value: info?.valorPlano ?? 0, currency: 'BRL' })
+        router.push('/gestor')
+      }
  } catch { /**/ }
  }, 5000)
  return () => clearInterval(id)
