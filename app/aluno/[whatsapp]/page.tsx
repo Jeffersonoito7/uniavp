@@ -362,17 +362,14 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 60px', display: 'flex', gap: 32, alignItems: 'flex-start' }}>
 
-   {/* Sidebar esquerda — oculta em mobile via CSS */}
-   <style>{`@media (max-width: 860px) { .aluno-sidebar { display: none !important; } }`}</style>
-   <div className="aluno-sidebar">
-     <AlunoSidebar
-       whatsapp={params.whatsapp}
-       siteNome={siteConfig.nome}
-       logoUrl={siteConfig.logoUrl ?? null}
-       corPrimaria={siteConfig.corPrimaria}
-       mostrarCarteira={mostrarCarteira}
-     />
-   </div>
+   {/* Sidebar esquerda (desktop) + hamburguer gaveta (mobile) */}
+   <AlunoSidebar
+     whatsapp={params.whatsapp}
+     siteNome={siteConfig.nome}
+     logoUrl={siteConfig.logoUrl ?? null}
+     corPrimaria={siteConfig.corPrimaria}
+     mostrarCarteira={mostrarCarteira}
+   />
 
    {/* Conteudo principal */}
    <div style={{ flex: 1, minWidth: 0 }}>
