@@ -1,4 +1,4 @@
-import { Flame, MessageSquare, ShoppingBag, UserCircle, CreditCard } from 'lucide-react'
+import { Flame } from 'lucide-react'
 
 type Nivel = { nome: string; prox: number | null; atual: number; min: number; max: number }
 
@@ -92,25 +92,6 @@ export default function AlunoStats({
         </div>
       </div>
 
-      {/* Atalhos mobile */}
-      <div className="hide-desktop" style={{ display: 'flex', gap: 8, marginBottom: 24, overflowX: 'auto', paddingBottom: 4 }}>
-        {([
-          { href: `/aluno/${whatsapp}/forum`, label: 'Fórum', Icon: MessageSquare },
-          { href: `/aluno/${whatsapp}/loja`, label: 'Loja', Icon: ShoppingBag },
-          { href: `/aluno/${whatsapp}/perfil`, label: 'Perfil', Icon: UserCircle },
-          ...(mostrarCarteira ? [{ href: `/aluno/${whatsapp}/carteira`, label: 'Carteira', Icon: CreditCard }] : []),
-        ] as { href: string; label: string; Icon: React.ElementType }[]).map(l => (
-          <a key={l.href} href={l.href} style={{
-            color: 'var(--avp-text)', fontSize: 12, textDecoration: 'none', fontWeight: 600,
-            padding: '8px 14px', borderRadius: 10, background: 'var(--avp-card)',
-            border: '1px solid var(--avp-border)', display: 'flex', alignItems: 'center',
-            gap: 6, whiteSpace: 'nowrap', flexShrink: 0,
-          }}>
-            <l.Icon size={13} style={{ opacity: 0.7 }} />
-            {l.label}
-          </a>
-        ))}
-      </div>
     </>
   )
 }
