@@ -18,10 +18,16 @@ export default async function UpgradePage() {
  // Se já é PRO ativo, redireciona direto
  const { data: gestorAtivo } = await adminClient.from('gestores')
  .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- if (gestorAtivo) redirect('/pro')
+ if (gestorAtivo) redirect('/gestor')
 
  const host = (await headers()).get('host') ?? ''
  const config = await getSiteConfig(host)
+ const cor = config.corPrimaria || '#4f46e5'
+ const hex = cor.replace('#', '')
+ const r = parseInt(hex.slice(0, 2), 16)
+ const g = parseInt(hex.slice(2, 4), 16)
+ const b = parseInt(hex.slice(4, 6), 16)
+ const rgba = (a: number) => `rgba(${r},${g},${b},${a})`
  const nomeSite = config.nome || 'Universidade'
  const nomeFree = `${nomeSite} FREE`
  const nomePro = `${nomeSite} PRO`
@@ -68,16 +74,16 @@ export default async function UpgradePage() {
 
  {/* Hero */}
  <div style={{ textAlign: 'center', marginBottom: 40 }}>
- <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(79,70,229,0.12)', border: '1px solid rgba(79,70,229,0.25)', borderRadius: 100, padding: '6px 18px', fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 20 }}>
+ <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(0.12)', border: '1px solid rgba(0.25)', borderRadius: 100, padding: '6px 18px', fontSize: 12, fontWeight: 700, color: cor, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 20 }}>
  {nomePro}
  </div>
  <h1 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.6rem)', fontWeight: 700, lineHeight: 1.2, marginBottom: 16 }}>
  Você chegou ao limite do<br />
- <span style={{ color: '#818cf8' }}>{nomeFree}</span>
+ <span style={{ color: cor }}>{nomeFree}</span>
  </h1>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 16, lineHeight: 1.7, maxWidth: 480, margin: '0 auto' }}>
  No <strong style={{ color: 'var(--avp-text)' }}>{nomeFree}</strong> você acessa módulos limitados.
- Faça upgrade para o <strong style={{ color: '#818cf8' }}>{nomePro}</strong> e desbloqueie tudo — sem limites.
+ Faça upgrade para o <strong style={{ color: cor }}>{nomePro}</strong> e desbloqueie tudo — sem limites.
  </p>
  </div>
 
@@ -97,15 +103,15 @@ export default async function UpgradePage() {
  ))}
  </div>
  {/* Pro */}
- <div style={{ background: 'rgba(79,70,229,0.08)', border: '2px solid rgba(79,70,229,0.35)', borderRadius: 16, padding: '32px 24px 24px', position: 'relative', overflow: 'visible' }}>
- <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translate(-50%, -50%)', background: '#4f46e5', borderRadius: 100, padding: '4px 16px', fontSize: 11, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap' }}>
+ <div style={{ background: 'rgba(0.08)', border: '2px solid rgba(0.35)', borderRadius: 16, padding: '32px 24px 24px', position: 'relative', overflow: 'visible' }}>
+ <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translate(-50%, -50%)', background: cor, borderRadius: 100, padding: '4px 16px', fontSize: 11, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap' }}>
  RECOMENDADO
  </div>
- <p style={{ fontSize: 11, fontWeight: 700, color: '#818cf8', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>{nomePro}</p>
- <p style={{ fontSize: 28, fontWeight: 900, marginBottom: 16, color: '#818cf8' }}>Mensal</p>
+ <p style={{ fontSize: 11, fontWeight: 700, color: cor, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>{nomePro}</p>
+ <p style={{ fontSize: 28, fontWeight: 900, marginBottom: 16, color: cor }}>Mensal</p>
  {proItems.map(item => (
- <p key={item} style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 7, color: '#c4b5fd', marginBottom: 6 }}>
- <Check size={13} style={{ color: '#818cf8', flexShrink: 0 }} />
+ <p key={item} style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 7, color: rgba(0.7), marginBottom: 6 }}>
+ <Check size={13} style={{ color: cor, flexShrink: 0 }} />
  {item}
  </p>
  ))}
@@ -121,8 +127,8 @@ export default async function UpgradePage() {
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
  {beneficios.map(({ Icon, titulo, desc }) => (
  <div key={titulo} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
- <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(79,70,229,0.1)', border: '1px solid rgba(79,70,229,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
- <Icon size={16} style={{ color: '#818cf8' }} />
+ <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(0.1)', border: '1px solid rgba(0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+ <Icon size={16} style={{ color: cor }} />
  </div>
  <div>
  <p style={{ fontWeight: 700, fontSize: 14, marginBottom: 2 }}>{titulo}</p>
