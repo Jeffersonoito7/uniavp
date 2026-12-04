@@ -43,9 +43,9 @@ export default function HeroBanner({
       marginBottom: 24,
       overflow: 'hidden',
       position: 'relative',
-      background: `linear-gradient(135deg, ${rgba(0.22)} 0%, ${rgba(0.08)} 60%, rgba(${r},${g},${b},0.03) 100%)`,
-      border: `1px solid ${rgba(0.35)}`,
-      boxShadow: `0 8px 40px ${rgba(0.18)}, inset 0 1px 0 rgba(255,255,255,0.06)`,
+      background: `linear-gradient(135deg, ${corPrimaria} 0%, ${corSecundaria} 100%)`,
+      border: 'none',
+      boxShadow: `0 12px 48px ${rgba(0.45)}`,
       minHeight: 180,
       display: 'flex',
       flexDirection: 'column',
@@ -54,7 +54,7 @@ export default function HeroBanner({
       {/* Linha de accent no topo */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-        background: `linear-gradient(90deg, ${corPrimaria}, ${corSecundaria})`,
+        background: 'rgba(255,255,255,0.3)',
       }} />
 
       {/* Orbs decorativos */}
@@ -64,13 +64,13 @@ export default function HeroBanner({
       <div style={{ padding: '24px 28px 20px', position: 'relative', zIndex: 1, display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         {/* Texto de boas-vindas */}
         <div style={{ flex: 1, minWidth: 220 }}>
-          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: corPrimaria, marginBottom: 6, opacity: 0.9 }}>
+          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', marginBottom: 6 }}>
             {siteNome}
           </p>
-          <h1 style={{ fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.5px', margin: '0 0 8px', color: 'var(--avp-text)' }}>
-            Olá, <span style={{ color: corPrimaria }}>{firstName}</span>!
+          <h1 style={{ fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.5px', margin: '0 0 8px', color: '#ffffff' }}>
+            Olá, <span style={{ color: 'rgba(255,255,255,0.9)' }}>{firstName}</span>!
           </h1>
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, margin: 0 }}>
+          <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, margin: 0 }}>
             {progressoGeral < 100
               ? `Continue sua jornada. ${aulasConcluidas} de ${totalAulas} aulas concluídas.`
               : 'Parabéns! Você concluiu toda a formação.'}

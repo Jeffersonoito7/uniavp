@@ -19,6 +19,7 @@ import SetupInicial from '@/app/components/SetupInicial'
 import CpfAlertPopup from '@/app/components/CpfAlertPopup'
 import { verificarContratoObrigatorio } from '@/lib/contrato-obrigatorio'
 import AlunoHeader from './AlunoHeader'
+import AlunoSidebar from './AlunoSidebar'
 import AlunoStats from './AlunoStats'
 import HeroBanner from './HeroBanner'
 import ModulosGrid from './ModulosGrid'
@@ -359,7 +360,22 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  <AlunoHeader whatsapp={params.whatsapp} aluno={aluno} siteConfig={siteConfig} />
 
- <div style={{ maxWidth: 1140, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 60px' }}>
+ <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 60px', display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+
+   {/* Sidebar esquerda — oculta em mobile via CSS */}
+   <style>{`@media (max-width: 860px) { .aluno-sidebar { display: none !important; } }`}</style>
+   <div className="aluno-sidebar">
+     <AlunoSidebar
+       whatsapp={params.whatsapp}
+       siteNome={siteConfig.nome}
+       logoUrl={siteConfig.logoUrl ?? null}
+       corPrimaria={siteConfig.corPrimaria}
+       mostrarCarteira={mostrarCarteira}
+     />
+   </div>
+
+   {/* Conteudo principal */}
+   <div style={{ flex: 1, minWidth: 0 }}>
 
  {/* ── HERO BANNER ── */}
  <HeroBanner
@@ -561,8 +577,9 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <AulasDoModulo moduloAtivo={moduloAtivo} whatsapp={params.whatsapp} />
  )}
 
- </div>
- </div>
+   </div>{/* fim conteudo principal */}
+   </div>{/* fim flex container (sidebar + main) */}
+ </div>{/* fim wrapper minHeight */}
 
  <RankingWidget meuId={aluno.id} />
 
