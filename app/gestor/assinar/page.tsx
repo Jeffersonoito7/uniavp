@@ -101,7 +101,7 @@ export default function AssinarPage() {
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13 }}>
  Após o trial, o plano é R${(info?.valorPlano ?? 97).toFixed(2).replace('.', ',')}/mês.
  </p>
- <a href="/pro" className="btn btn-green" style={{ textDecoration: 'none', marginTop: 16 }}>
+ <a href="/gestor" className="btn btn-green" style={{ textDecoration: 'none', marginTop: 16 }}>
  Acessar painel
  </a>
  </div>
@@ -116,7 +116,7 @@ export default function AssinarPage() {
  Válido até {new Date(info.planoVencimento).toLocaleDateString('pt-BR')}
  </p>
  )}
- <a href="/pro" className="btn btn-green" style={{ textDecoration: 'none', marginTop: 16 }}>
+ <a href="/gestor" className="btn btn-green" style={{ textDecoration: 'none', marginTop: 16 }}>
  Acessar painel
  </a>
  </div>

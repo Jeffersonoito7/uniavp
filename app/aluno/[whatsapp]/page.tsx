@@ -173,7 +173,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
      }
    }
  }
- if (gestorAtivo && !isAdminPreview) redirect('/pro')
+ if (gestorAtivo && !isAdminPreview) redirect('/gestor')
 
  const { data: limiteRow } = await adminClient.from('configuracoes')
  .select('valor').eq('chave', 'free_max_modulos').maybeSingle()

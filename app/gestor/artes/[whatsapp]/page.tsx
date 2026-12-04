@@ -33,7 +33,7 @@ export default async function GestorArtesPage({ params }: { params: { whatsapp: 
  return (
  <div style={{ minHeight: '100vh', background: 'var(--avp-black)', color: 'var(--avp-text)', fontFamily: 'Inter, sans-serif' }}>
  <header style={{ background: 'var(--avp-card)', borderBottom: '1px solid var(--avp-border)', padding: '0 24px', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
- <Link href="/pro" style={{ color: 'var(--avp-text-dim)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
+ <Link href="/gestor" style={{ color: 'var(--avp-text-dim)', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
  ← Voltar ao painel
  </Link>
  <div style={{ textAlign: 'center' }}>

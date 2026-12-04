@@ -107,7 +107,7 @@ export default function AssinarProPage() {
  <div style={{ background: 'rgba(2,161,83,0.1)', border: '1px solid #02A153', borderRadius: 14, padding: '24px', textAlign: 'center' }}>
  <CheckCircle size={40} style={{ color: '#22c55e', margin: '0 auto 8px', display: 'block' }} />
  <p style={{ fontWeight: 800, fontSize: 18, color: '#22c55e', marginBottom: 8 }}>Você já é {nomePro}!</p>
- <a href="/pro" style={{ display: 'inline-block', background: '#22c55e', color: '#fff', borderRadius: 10, padding: '12px 28px', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+ <a href="/gestor" style={{ display: 'inline-block', background: '#22c55e', color: '#fff', borderRadius: 10, padding: '12px 28px', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
  → Acessar painel PRO
  </a>
  </div>
