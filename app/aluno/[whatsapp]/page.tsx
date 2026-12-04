@@ -9,7 +9,6 @@ import CertificadoWrapper from '@/app/components/CertificadoWrapper'
 import CarteiraAutoShow from '@/app/components/CarteiraAutoShow'
 import SupportChat from '@/app/components/SupportChat'
 import RankingWidget from '@/app/components/RankingWidget'
-import RetomarPopup from '@/app/components/RetomarPopup'
 import IndicacaoCard from '@/app/components/IndicacaoCard'
 import MeusCertificados from './MeusCertificados'
 import IndicadorPopup from '@/app/components/IndicadorPopup'
@@ -337,18 +336,6 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <SupportChat painel="Consultor" />
  {!aluno.indicador_id && !aluno.gestor_whatsapp && !isAdminPreview && (
  <IndicadorPopup entityId={aluno.id} entityWhatsapp={aluno.whatsapp} tipo="aluno" />
- )}
- {aulaAtual && !moduloSelecionadoId && (
- <RetomarPopup
- whatsapp={aluno.whatsapp}
- aulaId={aulaAtual.aula_id}
- aulaId_titulo={aulaAtual.aula_titulo}
- moduloTitulo={aulaAtual.modulo_titulo}
- descricao={aulaAtual.aula_descricao}
- thumbUrl={aulaAtual.capa_url || (aulaAtual.youtube_video_id ? `https://img.youtube.com/vi/${aulaAtual.youtube_video_id}/mqdefault.jpg` : null)}
- totalModulos={modulos.length}
- totalAulas={trilha.length}
- />
  )}
  {isAdminPreview && (
  <div style={{ background: '#f59e0b', color: '#000', padding: '8px 20px', fontSize: 13, fontWeight: 700, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
