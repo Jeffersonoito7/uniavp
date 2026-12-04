@@ -9,10 +9,12 @@ export default async function BibliotecaPage({ params }: { params: { whatsapp: s
  if (!user) redirect('/entrar?p=free')
 
  const admin = createServiceRoleClient()
- const { data: aluno } = await admin.from('alunos')
- .select('id, nome, whatsapp, status, tenant_id')
- .eq('user_id', user.id).maybeSingle()
- if (!aluno) redirect('/entrar?p=free')
+ // busca por whatsapp da URL primeiro; fallback por user_id para consistencia
+ let { data: aluno } = await admin.from('alunos')
+ .select('id, nome, whatsapp, status, tenant_id, user_id')
+ .eq('whatsapp', params.whatsapp).maybeSingle()
+ // seguranca: confirma que o aluno logado e dono desse whatsapp
+ if (!aluno || aluno.user_id !== user.id) redirect('/entrar?p=free')
  if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/biblioteca`)
 
  const { data: items } = await admin.from('biblioteca')

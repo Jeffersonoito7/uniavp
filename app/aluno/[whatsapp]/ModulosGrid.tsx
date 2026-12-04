@@ -5,9 +5,15 @@ type Props = {
  modulos: ModuloComAulas[]
  whatsapp: string
  capaDefault: string | null
+ corPrimaria?: string
 }
 
-export default function ModulosGrid({ modulos, whatsapp, capaDefault }: Props) {
+export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimaria = '#4f46e5' }: Props) {
+ const hex = corPrimaria.replace('#', '')
+ const r = parseInt(hex.slice(0, 2), 16)
+ const g = parseInt(hex.slice(2, 4), 16)
+ const b = parseInt(hex.slice(4, 6), 16)
+ const rgba = (a: number) => `rgba(${r},${g},${b},${a})`
  if (modulos.length === 0) {
  return (
  <div style={{ textAlign: 'center', padding: 80, color: 'var(--avp-text-dim)', background: 'var(--avp-card)', borderRadius: 20, border: '1px solid var(--avp-border)', boxShadow: '0 4px 24px rgba(0,0,0,0.2)' }}>
@@ -40,7 +46,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault }: Props) {
  : todasConcluidas
  ? 'rgba(34,197,94,0.4)'
  : temDisponivel
- ? 'rgba(79,70,229,0.25)'
+ ? rgba(0.25)
  : 'var(--avp-border)'
 
  const cardStyle = {
@@ -54,7 +60,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault }: Props) {
  color: 'inherit',
  boxShadow: todasConcluidas
  ? '0 4px 24px rgba(34,197,94,0.12), inset 0 1px 0 rgba(255,255,255,0.04)'
- : '0 4px 20px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04)',
+ : `0 4px 20px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04)`,
  }
 
  const conteudo = (
@@ -105,7 +111,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault }: Props) {
  {!eProExclusivo && (
  <div>
  <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: 100, height: 5, overflow: 'hidden' }}>
- <div style={{ width: `${pct}%`, height: '100%', background: todasConcluidas ? 'linear-gradient(90deg, #22c55e, #4ade80)' : 'linear-gradient(90deg, #4f46e5, #818cf8)', borderRadius: 100, boxShadow: todasConcluidas ? '0 0 6px rgba(74,222,128,0.5)' : '0 0 6px rgba(129,140,248,0.5)', transition: 'width 0.5s ease' }} />
+ <div style={{ width: `${pct}%`, height: '100%', background: todasConcluidas ? 'linear-gradient(90deg, #22c55e, #4ade80)' : `linear-gradient(90deg, ${corPrimaria}, ${rgba(0.7)})`, borderRadius: 100, boxShadow: todasConcluidas ? '0 0 6px rgba(74,222,128,0.5)' : `0 0 6px ${rgba(0.5)}`, transition: 'width 0.5s ease' }} />
  </div>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', marginTop: 5 }}>{pct}% concluído</p>
  </div>
@@ -117,14 +123,14 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault }: Props) {
  background: todasConcluidas
  ? 'linear-gradient(135deg, #16a34a, #22c55e)'
  : temDisponivel
- ? 'linear-gradient(135deg, #4338ca, #4f46e5)'
+ ? `linear-gradient(135deg, ${corPrimaria}, ${rgba(0.75)})`
  : 'var(--avp-border)',
  color: (todasConcluidas || temDisponivel) ? '#fff' : 'var(--avp-text-dim)',
  marginTop: 'auto',
  boxShadow: todasConcluidas
  ? '0 4px 16px rgba(34,197,94,0.3)'
  : temDisponivel
- ? '0 4px 16px rgba(79,70,229,0.3)'
+ ? `0 4px 16px ${rgba(0.3)}`
  : 'none',
  }}>
  {todasConcluidas ? ' Rever módulo' : temDisponivel ? ' Acessar' : 'Bloqueado'}

@@ -553,6 +553,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  modulos={modulos}
  whatsapp={params.whatsapp}
  capaDefault={certMap['modulo_capa_padrao'] || null}
+ corPrimaria={siteConfig.corPrimaria}
  />
  )}
 
