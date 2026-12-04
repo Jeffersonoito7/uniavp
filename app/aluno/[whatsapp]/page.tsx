@@ -20,6 +20,7 @@ import CpfAlertPopup from '@/app/components/CpfAlertPopup'
 import { verificarContratoObrigatorio } from '@/lib/contrato-obrigatorio'
 import AlunoHeader from './AlunoHeader'
 import AlunoStats from './AlunoStats'
+import HeroBanner from './HeroBanner'
 import ModulosGrid from './ModulosGrid'
 import LinkParceiroCard from './LinkParceiroCard'
 import AulasDoModulo from './AulasDoModulo'
@@ -360,33 +361,18 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  <div style={{ maxWidth: 1140, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 60px' }}>
 
- {/* ── HERO SAUDAÇÃO ── */}
- <div style={{ marginBottom: aulaAtual ? 20 : 28 }}>
- <h1 style={{ fontSize: 28, fontWeight: 900, marginBottom: 6, lineHeight: 1.15, letterSpacing: '-0.5px' }}>
- Olá, <span style={{ background: 'linear-gradient(135deg, #818cf8 0%, #4f46e5 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{aluno.nome.split(' ')[0]}</span>! 
- </h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 15 }}>
- Bem-vindo à {siteConfig.nome}.
- </p>
- </div>
-
- {/* ── PRÓXIMA AULA ── */}
- {aulaAtual && (
- <div style={{ marginBottom: 24, background: 'linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(79,70,229,0.04) 100%)', border: '1px solid rgba(79,70,229,0.3)', borderRadius: 16, padding: '18px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', boxShadow: '0 4px 24px rgba(79,70,229,0.12), inset 0 1px 0 rgba(255,255,255,0.05)', position: 'relative', overflow: 'hidden' }}>
- <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #4f46e5, #818cf8)', borderRadius: '16px 16px 0 0' }} />
- <div style={{ minWidth: 0 }}>
- <p style={{ fontSize: 10, color: '#818cf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 5 }}>Continuar de onde parou</p>
- <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', fontWeight: 600, marginBottom: 3 }}>{aulaAtual.modulo_titulo}</p>
- <p style={{ fontSize: 17, fontWeight: 800, color: 'var(--avp-text)', margin: 0, lineHeight: 1.2 }}>{aulaAtual.aula_titulo}</p>
- {aulaAtual.duracao_minutos && <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', marginTop: 4 }}>{aulaAtual.duracao_minutos} min</p>}
- </div>
- <Link href={`/aluno/${params.whatsapp}/aula/${aulaAtual.aula_id}`}
- className="btn btn-primary"
- style={{ flexShrink: 0, textDecoration: 'none', whiteSpace: 'nowrap', borderRadius: 10, background: 'linear-gradient(135deg, #4338ca, #4f46e5)', boxShadow: '0 4px 16px rgba(79,70,229,0.4)' }}>
- Continuar agora
- </Link>
- </div>
- )}
+ {/* ── HERO BANNER ── */}
+ <HeroBanner
+ whatsapp={params.whatsapp}
+ nomeAluno={aluno.nome}
+ siteNome={siteConfig.nome}
+ corPrimaria={siteConfig.corPrimaria}
+ corSecundaria={siteConfig.corSecundaria}
+ progressoGeral={progressoGeral}
+ aulasConcluidas={aulasConcluidas}
+ totalAulas={totalAulas}
+ aulaAtual={aulaAtual ?? null}
+ />
 
  {/* ── STATS ── */}
  <AlunoStats
@@ -401,6 +387,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  maiorStreak={aluno.maior_streak}
  medalhas={medalhas}
  mostrarCarteira={mostrarCarteira}
+ corPrimaria={siteConfig.corPrimaria}
  />
 
  {/* ── LINK PARCEIRO ── */}
