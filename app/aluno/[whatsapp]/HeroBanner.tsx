@@ -108,7 +108,7 @@ export default function HeroBanner({
               transition: 'width 0.6s ease',
             }} />
           </div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: corPrimaria, minWidth: 36, textAlign: 'right' }}>
+          <span style={{ fontSize: 13, fontWeight: 800, color: '#ffffff', minWidth: 36, textAlign: 'right' }}>
             {progressoGeral}%
           </span>
         </div>
@@ -117,11 +117,11 @@ export default function HeroBanner({
         {aulaAtual && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ minWidth: 0 }}>
-              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: rgba(0.9), marginBottom: 2 }}>
+              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: 2 }}>
                 Continuar de onde parou
               </p>
-              <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', margin: '0 0 1px', fontWeight: 600 }}>{aulaAtual.modulo_titulo}</p>
-              <p style={{ fontSize: 15, fontWeight: 800, color: 'var(--avp-text)', margin: 0, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 340 }}>
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', margin: '0 0 1px', fontWeight: 600 }}>{aulaAtual.modulo_titulo}</p>
+              <p style={{ fontSize: 15, fontWeight: 800, color: '#ffffff', margin: 0, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 340 }}>
                 {aulaAtual.aula_titulo}
               </p>
             </div>
