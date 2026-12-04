@@ -32,16 +32,6 @@ export default function AlunoHeader({ whatsapp, aluno, siteConfig }: Props) {
  )}
  </div>
  <nav style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
- <Link href={`/aluno/${whatsapp}/forum`}
- className="hide-mobile"
- style={{ color: 'var(--avp-text-dim)', fontSize: 13, textDecoration: 'none', fontWeight: 500, padding: '6px 10px', borderRadius: 8 }}>
- Fórum
- </Link>
- <Link href={`/aluno/${whatsapp}/loja`}
- className="hide-mobile"
- style={{ color: 'var(--avp-text-dim)', fontSize: 13, textDecoration: 'none', fontWeight: 500, padding: '6px 10px', borderRadius: 8 }}>
- Loja
- </Link>
  {aluno.status === 'concluido' && (
  <Link href={`/aluno/${whatsapp}/carteira`}
  style={{ color: '#fbbf24', fontSize: 13, textDecoration: 'none', fontWeight: 700, padding: '6px 10px', borderRadius: 8, background: '#fbbf2415', border: '1px solid #fbbf2440' }}
