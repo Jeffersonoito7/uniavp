@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
 
   const admin = createServiceRoleClient()
 
-  // Busca todas as aulas obrigatorias (modulos com perfil consultor, publicados) — sem filtro de tenant
+  // Busca todas as aulas obrigatorias (modulos com perfil consultor, publicados)
   const { data: todasAulasRaw } = await (admin.from('aulas') as any)
     .select('id, tenant_id, modulo:modulos!inner(perfis_permitidos, publicado)')
     .eq('publicado', true)
@@ -27,7 +27,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: true, atualizados: 0, total: 0 })
   }
 
-  const todosIds = todasAulas.map((a: any) => a.id)
+  // Agrupa ids de aulas por tenant para comparar cada aluno só com seu tenant
+  const aulasPorTenant = new Map<string, string[]>()
+  for (const a of todasAulas) {
+    const tid: string = a.tenant_id ?? ''
+    if (!aulasPorTenant.has(tid)) aulasPorTenant.set(tid, [])
+    aulasPorTenant.get(tid)!.push(a.id)
+  }
 
   // Busca todos os alunos nao concluidos (todos os tenants)
   const { data: alunos } = await admin
@@ -37,13 +43,16 @@ export async function GET(req: NextRequest) {
 
   let atualizados = 0
   for (const al of alunos ?? []) {
+    const aulasDoTenant = aulasPorTenant.get(al.tenant_id ?? '') ?? []
+    if (aulasDoTenant.length === 0) continue
+
     const { data: aprovRows } = await admin.from('progresso')
       .select('aula_id')
       .eq('aluno_id', al.id)
       .eq('aprovado', true)
-      .in('aula_id', todosIds)
+      .in('aula_id', aulasDoTenant)
     const aprovados = new Set((aprovRows ?? []).map((p: any) => p.aula_id)).size
-    if (aprovados < todosIds.length) continue
+    if (aprovados < aulasDoTenant.length) continue
 
     let proximoNumero = al.numero_registro
     if (!proximoNumero) {
