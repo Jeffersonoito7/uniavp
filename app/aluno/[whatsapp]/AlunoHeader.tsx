@@ -41,7 +41,7 @@ export default function AlunoHeader({ whatsapp, aluno, siteConfig }: Props) {
  )}
  <a href="/upgrade" className="btn btn-primary"
  style={{ flexShrink: 0, textDecoration: 'none', fontSize: 12, padding: '5px 12px', gap: 5 }}>
- UNIAVP PRO
+ {siteConfig.nome.toUpperCase()} PRO
  </a>
  <ThemeToggle inline />
  <PushButton />
