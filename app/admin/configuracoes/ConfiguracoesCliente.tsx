@@ -166,6 +166,8 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  const [contratanteCnpj, setContratanteCnpj] = useState(get('contratante_cnpj'))
  const [contratanteEndereco, setContratanteEndereco] = useState(get('contratante_endereco'))
  const [contratanteRepresentante, setContratanteRepresentante] = useState(get('contratante_representante'))
+ const [metaPixelId, setMetaPixelId] = useState(get('meta_pixel_id'))
+ const [googleTagId, setGoogleTagId] = useState(get('google_tag_id'))
  const [salvando, setSalvando] = useState(false)
  const [msg, setMsg] = useState('')
  const [uploading, setUploading] = useState('')
@@ -383,6 +385,8 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  { chave: 'certificado_data_y', valor: certDataY },
  { chave: 'certificado_data_tamanho', valor: certDataTamanho },
  { chave: 'certificado_data_cor', valor: certDataCor },
+ { chave: 'meta_pixel_id', valor: metaPixelId },
+ { chave: 'google_tag_id', valor: googleTagId },
  ]
  const res = await fetch('/api/admin/configuracoes', {
  method: 'PUT',
@@ -1355,6 +1359,24 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  )}
  </div>
  </div>
+ </div>
+ </div>
+
+ {/* Rastreamento / Pixel */}
+ <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '20px 24px' }}>
+ <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 4 }}>Rastreamento de tráfego</p>
+ <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginBottom: 18 }}>IDs opcionais para disparar PageView, Lead e Purchase automaticamente.</p>
+ <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+   <div>
+     <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--avp-text-dim)', display: 'block', marginBottom: 6 }}>Meta Pixel ID</label>
+     <input value={metaPixelId} onChange={e => setMetaPixelId(e.target.value)} placeholder="Ex: 1234567890123456"
+       style={{ width: '100%', background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '10px 12px', color: 'var(--avp-text)', fontSize: 14, boxSizing: 'border-box' }} />
+   </div>
+   <div>
+     <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--avp-text-dim)', display: 'block', marginBottom: 6 }}>Google Tag Manager ID</label>
+     <input value={googleTagId} onChange={e => setGoogleTagId(e.target.value)} placeholder="Ex: GTM-XXXXXXX"
+       style={{ width: '100%', background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '10px 12px', color: 'var(--avp-text)', fontSize: 14, boxSizing: 'border-box' }} />
+   </div>
  </div>
  </div>
 
