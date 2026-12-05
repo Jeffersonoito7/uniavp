@@ -255,10 +255,26 @@ function CardProGratuito({ prosIndicados, limite }: { prosIndicados: number; lim
 
 export default function GestorDashboard({
  gestor, consultores, progressoMap, indicacoesMap, artesTemplatesIniciais, baseUrl, capaDefault, prosIndicados, limiteProGratuito, documentos, podeCfgLink,
+ metaPixelId: metaPixelIdInicial = '', totalIndicados = 0, prosViaLink = 0,
 }: {
  gestor: Gestor; consultores: Consultor[]; progressoMap: Record<string, number>; indicacoesMap: Record<string, number>; artesTemplatesIniciais: ArteTemplate[]; baseUrl: string; capaDefault?: string | null; prosIndicados?: number; limiteProGratuito?: number; documentos?: { id: string; titulo: string; descricao: string | null; pdf_url: string }[]; podeCfgLink?: boolean
+ metaPixelId?: string; totalIndicados?: number; prosViaLink?: number
 }) {
  const [aba, setAba] = useState('dashboard')
+ const [pixelId, setPixelId] = useState(metaPixelIdInicial)
+ const [salvandoPixel, setSalvandoPixel] = useState(false)
+ const [msgPixel, setMsgPixel] = useState('')
+
+ async function salvarPixel() {
+   setSalvandoPixel(true); setMsgPixel('')
+   const res = await fetch('/api/gestor/perfil', {
+     method: 'PUT',
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify({ meta_pixel_id: pixelId }),
+   })
+   setMsgPixel(res.ok ? 'Salvo!' : 'Erro ao salvar.')
+   setSalvandoPixel(false)
+ }
  const [fotoPerfilAtual, setFotoPerfilAtual] = useState<string | null>(gestor.foto_perfil ?? null)
  const [listaConsultores, setListaConsultores] = useState(consultores)
  const [consultorSelecionado, setConsultorSelecionado] = useState<Consultor | null>(null)
@@ -661,6 +677,43 @@ export default function GestorDashboard({
 
  {/* Link da plataforma parceira */}
  <LinkParceiroCardGestor linkAtual={gestor.link_externo ?? null} whatsapp={gestor.whatsapp} baseUrl={baseUrl} />
+
+ {/* Métricas e pixel do consultor PRO */}
+ <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 16, padding: '20px 20px 16px', marginBottom: 20 }}>
+   <p style={{ fontWeight: 700, fontSize: 15, color: 'var(--avp-text)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6, flexShrink: 0 }}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+     Captacao via seu link
+   </p>
+   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+     <div style={{ background: 'var(--avp-bg)', borderRadius: 10, padding: '12px 14px' }}>
+       <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, margin: '0 0 4px' }}>Cadastros</p>
+       <p style={{ fontWeight: 900, fontSize: 28, margin: 0, lineHeight: 1 }}>{totalIndicados}</p>
+     </div>
+     <div style={{ background: 'var(--avp-bg)', borderRadius: 10, padding: '12px 14px' }}>
+       <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, margin: '0 0 4px' }}>Upgrades PRO</p>
+       <p style={{ fontWeight: 900, fontSize: 28, margin: 0, lineHeight: 1 }}>{prosViaLink}</p>
+     </div>
+   </div>
+   <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--avp-text)', marginBottom: 8 }}>Meta Pixel ID (opcional)</p>
+   <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, marginBottom: 10 }}>Rastreia quem visita sua pagina de captacao. Configure em Gerenciador de Anuncios do Facebook.</p>
+   <div style={{ display: 'flex', gap: 8 }}>
+     <input
+       type="text"
+       value={pixelId}
+       onChange={e => setPixelId(e.target.value)}
+       placeholder="Ex: 1234567890"
+       style={{ flex: 1, background: 'var(--avp-bg)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '8px 12px', fontSize: 13, color: 'var(--avp-text)', outline: 'none' }}
+     />
+     <button
+       onClick={salvarPixel}
+       disabled={salvandoPixel}
+       style={{ background: 'var(--avp-primary, #4f46e5)', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 600, cursor: salvandoPixel ? 'not-allowed' : 'pointer', opacity: salvandoPixel ? 0.7 : 1, whiteSpace: 'nowrap' }}
+     >
+       {salvandoPixel ? 'Salvando...' : 'Salvar'}
+     </button>
+   </div>
+   {msgPixel && <p style={{ fontSize: 12, marginTop: 8, color: msgPixel === 'Salvo!' ? 'var(--avp-success, #22c55e)' : 'var(--avp-error, #ef4444)', margin: '8px 0 0' }}>{msgPixel}</p>}
+ </div>
 
 
  {/* Documentos para download */}

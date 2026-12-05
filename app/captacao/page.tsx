@@ -60,7 +60,20 @@ export default async function CaptacaoPage({ searchParams }: { searchParams?: { 
  const plano = searchParams?.plano === 'pro' ? 'pro' : undefined
  const modoEspecialista = searchParams?.modo === 'especialista'
 
+ // Pixel do gestor indicador (dispara na página de captação dele)
+ let gestorPixelId: string | null = null
+ if (ref && tenantId) {
+   const { data: gestorRef } = await adminClient.from('gestores')
+     .select('meta_pixel_id').eq('whatsapp', ref).eq('tenant_id', tenantId).maybeSingle()
+   gestorPixelId = (gestorRef as any)?.meta_pixel_id || null
+ }
+
  return (
+ <>
+ {/* Pixel do gestor indicador — só carrega quando há ?ref= com pixel configurado */}
+ {gestorPixelId && (
+   <script dangerouslySetInnerHTML={{ __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${gestorPixelId}');fbq('track','PageView');` }} />
+ )}
  <FunilCaptacao
  siteNome={config.nome}
  logoUrl={config.logoPaginaUrl || config.logoUrl}
@@ -79,6 +92,8 @@ export default async function CaptacaoPage({ searchParams }: { searchParams?: { 
  appIosUrl={appIosUrl}
  appAndroidUrl={appAndroidUrl}
  modoEspecialista={modoEspecialista}
+ gestorPixelId={gestorPixelId}
  />
+ </>
  )
 }
