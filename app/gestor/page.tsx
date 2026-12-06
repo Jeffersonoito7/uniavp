@@ -33,7 +33,7 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  }
 
  const { data: gestor } = await (adminClient.from('gestores') as any)
-  .select('id, nome, email, whatsapp, foto_perfil, status_assinatura, trial_expira_em, plano_vencimento, tenant_id, indicado_por_gestor_id, link_externo, cpf, ativo, painel_gestao')
+  .select('id, nome, email, whatsapp, foto_perfil, status_assinatura, trial_expira_em, plano_vencimento, tenant_id, indicado_por_gestor_id, link_externo, cpf, ativo, painel_gestao, meta_pixel_id')
  .eq(isAdminPreview ? 'whatsapp' : 'user_id', isAdminPreview ? searchParams!.wpp! : user.id)
  .maybeSingle()
  if (!gestor) redirect(isAdminPreview ? '/admin/ver-pro' : '/entrar?p=pro')
@@ -162,6 +162,16 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  .in('painel', ['pro', 'ambos'])
  .order('ordem', { ascending: true })
 
+ // Métricas de captação via link do gestor
+ const { count: totalIndicados } = await adminClient.from('alunos')
+   .select('id', { count: 'exact', head: true })
+   .eq('gestor_whatsapp', gestor.whatsapp)
+   .eq('tenant_id', gestor.tenant_id)
+ const { count: prosViaLink } = await adminClient.from('gestores')
+   .select('id', { count: 'exact', head: true })
+   .eq('indicado_por_gestor_id', gestor.id)
+   .eq('tenant_id', gestor.tenant_id)
+
  // PROs ativos indicados por este gestor (para o benefício de PRO gratuito)
  const [{ count: prosIndicados }, limiteProGratuito] = await Promise.all([
  adminClient.from('gestores')
@@ -199,6 +209,9 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  limiteProGratuito={limiteProGratuito}
  documentos={documentosPro ?? []}
  podeCfgLink={podeCfgLink}
+ metaPixelId={(gestor as any).meta_pixel_id ?? ''}
+ totalIndicados={totalIndicados ?? 0}
+ prosViaLink={prosViaLink ?? 0}
  />
  </>
  )

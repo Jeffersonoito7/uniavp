@@ -82,9 +82,8 @@ export default function HeroBanner({
           <Link
             href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}`}
             style={{ textDecoration: 'none', flexShrink: 0 }}
-            className="hide-mobile"
           >
-            <div style={{ position: 'relative', width: 160, height: 90, borderRadius: 12, overflow: 'hidden', border: `1px solid ${rgba(0.4)}`, boxShadow: `0 4px 20px ${rgba(0.3)}` }}>
+            <div style={{ position: 'relative', width: 'clamp(100px, 30vw, 160px)', height: 'clamp(56px, 17vw, 90px)', borderRadius: 12, overflow: 'hidden', border: `1px solid ${rgba(0.4)}`, boxShadow: `0 4px 20px ${rgba(0.3)}` }}>
               <img src={thumb} alt={aulaAtual.aula_titulo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

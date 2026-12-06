@@ -28,8 +28,20 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  )
  }
 
+ const css = `
+   @media (max-width: 860px) {
+     .modulos-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+     .modulo-card { flex-direction: row !important; border-radius: 14px !important; }
+     .modulo-thumb { width: 110px !important; height: 90px !important; flex-shrink: 0 !important; }
+     .modulo-body { padding: 12px 14px 14px !important; }
+     .modulo-btn { padding: 8px 14px !important; font-size: 13px !important; }
+   }
+ `
+
  return (
- <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 20 }}>
+ <>
+ <style>{css}</style>
+ <div className="modulos-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 20 }}>
  {modulos.map(mod => {
  const eProExclusivo = mod.apenasProPermissao
  const concluidas = mod.aulas.filter(a => a.status === 'concluida').length
@@ -65,7 +77,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
 
  const conteudo = (
  <>
- <div style={{ height: 185, background: eProExclusivo ? 'rgba(79,70,229,0.12)' : 'rgba(15,15,30,0.8)', position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+ <div className="modulo-thumb" style={{ height: 185, background: eProExclusivo ? 'rgba(79,70,229,0.12)' : 'rgba(15,15,30,0.8)', position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
  {thumb && (
  <img src={thumb} alt={mod.modulo_titulo} style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0, filter: eProExclusivo ? 'blur(4px) saturate(0.5)' : 'none', opacity: eProExclusivo ? 0.35 : 1, transition: 'transform 0.4s ease' }} />
  )}
@@ -99,7 +111,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  )}
  </div>
 
- <div style={{ padding: '14px 18px 18px', flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
+ <div className="modulo-body" style={{ padding: '14px 18px 18px', flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
  {/* Título (só mostra abaixo se não tiver thumb) */}
  {!thumb && (
  <p style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.3, color: eProExclusivo ? '#818cf8' : 'var(--avp-text)', margin: 0 }}>{mod.modulo_titulo}</p>
@@ -145,5 +157,6 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  : <Link key={mod.modulo_id} href={`/aluno/${whatsapp}?modulo=${mod.modulo_id}`} className="modulo-card" style={cardStyle}>{conteudo}</Link>
  })}
  </div>
+ </>
  )
 }

@@ -29,6 +29,7 @@ type Props = {
  appIosUrl?: string
  appAndroidUrl?: string
  modoEspecialista?: boolean
+ gestorPixelId?: string | null
 }
 
 export default function FunilCaptacao({
@@ -36,7 +37,7 @@ export default function FunilCaptacao({
  linkExterno, bloquearVideo = true,
  captacaoMostrarParceiro = false, captacaoBloquearParceiro = false, captacaoParceiroTitulo,
  captacaoMostrarApp = false, captacaoBloquearApp = false,
- appIosUrl, appAndroidUrl, modoEspecialista = false,
+ appIosUrl, appAndroidUrl, modoEspecialista = false, gestorPixelId,
 }: Props) {
  const router = useRouter()
  const [etapa, setEtapa] = useState<Etapa>(direto ? 'cadastro' : 'pergunta1')
@@ -79,6 +80,10 @@ export default function FunilCaptacao({
  })
  const data = await res.json()
  if (data.ok || data.aluno) {
+ // Dispara Lead no pixel do gestor indicador
+ if (gestorPixelId && (window as any).fbq) {
+   (window as any).fbq('track', 'Lead')
+ }
  // Sequência pós-cadastro: parceiro → app → login
  if (captacaoMostrarParceiro) {
  setEtapa('passo_parceiro')

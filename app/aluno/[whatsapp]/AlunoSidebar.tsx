@@ -51,22 +51,9 @@ export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria,
         position: static;
       }
 
+      /* hamburger ocultado: bottom nav substitui no mobile */
       .nav-hamburger {
-        display: flex !important;
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 1000;
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: ${corPrimaria};
-        color: #fff;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 4px 20px ${rgba(0.5)};
-        border: none;
+        display: none !important;
       }
 
       .aluno-sidebar-nav {

@@ -24,6 +24,7 @@ import HeroBanner from './HeroBanner'
 import ModulosGrid from './ModulosGrid'
 import LinkParceiroCard from './LinkParceiroCard'
 import AulasDoModulo from './AulasDoModulo'
+import AlunoBottomNav from './AlunoBottomNav'
 import type { TrilhaItem, ModuloComAulas } from './types'
 
 function calcularNivel(pontos: number) {
@@ -347,7 +348,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  <AlunoHeader whatsapp={params.whatsapp} aluno={aluno} siteConfig={siteConfig} />
 
- <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 60px', display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+ <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 90px', display: 'flex', gap: 32, alignItems: 'flex-start' }}>
 
    {/* Sidebar esquerda (desktop) + hamburguer gaveta (mobile) */}
    <AlunoSidebar
@@ -565,6 +566,12 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
    </div>{/* fim conteudo principal */}
    </div>{/* fim flex container (sidebar + main) */}
  </div>{/* fim wrapper minHeight */}
+
+ <AlunoBottomNav
+   whatsapp={params.whatsapp}
+   corPrimaria={siteConfig.corPrimaria}
+   ehPro={false}
+ />
 
  <RankingWidget meuId={aluno.id} />
 
