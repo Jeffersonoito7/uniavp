@@ -242,7 +242,7 @@ export default function LoginForm({
           outline:none;
           transition:border-color .18s;
         }
-        input.lp-inp:focus{border-color:${TEAL};}
+        input.lp-inp:focus{border-color:${GREEN};}
         input.lp-inp::placeholder{color:#2e2e4a;}
         .lp-field{margin-bottom:18px;}
         .lp-pwd-wrap{position:relative;}
