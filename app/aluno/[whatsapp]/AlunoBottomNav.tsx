@@ -23,7 +23,7 @@ export default function AlunoBottomNav({ whatsapp, corPrimaria, ehPro }: Props) 
   const tabs = [
     { href: base, label: 'Início', Icon: Home },
     { href: `${base}#modulos`, label: 'Cursos', Icon: BookOpen },
-    { href: ehPro ? '/gestor' : '/consultor/upgrade', label: ehPro ? 'PRO' : 'Seja PRO', Icon: Star },
+    { href: ehPro ? '/gestor' : '/upgrade', label: ehPro ? 'PRO' : 'Seja PRO', Icon: Star },
     { href: `${base}/perfil`, label: 'Perfil', Icon: UserCircle },
   ]
 

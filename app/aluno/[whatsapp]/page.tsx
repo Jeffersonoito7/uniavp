@@ -570,7 +570,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <AlunoBottomNav
    whatsapp={params.whatsapp}
    corPrimaria={siteConfig.corPrimaria}
-   ehPro={false}
+   ehPro={!!gestorAtivo}
  />
 
  <RankingWidget meuId={aluno.id} />
