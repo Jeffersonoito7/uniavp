@@ -221,7 +221,7 @@ export default function Quiz({ aulaId, questoes, aprovacaoMinima, jaAprovado, te
  <div style={{ background: '#f59e0b15', border: '1px solid #f59e0b50', borderRadius: 8, padding: '16px 20px' }}>
  <p style={{ color: '#f59e0b', fontSize: 15, fontWeight: 700, marginBottom: 6 }}>Aguardando liberação</p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13 }}>
- Você foi aprovado! A próxima aula será liberada pelo {modoLiberacao === 'manual_gestor' ? 'seu gestor' : 'administrador'}. Você receberá uma notificação.
+ Você foi aprovado! A próxima aula será liberada pelo administrador. Você receberá uma notificação.
  </p>
  </div>
  )}
