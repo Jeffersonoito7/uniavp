@@ -478,9 +478,9 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <Link
  href={`/contrato?nome=${encodeURIComponent(aluno.nome)}&whatsapp=${aluno.whatsapp}&email=${encodeURIComponent(aluno.email ?? '')}&cpf=${encodeURIComponent(aluno.cpf ?? '')}&aluno_id=${aluno.id}`}
  style={{ display: 'block', textDecoration: 'none', marginBottom: 20 }}>
- <div style={{ background: 'rgba(79,70,229,0.06)', border: '1px solid rgba(79,70,229,0.25)', borderRadius: 16, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 16, cursor: 'pointer' }}>
- <div style={{ width: 44, height: 44, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(79,70,229,0.12)', borderRadius: 10, border: '1px solid rgba(79,70,229,0.2)' }}>
- <svg width="22" height="22" fill="none" stroke="#818cf8" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+ <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 16, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 16, cursor: 'pointer' }}>
+ <div style={{ width: 44, height: 44, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(34,197,94,0.1)', borderRadius: 10, border: '1px solid rgba(34,197,94,0.2)' }}>
+ <svg width="22" height="22" fill="none" stroke="var(--avp-pro)" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
  </div>
  <div style={{ flex: 1 }}>
  <p style={{ fontWeight: 700, fontSize: 16, color: 'var(--avp-text)', margin: '0 0 2px' }}>Contrato de Representação</p>
@@ -500,14 +500,14 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  {documentosFree.map((doc: any) => (
  <a key={doc.id} href={doc.pdf_url} target="_blank" rel="noreferrer"
  style={{ display: 'flex', alignItems: 'center', gap: 14, background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '14px 18px', textDecoration: 'none' }}>
- <div style={{ width: 38, height: 38, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(79,70,229,0.08)', borderRadius: 8, border: '1px solid rgba(79,70,229,0.15)' }}>
- <svg width="18" height="18" fill="none" stroke="#818cf8" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+ <div style={{ width: 38, height: 38, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.05)', borderRadius: 8, border: '1px solid var(--avp-border)' }}>
+ <svg width="18" height="18" fill="none" stroke="var(--avp-text-dim)" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
  </div>
  <div style={{ flex: 1, minWidth: 0 }}>
  <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--avp-text)', margin: 0 }}>{doc.titulo}</p>
  {doc.descricao && <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{doc.descricao}</p>}
  </div>
- <span style={{ background: 'rgba(79,70,229,0.1)', color: '#818cf8', border: '1px solid rgba(79,70,229,0.2)', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>Baixar</span>
+ <span style={{ background: 'var(--avp-border)', color: 'var(--avp-text)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>Baixar</span>
  </a>
  ))}
  </div>
@@ -517,9 +517,9 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  {/* ── BIBLIOTECA DO PODER ── */}
  {!moduloAtivo && (
  <a href={`/aluno/${params.whatsapp}/biblioteca`} style={{ display: 'block', textDecoration: 'none', marginBottom: 20 }}>
- <div style={{ background: 'linear-gradient(135deg, rgba(79,70,229,0.14) 0%, rgba(124,58,237,0.08) 60%, rgba(15,15,30,0.6) 100%)', border: '1px solid rgba(79,70,229,0.35)', borderRadius: 18, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 18, cursor: 'pointer', boxShadow: '0 4px 28px rgba(79,70,229,0.14), inset 0 1px 0 rgba(255,255,255,0.06)', transition: 'transform 0.2s, box-shadow 0.2s', position: 'relative', overflow: 'hidden' }}>
- <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #4f46e5, #7c3aed, #818cf8)' }} />
- <div style={{ width: 48, height: 48, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, rgba(79,70,229,0.3), rgba(124,58,237,0.2))', borderRadius: 12, border: '1px solid rgba(79,70,229,0.35)', fontSize: 22, boxShadow: '0 4px 12px rgba(79,70,229,0.25)' }}>
+ <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 18, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 18, cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s', position: 'relative', overflow: 'hidden' }}>
+ <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, var(--avp-pro), transparent)' }} />
+ <div style={{ width: 48, height: 48, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(34,197,94,0.1)', borderRadius: 12, border: '1px solid rgba(34,197,94,0.2)', fontSize: 22 }}>
  📚
  </div>
  <div style={{ flex: 1 }}>

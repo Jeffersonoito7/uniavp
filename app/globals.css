@@ -11,6 +11,7 @@
   --avp-accent: #4f46e5; --avp-muted: #a1a1aa;
   --avp-bg: #0a0a0f;
   --avp-sidebar: #0d0d14;
+  --avp-pro: var(--avp-green);
 }
 
 html.light {

@@ -68,8 +68,8 @@ export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
  {isPro ? (
  <div style={{ textAlign: 'center' }}>
- <svg width="28" height="28" fill="none" stroke="#818cf8" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
- <p style={{ color: '#818cf8', fontSize: 11, fontWeight: 600, margin: '6px 0 0' }}>Apenas no PRO</p>
+ <svg width="28" height="28" fill="none" stroke="var(--avp-pro)" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+ <p style={{ color: 'var(--avp-pro)', fontSize: 11, fontWeight: 600, margin: '6px 0 0' }}>Apenas no PRO</p>
  </div>
  ) : (
  <div style={{ width: 42, height: 42, borderRadius: '50%', background: isConcluida ? '#22c55e' : isDisponivel ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, color: isDisponivel ? '#1e40af' : '#fff' }}>
@@ -86,7 +86,7 @@ export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
 
  {/* Info + botão */}
  <div style={{ padding: '12px 14px', flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
- <p style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.35, color: isPro ? '#818cf8' : 'var(--avp-text)', margin: 0, flex: 1 }}>{aula.aula_titulo}</p>
+ <p style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.35, color: isPro ? 'var(--avp-text-dim)' : 'var(--avp-text)', margin: 0, flex: 1 }}>{aula.aula_titulo}</p>
 
  {(isConcluida || isDisponivel) && aula.quiz_aprovacao_minima != null && aula.quiz_aprovacao_minima> 0 && (
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: 0 }}>
@@ -110,7 +110,7 @@ export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
  ) : (isDisponivel || isConcluida) ? (
  <Link href={`/aluno/${whatsapp}/aula/${aula.aula_id}`}
  className="btn btn-full"
- style={{ background: isConcluida && !recertNeeded ? 'var(--avp-border)' : '#4f46e5', color: isConcluida && !recertNeeded ? 'var(--avp-text-dim)' : '#fff', textDecoration: 'none' }}>
+ style={{ background: isConcluida && !recertNeeded ? 'var(--avp-border)' : 'var(--avp-pro)', color: isConcluida && !recertNeeded ? 'var(--avp-text-dim)' : '#fff', textDecoration: 'none' }}>
  {isConcluida && !recertNeeded ? 'Rever' : ' Acessar'}
  </Link>
  ) : (

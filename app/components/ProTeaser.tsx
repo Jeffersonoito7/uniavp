@@ -6,14 +6,14 @@ const MULTIPLICADORES = [3, 5, 10]
 function FakeRow({ nome, prog, dias }: { nome: string; prog: number; dias: number }) {
  return (
  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
- <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(79,70,229,0.2)', border: '1px solid rgba(79,70,229,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: '#818cf8', fontWeight: 700, flexShrink: 0 }}>
+ <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: 'var(--avp-pro)', fontWeight: 700, flexShrink: 0 }}>
  {nome[0]}
  </div>
  <div style={{ flex: 1, minWidth: 0 }}>
  <p style={{ fontSize: 12, fontWeight: 600, margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{nome}</p>
  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
  <div style={{ flex: 1, background: 'rgba(255,255,255,0.1)', borderRadius: 100, height: 4 }}>
- <div style={{ width: `${prog}%`, height: '100%', background: prog === 100 ? '#22c55e' : '#4f46e5', borderRadius: 100 }} />
+ <div style={{ width: `${prog}%`, height: '100%', background: prog === 100 ? '#22c55e' : 'var(--avp-pro)', borderRadius: 100 }} />
  </div>
  <span style={{ fontSize: 10, color: 'var(--avp-text-dim)', flexShrink: 0 }}>{prog}%</span>
  </div>
@@ -41,10 +41,10 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  ]
 
  return (
- <div style={{ marginBottom: 28, borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(79,70,229,0.25)', background: 'rgba(79,70,229,0.05)' }}>
+ <div style={{ marginBottom: 28, borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(34,197,94,0.2)', background: 'rgba(34,197,94,0.03)' }}>
 
  {/* Header */}
- <div style={{ padding: '18px 24px 14px', borderBottom: '1px solid rgba(99,102,241,0.2)' }}>
+ <div style={{ padding: '18px 24px 14px', borderBottom: '1px solid rgba(34,197,94,0.15)' }}>
  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
  <div>
  <p style={{ fontWeight: 800, fontSize: 15, margin: 0 }}>Painel PRO</p>
@@ -58,7 +58,7 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.2fr) minmax(0,0.8fr)', gap: 0 }}>
 
  {/* Preview desfocado do painel PRO */}
- <div style={{ padding: '16px 20px', borderRight: '1px solid rgba(99,102,241,0.15)', position: 'relative' }}>
+ <div style={{ padding: '16px 20px', borderRight: '1px solid rgba(34,197,94,0.1)', position: 'relative' }}>
  <div style={{ filter: 'blur(3.5px)', userSelect: 'none', pointerEvents: 'none' }}>
  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--avp-text-dim)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
  Sua equipe FREE
@@ -72,10 +72,10 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  alignItems: 'center', justifyContent: 'center', gap: 6,
  background: 'rgba(10,10,20,0.45)',
  }}>
- <div style={{ background: 'rgba(79,70,229,0.2)', border: '1px solid rgba(79,70,229,0.4)', borderRadius: '50%', width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
- <svg width="18" height="18" fill="none" stroke="#818cf8" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+ <div style={{ background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '50%', width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+ <svg width="18" height="18" fill="none" stroke="var(--avp-pro)" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
  </div>
- <p style={{ fontSize: 12, fontWeight: 700, color: '#a5b4fc', textAlign: 'center', margin: 0 }}>
+ <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--avp-pro)', textAlign: 'center', margin: 0 }}>
  Disponível no PRO
  </p>
  </div>
@@ -83,7 +83,7 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
 
  {/* Calculadora */}
  <div style={{ padding: '16px 20px' }}>
- <p style={{ fontSize: 11, fontWeight: 700, color: '#818cf8', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+ <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--avp-text-dim)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
  Calculadora de equipe
  </p>
 
@@ -92,7 +92,7 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  <div style={{ display: 'flex', gap: 6 }}>
  {MULTIPLICADORES.map(m => (
  <button key={m} onClick={() => setMult(m)}
- style={{ flex: 1, background: mult === m ? 'rgba(99,102,241,0.3)' : 'rgba(255,255,255,0.05)', border: `1px solid ${mult === m ? 'rgba(99,102,241,0.6)' : 'rgba(255,255,255,0.1)'}`, borderRadius: 8, padding: '6px 0', color: mult === m ? '#a5b4fc' : 'var(--avp-text-dim)', fontSize: 13, fontWeight: 800, cursor: 'pointer', transition: 'all 0.15s' }}>
+ style={{ flex: 1, background: mult === m ? 'rgba(34,197,94,0.2)' : 'rgba(255,255,255,0.05)', border: `1px solid ${mult === m ? 'rgba(34,197,94,0.5)' : 'rgba(255,255,255,0.1)'}`, borderRadius: 8, padding: '6px 0', color: mult === m ? 'var(--avp-pro)' : 'var(--avp-text-dim)', fontSize: 13, fontWeight: 800, cursor: 'pointer', transition: 'all 0.15s' }}>
  {m}
  </button>
  ))}
@@ -106,15 +106,15 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
  <span style={{ fontSize: 12, color: 'var(--avp-text-dim)' }}>Eles trazem</span>
- <span style={{ fontSize: 13, fontWeight: 800, color: '#60a5fa' }}>{nivel2}</span>
+ <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--avp-text)' }}>{nivel2}</span>
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
  <span style={{ fontSize: 12, color: 'var(--avp-text-dim)' }}>3ª geração</span>
- <span style={{ fontSize: 13, fontWeight: 800, color: '#a78bfa' }}>{nivel3}</span>
+ <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--avp-text)' }}>{nivel3}</span>
  </div>
  <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--avp-text)' }}>Total potencial</span>
- <span style={{ fontSize: 18, fontWeight: 900, color: '#818cf8' }}>{total}</span>
+ <span style={{ fontSize: 18, fontWeight: 900, color: 'var(--avp-pro)' }}>{total}</span>
  </div>
  </div>
 

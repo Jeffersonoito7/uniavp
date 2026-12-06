@@ -279,10 +279,10 @@ export default function PerfilCliente({ aluno, email, podeCfgLink, indicador, av
  )}
 
  {aluno.data_formacao && (
- <div style={{ background: '#6366f115', border: '1px solid #6366f130', borderRadius: 10, padding: '12px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
- <GraduationCap size={22} style={{ color: '#818cf8', flexShrink: 0 }} />
+ <div style={{ background: 'rgba(34,197,94,0.07)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: 10, padding: '12px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
+ <GraduationCap size={22} style={{ color: 'var(--avp-green)', flexShrink: 0 }} />
  <div>
- <p style={{ fontSize: 13, fontWeight: 700, color: '#818cf8', margin: 0 }}>Formado em {new Date(aluno.data_formacao + 'T12:00:00').toLocaleDateString('pt-BR')}</p>
+ <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--avp-text)', margin: 0 }}>Formado em {new Date(aluno.data_formacao + 'T12:00:00').toLocaleDateString('pt-BR')}</p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Consultor certificado Autovale Prevenções</p>
  </div>
  </div>

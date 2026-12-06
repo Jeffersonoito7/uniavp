@@ -114,10 +114,10 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  <div className="modulo-body" style={{ padding: '14px 18px 18px', flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
  {/* Título (só mostra abaixo se não tiver thumb) */}
  {!thumb && (
- <p style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.3, color: eProExclusivo ? '#818cf8' : 'var(--avp-text)', margin: 0 }}>{mod.modulo_titulo}</p>
+ <p style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.3, color: 'var(--avp-text)', margin: 0 }}>{mod.modulo_titulo}</p>
  )}
  {thumb && eProExclusivo && (
- <p style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3, color: '#818cf8', margin: 0 }}>{mod.modulo_titulo}</p>
+ <p style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3, color: 'var(--avp-text)', margin: 0 }}>{mod.modulo_titulo}</p>
  )}
 
  {!eProExclusivo && (
