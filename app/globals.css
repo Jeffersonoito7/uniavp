@@ -4,11 +4,11 @@
   --avp-blue: #4f46e5; --avp-blue-deep: #3730a3; --avp-blue-bright: #818cf8;
   --avp-green: #22c55e; --avp-green-deep: #16a34a; --avp-green-bright: #4ade80;
   --avp-black: #0a0a0f; --avp-dark: #080810; --avp-card: #0f0f17;
-  --avp-card-hover: #13131f; --avp-text: #f1f5f9; --avp-text-dim: #94a3b8;
+  --avp-card-hover: #13131f; --avp-text: #f1f5f9; --avp-text-dim: #a1a1aa;
   --avp-border: #1e1f2e; --avp-success: #22c55e; --avp-danger: #ef4444;
   --avp-header-bg: rgba(10,10,15,0.92);
   --grad-brand: #4f46e5;
-  --avp-accent: #4f46e5; --avp-muted: #94a3b8;
+  --avp-accent: #4f46e5; --avp-muted: #a1a1aa;
   --avp-bg: #0a0a0f;
   --avp-sidebar: #0d0d14;
 }
