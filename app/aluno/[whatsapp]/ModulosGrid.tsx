@@ -54,7 +54,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  || capaDefault
 
  const borderColor = eProExclusivo
- ? 'rgba(79,70,229,0.35)'
+ ? 'rgba(34,197,94,0.25)'
  : todasConcluidas
  ? 'rgba(34,197,94,0.4)'
  : temDisponivel
@@ -77,7 +77,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
 
  const conteudo = (
  <>
- <div className="modulo-thumb" style={{ height: 185, background: eProExclusivo ? 'rgba(79,70,229,0.12)' : 'rgba(15,15,30,0.8)', position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+ <div className="modulo-thumb" style={{ height: 185, background: eProExclusivo ? 'rgba(34,197,94,0.07)' : 'rgba(15,15,30,0.8)', position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
  {thumb && (
  <img src={thumb} alt={mod.modulo_titulo} style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0, filter: eProExclusivo ? 'blur(4px) saturate(0.5)' : 'none', opacity: eProExclusivo ? 0.35 : 1, transition: 'transform 0.4s ease' }} />
  )}
@@ -86,10 +86,10 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
 
  {eProExclusivo && (
  <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
- <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(79,70,229,0.25)', border: '1px solid rgba(79,70,229,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
- <svg width="22" height="22" fill="none" stroke="#818cf8" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+ <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(34,197,94,0.2)', border: '1px solid rgba(34,197,94,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+ <svg width="22" height="22" fill="none" stroke="var(--avp-pro)" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
  </div>
- <div style={{ background: 'linear-gradient(135deg, rgba(79,70,229,0.9), rgba(124,58,237,0.9))', borderRadius: 20, padding: '5px 16px', fontSize: 11, fontWeight: 800, color: '#fff', letterSpacing: '0.08em', boxShadow: '0 4px 12px rgba(79,70,229,0.4)' }}>
+ <div style={{ background: 'rgba(0,0,0,0.75)', borderRadius: 20, padding: '5px 16px', fontSize: 11, fontWeight: 800, color: 'var(--avp-pro)', letterSpacing: '0.08em', border: '1px solid rgba(34,197,94,0.3)' }}>
  EXCLUSIVO PRO
  </div>
  </div>

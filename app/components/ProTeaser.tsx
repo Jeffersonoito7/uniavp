@@ -42,6 +42,7 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
 
  return (
  <div style={{ marginBottom: 28, borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(34,197,94,0.2)', background: 'rgba(34,197,94,0.03)' }}>
+ <style>{`.pro-teaser-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,0.8fr); } @media (max-width: 600px) { .pro-teaser-grid { grid-template-columns: 1fr; } .pro-teaser-left { display: none !important; } }`}</style>
 
  {/* Header */}
  <div style={{ padding: '18px 24px 14px', borderBottom: '1px solid rgba(34,197,94,0.15)' }}>
@@ -55,10 +56,10 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  </div>
  </div>
 
- <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.2fr) minmax(0,0.8fr)', gap: 0 }}>
+ <div className="pro-teaser-grid" style={{ gap: 0 }}>
 
  {/* Preview desfocado do painel PRO */}
- <div style={{ padding: '16px 20px', borderRight: '1px solid rgba(34,197,94,0.1)', position: 'relative' }}>
+ <div className="pro-teaser-left" style={{ padding: '16px 20px', borderRight: '1px solid rgba(34,197,94,0.1)', position: 'relative' }}>
  <div style={{ filter: 'blur(3.5px)', userSelect: 'none', pointerEvents: 'none' }}>
  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--avp-text-dim)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
  Sua equipe FREE
@@ -122,7 +123,7 @@ export default function ProTeaser({ totalIndicados }: { totalIndicados: number }
  Com PRO você acompanha cada um em tempo real.
  </p>
 
- <a href="/upgrade" className="btn btn-primary btn-full" style={{ textDecoration: 'none', fontSize: 13 }}>
+ <a href="/upgrade" style={{ display: 'block', textAlign: 'center', background: 'var(--avp-pro)', color: '#fff', borderRadius: 8, padding: '10px', fontWeight: 700, fontSize: 13, textDecoration: 'none', transition: 'opacity 0.15s' }}>
  Quero ser PRO
  </a>
  </div>
