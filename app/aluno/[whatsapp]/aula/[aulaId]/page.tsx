@@ -16,7 +16,7 @@ export default async function AulaPage({ params }: { params: { whatsapp: string;
 
  const adminClient = createServiceRoleClient()
  const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp, especialista').eq('user_id', user.id).maybeSingle()
+ .select('id, nome, whatsapp, especialista, plano').eq('user_id', user.id).maybeSingle()
  if (!aluno) redirect('/entrar?p=free')
  if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}`)
 
@@ -34,10 +34,8 @@ export default async function AulaPage({ params }: { params: { whatsapp: string;
  const trilhaStatus = trilha.find(t => t.aula_id === params.aulaId)
  if (trilhaStatus?.status === 'bloqueada') redirect(`/aluno/${params.whatsapp}`)
 
- // ── Verifica se o aluno é também gestor (PRO) — precisa ser antes do check de módulo PRO ──
- const { data: gestorRowEarly } = await adminClient.from('gestores')
- .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- const isPro = !!gestorRowEarly
+ // ── Verifica se o aluno é PRO — via alunos.plano (fonte migrada) ──
+ const isPro = (aluno as any).plano === 'pro'
 
  // ── Verificação de permissão do módulo (PRO exclusivo) ──
  const { data: moduloPerm } = await adminClient.from('modulos')

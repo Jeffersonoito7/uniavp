@@ -28,12 +28,9 @@ export default async function HomePage() {
  .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
  if (adminRecord) redirect('/admin')
 
- const { data: gestor } = await adminClient.from('gestores')
- .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- if (gestor) redirect('/pro')
-
  const { data: aluno } = await adminClient.from('alunos')
- .select('whatsapp').eq('user_id', user.id).maybeSingle()
+ .select('whatsapp, plano').eq('user_id', user.id).maybeSingle()
+ if ((aluno as any)?.plano === 'pro') redirect('/pro')
  if (aluno?.whatsapp) redirect(`/aluno/${aluno.whatsapp}`)
 
  redirect('/entrar?p=free')

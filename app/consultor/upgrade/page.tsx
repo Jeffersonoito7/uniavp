@@ -12,13 +12,11 @@ export default async function UpgradePage() {
 
  const adminClient = createServiceRoleClient()
  const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp').eq('user_id', user.id).maybeSingle()
+ .select('id, nome, whatsapp, plano').eq('user_id', user.id).maybeSingle()
  if (!aluno) redirect('/entrar?p=free')
 
  // Se já é PRO ativo, redireciona direto
- const { data: gestorAtivo } = await adminClient.from('gestores')
- .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- if (gestorAtivo) redirect('/gestor')
+ if ((aluno as any).plano === 'pro') redirect('/gestor')
 
  const host = (await headers()).get('host') ?? ''
  const config = await getSiteConfig(host)

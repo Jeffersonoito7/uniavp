@@ -1,18 +1,13 @@
 export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 import Link from 'next/link'
 import ArtesCliente from '@/app/aluno/[whatsapp]/artes/ArtesCliente'
 
 export default async function GestorArtesPage({ params }: { params: { whatsapp: string } }) {
- const supabase = await createClient()
- const { data: { user } } = await supabase.auth.getUser()
- if (!user) redirect('/entrar?p=pro')
-
- const adminClient = createServiceRoleClient()
- const { data: gestor } = await adminClient.from('gestores')
- .select('id, nome, whatsapp').eq('user_id', user.id).eq('ativo', true).maybeSingle()
- if (!gestor) redirect('/entrar?p=pro')
+ const ctx = await autenticarGestor('id, nome, whatsapp')
+ if (!ctx) redirect('/entrar?p=pro')
+ const { gestor, admin: adminClient } = ctx
 
  // Verifica se o consultor pertence a este gestor
  const { data: consultor } = await adminClient.from('alunos')
