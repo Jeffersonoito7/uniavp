@@ -141,7 +141,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  value={gestorSelecionado}
  onChange={e => setGestorSelecionado(e.target.value)}
  style={{ width: '100%', background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '10px 14px', color: 'var(--avp-text)', fontSize: 14, outline: 'none', marginBottom: 16, cursor: 'pointer' }}>
- <option value="">— Escolha um gestor —</option>
+ <option value="">— Escolha um Consultor PRO —</option>
  {gestores.map(g => (
  <option key={g.id} value={g.id}>{g.nome} ({g.whatsapp})</option>
  ))}

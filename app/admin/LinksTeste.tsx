@@ -50,8 +50,8 @@ const paineis = [
  senha: null,
  },
  {
- label: 'Cadastro Gestor',
- desc: 'Página que o gestor usa para se cadastrar',
+ label: 'Cadastro PRO',
+ desc: 'Página que o Consultor PRO usa para se cadastrar',
  href: '/convite/gestor',
  icon: '',
  cor: '#8a8fa3',
