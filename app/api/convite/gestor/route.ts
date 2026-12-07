@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: authError ? traduzirErro(authError) : 'Erro ao criar conta.' }, { status: 400 })
   }
 
-  const { error: gestorError } = await adminClient.from('gestores')
+  const { data: novoGestor, error: gestorError } = await adminClient.from('gestores')
     .insert({
       user_id: authUser.user.id,
       nome,
@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
       ativo: false,
       ...(tenantId ? { tenant_id: tenantId } : {}),
     } as any)
+    .select('id').single()
 
   // Salva CPF separado apos insert (coluna nao esta nos tipos gerados ainda)
   if (!gestorError && cpf) {
@@ -48,6 +49,20 @@ export async function POST(req: NextRequest) {
     await adminClient.auth.admin.deleteUser(authUser.user.id)
     return NextResponse.json({ error: gestorError.message }, { status: 400 })
   }
+
+  // Cria aluno espelho com plano free; plano vira 'pro' quando assinar
+  try {
+    await (adminClient.from('alunos') as any).insert({
+      user_id: authUser.user.id,
+      nome,
+      email,
+      whatsapp: whatsapp.replace(/\D/g, ''),
+      cpf: cpf ? cpf.replace(/\D/g, '') : null,
+      plano: 'free',
+      gestor_id: novoGestor?.id ?? null,
+      ...(tenantId ? { tenant_id: tenantId } : {}),
+    })
+  } catch {}
 
   return NextResponse.json({ ok: true })
 }
