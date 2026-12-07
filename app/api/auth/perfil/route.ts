@@ -17,12 +17,12 @@ export async function GET(req: Request) {
 
   const admin = createServiceRoleClient()
 
-  // Se veio do painel gestor, verifica gestor primeiro
+  // Se veio do painel gestor, verifica PRO em alunos primeiro
   if (from === 'gestor') {
-    const { data: gestorRecord } = await admin.from('gestores')
-      .select('id, ativo').eq('user_id', user.id).maybeSingle()
-    if (gestorRecord) {
-      if (!gestorRecord.ativo) return NextResponse.json({ tipo: 'gestor_inativo' })
+    const { data: alunoProRecord } = await admin.from('alunos')
+      .select('id, plano').eq('user_id', user.id).maybeSingle()
+    if (alunoProRecord) {
+      if (alunoProRecord.plano !== 'pro') return NextResponse.json({ tipo: 'gestor_inativo' })
       return NextResponse.json({ tipo: 'gestor', redirect: '/pro' })
     }
   }
@@ -35,27 +35,24 @@ export async function GET(req: Request) {
     .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
   if (superRecord) return NextResponse.json({ tipo: 'super', redirect: '/super' })
 
-  const { data: gestorRecord } = await admin.from('gestores')
-    .select('id, ativo').eq('user_id', user.id).maybeSingle()
-
   const { data: alunoRecord } = await admin.from('alunos')
-    .select('whatsapp').eq('user_id', user.id).maybeSingle()
+    .select('id, plano, whatsapp').eq('user_id', user.id).maybeSingle()
 
-  // Se está no domínio admin mas é aluno/gestor → redireciona pro domínio correto
+  // Se está no domínio admin mas é aluno/PRO → redireciona pro domínio correto
   if (isDominioAdmin) {
     const dominioFree = host.replace(/^adm\./, 'uniavp.')
-    if (gestorRecord?.ativo) return NextResponse.json({ tipo: 'gestor', redirect: `https://${dominioFree}/pro` })
+    if (alunoRecord?.plano === 'pro') return NextResponse.json({ tipo: 'gestor', redirect: `https://${dominioFree}/pro` })
     if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `https://${dominioFree}/aluno/${alunoRecord.whatsapp}` })
     return NextResponse.json({ tipo: 'acesso_negado' })
   }
 
-  if (gestorRecord) {
-    if (!gestorRecord.ativo) {
-      // Upgrade pendente mas ainda é aluno — volta para o painel de aluno
-      if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })
+  if (alunoRecord) {
+    if (alunoRecord.plano === 'pro') return NextResponse.json({ tipo: 'gestor', redirect: '/pro' })
+    if (alunoRecord.plano !== 'pro') {
+      // Upgrade pendente — aluno FREE que tentou acessar /pro
+      if (alunoRecord.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })
       return NextResponse.json({ tipo: 'gestor_inativo' })
     }
-    return NextResponse.json({ tipo: 'gestor', redirect: '/pro' })
   }
 
   if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })

@@ -11,11 +11,8 @@ export async function GET() {
   const admin = createServiceRoleClient()
 
   // Descobre o tenant do usuario logado (aluno ou gestor)
-  const [{ data: alunoRow }, { data: gestorRow }] = await Promise.all([
-    admin.from('alunos').select('tenant_id').eq('user_id', user.id).maybeSingle(),
-    admin.from('gestores').select('tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-  ])
-  const tenantId = (alunoRow as any)?.tenant_id ?? (gestorRow as any)?.tenant_id ?? null
+  const { data: alunoRow } = await admin.from('alunos').select('tenant_id').eq('user_id', user.id).maybeSingle()
+  const tenantId = (alunoRow as any)?.tenant_id ?? null
 
   // Busca IDs dos alunos do mesmo tenant para filtrar pontos
   let alunoIdsQuery = admin.from('alunos').select('id')

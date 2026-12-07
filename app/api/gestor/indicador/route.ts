@@ -23,7 +23,7 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ error: 'Você não pode se indicar.' }, { status: 400 })
   }
 
-  let query = adminClient.from('gestores').select('id, nome').eq('whatsapp', wpp).eq('ativo', true)
+  let query = (adminClient.from('alunos') as any).select('gestor_id, nome').eq('whatsapp', wpp).eq('plano', 'pro')
   if (gestor.tenant_id) query = query.eq('tenant_id', gestor.tenant_id)
   const { data: indicador } = await query.maybeSingle()
 
@@ -32,7 +32,7 @@ export async function PUT(req: NextRequest) {
   }
 
   const { error } = await adminClient.from('gestores')
-    .update({ indicado_por_gestor_id: indicador.id })
+    .update({ indicado_por_gestor_id: indicador.gestor_id })
     .eq('id', gestor_id)
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 })

@@ -25,10 +25,10 @@ export default async function GestorCaptacaoPage({ params, searchParams }: { par
  const adminClient = createServiceRoleClient()
  const config = await getSiteConfig(host)
 
- const { data: gestor } = await adminClient.from('gestores')
+ const { data: gestor } = await (adminClient.from('alunos') as any)
  .select('nome, whatsapp, link_externo')
  .eq('whatsapp', params.gestorWhatsapp)
- .eq('ativo', true)
+ .eq('plano', 'pro')
  .maybeSingle()
 
  if (!gestor) notFound()

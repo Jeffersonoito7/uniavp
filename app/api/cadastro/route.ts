@@ -86,8 +86,8 @@ export async function POST(req: NextRequest) {
   if (gestor_whatsapp) {
     const wppLimpoGestor = gestor_whatsapp.replace(/\D/g, '')
     const wppAlt = wppLimpoGestor.startsWith('55') ? wppLimpoGestor.slice(2) : `55${wppLimpoGestor}`
-    const { data: gestorValido } = await adminClient.from('gestores')
-      .select('nome').eq('ativo', true)
+    const { data: gestorValido } = await adminClient.from('alunos')
+      .select('nome').eq('plano', 'pro')
       .in('whatsapp', [wppLimpoGestor, wppAlt])
       .maybeSingle()
     if (gestorValido) {
@@ -172,9 +172,9 @@ export async function POST(req: NextRequest) {
         .maybeSingle()
       let resolvedId = indExistente?.id ?? null
       if (!resolvedId) {
-        // Verifica se é gestor (PRO) para definir o tipo correto
-        const { data: gestorRef } = await adminClient.from('gestores')
-          .select('id').eq('whatsapp', refWpp).eq('ativo', true).maybeSingle()
+        // Verifica se é PRO para definir o tipo correto
+        const { data: gestorRef } = await adminClient.from('alunos')
+          .select('id').eq('whatsapp', refWpp).eq('plano', 'pro').maybeSingle()
         const tipoInd = gestorRef ? 'gestor' : 'consultor'
         const { data: indNovo } = await adminClient.from('indicadores')
           .insert({ nome: alunoRef.nome, tipo: tipoInd, whatsapp: refWpp, email: alunoRef.email ?? null })
@@ -184,8 +184,8 @@ export async function POST(req: NextRequest) {
       }
       if (resolvedId) {
         // Limite de 20 indicações apenas para FREE; PRO não tem limite
-        const { data: gestorRef } = await adminClient.from('gestores')
-          .select('id').eq('whatsapp', refWpp).eq('ativo', true).maybeSingle()
+        const { data: gestorRef } = await adminClient.from('alunos')
+          .select('id').eq('whatsapp', refWpp).eq('plano', 'pro').maybeSingle()
         if (gestorRef) {
           indicadorId = resolvedId
         } else {
@@ -245,7 +245,7 @@ export async function POST(req: NextRequest) {
   const [siteConfig, gestorDataRes, instanciaTenant, instanciaGestor] = await Promise.all([
     getSiteConfig(host),
     gestorWppLimpo
-      ? adminClient.from('gestores').select('id, link_externo').eq('whatsapp', gestorWppLimpo).eq('ativo', true).maybeSingle()
+      ? (adminClient.from('alunos') as any).select('gestor_id, link_externo').eq('whatsapp', gestorWppLimpo).eq('plano', 'pro').maybeSingle()
       : Promise.resolve({ data: null }),
     getInstanciaTenant(tenantId, adminClient),
     getInstanciaGestorPorNome(gestor_nome, adminClient, tenantId),
