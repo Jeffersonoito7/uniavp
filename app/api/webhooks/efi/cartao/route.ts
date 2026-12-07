@@ -59,6 +59,9 @@ export async function POST(req: NextRequest) {
       .update({ ativo: true, status_assinatura: 'ativo', plano_vencimento: vencimento })
       .eq('id', gestor.id)
 
+    // Dupla escrita: espelha PRO em alunos (webhook Efi cartão)
+    try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch {}
+
     await audit({
       acao: 'pagamento.confirmado',
       entidade: 'gestor_pagamentos',

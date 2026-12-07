@@ -297,6 +297,9 @@ export async function processarPixTxid(
       // Falha no update → lança para que o cron reprocesse
       if (updateErr) throw new Error(`Falha ao ativar gestor ${gestor.id}: ${updateErr.message}`)
 
+      // Dupla escrita: espelha PRO em alunos (Fase 2 da migration gestores→alunos)
+      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch {}
+
       await audit({
         acao: 'pagamento.confirmado',
         entidade: 'gestor_pagamentos',

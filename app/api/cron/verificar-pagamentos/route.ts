@@ -114,6 +114,8 @@ export async function GET(req: NextRequest) {
             ])
             continue
           }
+          // Dupla escrita: espelha PRO em alunos
+          try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: venc.toISOString() }).eq('whatsapp', gestor.whatsapp) } catch {}
           await reconciliarEquipeGestor(gestor.whatsapp, gestor.nome, admin).catch(() => {})
           ativados++
         } catch (eGestor: any) {
@@ -169,6 +171,8 @@ export async function GET(req: NextRequest) {
         ]).catch(() => {})
         continue
       }
+      // Dupla escrita: espelha PRO em alunos (cartão)
+      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: venc.toISOString() }).eq('whatsapp', gestor.whatsapp) } catch {}
 
       await reconciliarEquipeGestor(gestor.whatsapp, gestor.nome, admin).catch(() => {})
       ativadosCartao++

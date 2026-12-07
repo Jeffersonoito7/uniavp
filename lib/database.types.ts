@@ -527,6 +527,11 @@ export type Database = {
           user_id: string | null
           whatsapp: string
           whatsapp_validado: boolean | null
+          plano: string
+          status_assinatura: string | null
+          plano_vencimento: string | null
+          pix_txid: string | null
+          gestor_origem_id: string | null
         }
         Insert: {
           bio?: string | null
@@ -539,6 +544,11 @@ export type Database = {
           foto_perfil?: string | null
           foto_url?: string | null
           gestor_nome?: string | null
+          plano?: string
+          status_assinatura?: string | null
+          plano_vencimento?: string | null
+          pix_txid?: string | null
+          gestor_origem_id?: string | null
           gestor_whatsapp?: string | null
           id?: string
           indicador_id?: string | null
@@ -567,6 +577,7 @@ export type Database = {
           foto_perfil?: string | null
           foto_url?: string | null
           gestor_nome?: string | null
+          gestor_origem_id?: string | null
           gestor_whatsapp?: string | null
           id?: string
           indicador_id?: string | null
@@ -574,8 +585,12 @@ export type Database = {
           maior_streak?: number | null
           nome?: string
           numero_registro?: number | null
+          pix_txid?: string | null
+          plano?: string
+          plano_vencimento?: string | null
           setup_concluido?: boolean | null
           status?: string
+          status_assinatura?: string | null
           streak_atual?: number | null
           tenant_id?: string | null
           ultimo_estudo_em?: string | null

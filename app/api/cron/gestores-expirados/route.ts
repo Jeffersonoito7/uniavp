@@ -74,6 +74,9 @@ export async function GET(req: NextRequest) {
         .update({ status_assinatura: 'free', plano_vencimento: null })
         .eq('id', g.id)
 
+      // Dupla escrita: espelha FREE em alunos
+      try { await admin.from('alunos').update({ plano: 'free', status_assinatura: 'free', plano_vencimento: null }).eq('whatsapp', g.whatsapp) } catch {}
+
       await enviarWhatsApp(g.whatsapp,
         await getMensagem('pro_suspenso', varsGestor, admin, g.tenant_id), instancia)
       suspensos++
@@ -144,6 +147,9 @@ export async function GET(req: NextRequest) {
 
       if (updErr) continue
 
+      // Dupla escrita: espelha reativação PRO em alunos
+      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: venc }).eq('whatsapp', g.whatsapp) } catch {}
+
       const instancia = await instanciaDo(g.tenant_id)
       const appUrl2 = await getAppUrl(g.tenant_id)
       await enviarWhatsApp(g.whatsapp,
@@ -169,6 +175,9 @@ export async function GET(req: NextRequest) {
       await admin.from('gestores')
         .update({ ativo: true, status_assinatura: 'ativo', plano_vencimento: vencimento })
         .eq('id', g.id)
+
+      // Dupla escrita: espelha reativação gratuita PRO em alunos
+      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', g.whatsapp) } catch {}
 
       const instancia = await instanciaDo(g.tenant_id)
       await enviarWhatsApp(g.whatsapp,
