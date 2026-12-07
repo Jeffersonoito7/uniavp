@@ -203,9 +203,10 @@ export async function POST(req: Request) {
         notificationUrl: notifyUrl,
       })
 
-      const { data: pagamento } = await adminClient.from('gestor_pagamentos')
+      const { data: pagamento } = await (adminClient.from('gestor_pagamentos') as any)
         .insert({
           gestor_id: gestorId,
+          aluno_id: aluno.id,
           valor: valorAnual,
           status: 'pendente',
           tipo: 'cartao',
@@ -233,9 +234,10 @@ export async function POST(req: Request) {
       vencimentoDias: 3,
     })
 
-    const { data: pagamento } = await adminClient.from('gestor_pagamentos')
+    const { data: pagamento } = await (adminClient.from('gestor_pagamentos') as any)
       .insert({
         gestor_id: gestorId,
+        aluno_id: aluno.id,
         txid: paymentId,
         valor: valorPlano,
         status: 'pendente',

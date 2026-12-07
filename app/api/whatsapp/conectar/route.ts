@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
       await adminClient.from('admins').update({ whatsapp_instancia: instanceName }).eq('id', info.id)
     } else {
       await adminClient.from('gestores').update({ whatsapp_instancia: instanceName }).eq('id', info.id)
+      try { await (adminClient.from('alunos') as any).update({ whatsapp_instancia: instanceName }).eq('user_id', user.id) } catch {}
     }
 
     return NextResponse.json({ ok: true, instancia: instanceName, qrcode: data.qrcode?.base64 })

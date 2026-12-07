@@ -47,6 +47,7 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  await adminClient.from('gestores')
  .update({ trial_expira_em: trialExpira })
  .eq('id', gestor.id)
+ try { await (adminClient.from('alunos') as any).update({ trial_expira_em: trialExpira }).eq('whatsapp', gestor.whatsapp) } catch {}
  gestor.trial_expira_em = trialExpira
  }
 

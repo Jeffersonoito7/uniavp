@@ -26,7 +26,10 @@ export async function POST(req: NextRequest) {
   }).catch(() => {})
 
   if (admin) await adminClient.from('admins').update({ whatsapp_instancia: null }).eq('id', admin.id)
-  if (gestor) await adminClient.from('gestores').update({ whatsapp_instancia: null }).eq('id', gestor.id)
+  if (gestor) {
+    await adminClient.from('gestores').update({ whatsapp_instancia: null }).eq('id', gestor.id)
+    try { await (adminClient.from('alunos') as any).update({ whatsapp_instancia: null }).eq('user_id', user.id) } catch {}
+  }
 
   return NextResponse.json({ ok: true })
 }

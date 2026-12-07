@@ -124,6 +124,10 @@ export async function PUT(request: NextRequest) {
       : { plano: 'pro', status_assinatura: 'ativo', plano_vencimento: gestor.plano_vencimento as string | null }
     try { await adminClient.from('alunos').update(alunoUpdate).eq('whatsapp', gestor.whatsapp) } catch {}
   }
+  // Dupla escrita: espelha painel_gestao em alunos quando admin altera
+  if (gestor?.whatsapp && painel_gestao !== undefined) {
+    try { await (adminClient.from('alunos') as any).update({ painel_gestao }).eq('whatsapp', gestor.whatsapp) } catch {}
+  }
 
   if (gestor.user_id) {
     const authUpdates: Record<string, unknown> = {}
