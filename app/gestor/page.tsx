@@ -64,7 +64,8 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  // Back-fill defensivo: se o acesso é válido mas o flag `ativo` ficou
  // dessincronizado (false), corrige na origem para não repetir a inconsistência.
  if (!isAdminPreview && (trialAtivo || planoAtivo) && (gestor as any).ativo === false) {
- await adminClient.from('gestores').update({ ativo: true }).eq('id', gestor.id)
+   await adminClient.from('gestores').update({ ativo: true }).eq('id', gestor.id)
+   try { await adminClient.from('alunos').update({ plano: 'pro' }).eq('user_id', user.id) } catch {}
  }
 
 

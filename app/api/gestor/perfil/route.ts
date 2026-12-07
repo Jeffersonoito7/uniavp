@@ -20,12 +20,14 @@ export async function PUT(req: NextRequest) {
   const { error } = await adminClient.from('gestores').update(updates as any).eq('id', gestor.id)
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 400 })
 
-  // Sincroniza CPF para aluno se o gestor tiver um registro FREE sem CPF
-  if (updates.cpf) {
-    await adminClient.from('alunos')
-      .update({ cpf: updates.cpf })
-      .eq('user_id', user.id)
-      .is('cpf', null)
+  // Espelha campos de perfil em alunos
+  const alunoUpdates: Record<string, unknown> = {}
+  if (updates.nome !== undefined) alunoUpdates.nome = updates.nome
+  if (updates.link_externo !== undefined) alunoUpdates.link_externo = updates.link_externo
+  if (updates.meta_pixel_id !== undefined) alunoUpdates.meta_pixel_id = updates.meta_pixel_id
+  if (updates.cpf !== undefined) alunoUpdates.cpf = updates.cpf
+  if (Object.keys(alunoUpdates).length > 0) {
+    try { await (adminClient.from('alunos') as any).update(alunoUpdates).eq('user_id', user.id) } catch {}
   }
 
   return NextResponse.json({ ok: true })

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: NextRequest) {
   const ctx = await autenticarGestor('id')
   if (!ctx) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 404 })
-  const { gestor, admin: adminClient } = ctx
+  const { user, gestor, admin: adminClient } = ctx
 
   const formData = await req.formData()
   const foto = formData.get('foto') as File | null
@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
   const { data: { publicUrl } } = adminClient.storage.from('avatares').getPublicUrl(path)
 
   await adminClient.from('gestores').update({ foto_perfil: publicUrl }).eq('id', gestor.id)
+  try { await adminClient.from('alunos').update({ foto_perfil: publicUrl }).eq('user_id', user.id) } catch {}
 
   return NextResponse.json({ url: publicUrl })
 }
