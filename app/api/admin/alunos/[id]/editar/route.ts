@@ -89,8 +89,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const { data: gestor } = await adminClient.from('gestores').select('id, tenant_id').eq('user_id', userId).maybeSingle()
       if (gestor) {
         const updGestor: Record<string, unknown> = { ativo: true, status_assinatura: 'ativo', plano_vencimento: plano_vencimento ?? null }
-        // Back-fill de tenant quando o gestor estava sem vínculo, evitando que
-        // futuras atualizações por tenant (ex.: Ativar PRO) deixem de encontrá-lo.
         if (tid && !(gestor as any).tenant_id) updGestor.tenant_id = tid
         await (adminClient.from('gestores') as any).update(updGestor).eq('user_id', userId)
       } else {
@@ -100,12 +98,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           ...(tid ? { tenant_id: tid } : {}),
         } as any)
       }
+      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: plano_vencimento ?? null }).eq('user_id', userId) } catch {}
     } else {
       // Rebaixar para Free
       const { data: gestor } = await adminClient.from('gestores').select('id').eq('user_id', userId).maybeSingle()
       if (gestor) {
         await adminClient.from('gestores').update({ ativo: false, status_assinatura: 'free' }).eq('user_id', userId)
       }
+      try { await adminClient.from('alunos').update({ plano: 'free', status_assinatura: 'free', plano_vencimento: null }).eq('user_id', userId) } catch {}
     }
   }
 
