@@ -25,19 +25,17 @@ export default async function AlunosPage({ searchParams }: { searchParams: Promi
       .order('nome', { ascending: true }) as any
   )
 
-  // Buscar todos gestores ativos e fazer match por email em JS (case-insensitive)
-  // .in() do PostgREST e case-sensitive, entao nao usamos ele aqui
-  let gestoresQ = adminClient
-    .from('gestores')
+  // PROs por email para enriquecer a lista de alunos
+  let prosQ = (adminClient.from('alunos') as any)
     .select('email, status_assinatura, plano_vencimento')
-    .eq('ativo', true)
-  if (tid) gestoresQ = (gestoresQ as any).eq('tenant_id', tid)
-  const { data: gestoresAtivos } = await gestoresQ
+    .eq('plano', 'pro')
+  if (tid) prosQ = prosQ.eq('tenant_id', tid)
+  const { data: prosAtivos } = await prosQ
 
   const gestoresPorEmail: Record<string, { status_assinatura: string; plano_vencimento: string | null }> = {}
-  for (const g of gestoresAtivos ?? []) {
-    const key = ((g as any).email as string ?? '').toLowerCase()
-    if (key) gestoresPorEmail[key] = g as any
+  for (const g of prosAtivos ?? []) {
+    const key = (g.email as string ?? '').toLowerCase()
+    if (key) gestoresPorEmail[key] = g
   }
 
   const alunos = ((alunosRaw ?? []) as any[]).map((a: any) => {

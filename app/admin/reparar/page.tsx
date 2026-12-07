@@ -36,7 +36,7 @@ export default async function RepararPage() {
     .not('txid', 'is', null)
 
   // Normalizacao de whatsapp: puxa alunos do FREE para o painel PRO correto
-  let gq = adminClient.from('gestores').select('id, nome, whatsapp, ativo')
+  let gq = (adminClient.from('alunos') as any).select('nome, whatsapp').eq('plano', 'pro')
   if (tid) gq = gq.eq('tenant_id', tid)
   const { data: gestores } = await gq
 

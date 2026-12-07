@@ -19,8 +19,8 @@ export default async function CaptacaoPage() {
  ])
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
 
- const { data: gestores } = await adminClient.from('gestores')
- .select('id, nome, whatsapp').eq('ativo', true).order('nome')
+ const { data: gestores } = await (adminClient.from('alunos') as any)
+ .select('gestor_id, nome, whatsapp').eq('plano', 'pro').order('nome')
 
  const hdrs = await headers()
  const host = hdrs.get('host') || ''

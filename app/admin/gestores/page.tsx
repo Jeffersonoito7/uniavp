@@ -15,11 +15,13 @@ export default async function GestoresPage() {
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
  const tid = (adminRecord?.tenant_id ?? null) as string | null
 
- let q = (adminClient.from('gestores') as any)
- .select('id, nome, email, whatsapp, ativo, created_at, status_assinatura, plano_vencimento, trial_expira_em, cpf, painel_gestao')
+ let q = (adminClient.from('alunos') as any)
+ .select('gestor_id, nome, email, whatsapp, plano, created_at, status_assinatura, plano_vencimento, trial_expira_em, cpf, painel_gestao')
+ .eq('plano', 'pro')
  .order('created_at', { ascending: false })
  if (tid) q = q.eq('tenant_id', tid)
- const { data: gestores } = await q
+ const { data: gestoresRaw } = await q
+ const gestores = (gestoresRaw ?? []).map((g: any) => ({ ...g, id: g.gestor_id, ativo: g.plano === 'pro' }))
 
  return (
     <>

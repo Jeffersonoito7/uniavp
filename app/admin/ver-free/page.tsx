@@ -16,18 +16,11 @@ export default async function VerFreePage() {
  ])
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
 
- // Busca user_ids dos gestores ativos para excluir da lista FREE
- const { data: gestoresAtivos } = await adminClient.from('gestores')
- .select('user_id').eq('ativo', true)
- const userIdsPro = new Set((gestoresAtivos ?? []).map((g: any) => g.user_id).filter(Boolean))
-
- const { data: alunosRaw } = await adminClient.from('alunos')
+ const { data: alunos } = await adminClient.from('alunos')
  .select('id, nome, whatsapp, status, gestor_nome, user_id')
+ .eq('plano', 'free' as any)
  .order('nome')
  .limit(2000)
-
- // Filtra apenas FREE (quem não tem gestor ativo)
- const alunos = (alunosRaw ?? []).filter((a: any) => !userIdsPro.has(a.user_id))
 
  const statusCor: Record<string, string> = {
  ativo: '#02A153', concluido: '#6366f1', pausado: '#6366f1', desligado: '#e63946',

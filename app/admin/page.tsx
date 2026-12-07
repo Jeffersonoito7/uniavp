@@ -91,8 +91,8 @@ export default async function AdminDashboard({
    tq(adminClient.from('alunos').select('id', { count: 'exact', head: true })).not('data_formacao', 'is', null),
    tq(adminClient.from('aulas').select('id', { count: 'exact', head: true })),
    tq(adminClient.from('aulas').select('id', { count: 'exact', head: true })).eq('publicado', true),
-   tq(adminClient.from('gestores').select('id', { count: 'exact', head: true })),
-   tq(adminClient.from('gestores').select('id', { count: 'exact', head: true })).eq('ativo', true),
+   tq((adminClient.from('alunos') as any).select('id', { count: 'exact', head: true })).eq('plano', 'pro'),
+   tq((adminClient.from('alunos') as any).select('id', { count: 'exact', head: true })).eq('plano', 'pro').eq('status_assinatura', 'ativo'),
  ])
 
  const taxaConclusao = totalAlunos ? Math.round(((alunosConcluidos ?? 0) / (totalAlunos ?? 1)) * 100) : 0

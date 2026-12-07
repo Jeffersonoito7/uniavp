@@ -15,8 +15,9 @@ export default async function VerProPage() {
  ])
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
 
- const { data: gestores } = await adminClient.from('gestores')
- .select('id, nome, whatsapp, email, ativo')
+ const { data: gestores } = await (adminClient.from('alunos') as any)
+ .select('gestor_id, nome, whatsapp, email, plano')
+ .eq('plano', 'pro')
  .order('nome')
  .limit(100)
 
@@ -31,13 +32,13 @@ export default async function VerProPage() {
 
  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
  {(gestores ?? []).map((g: any) => (
- <div key={g.id} style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+ <div key={g.gestor_id ?? g.whatsapp} style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
  <div>
  <p style={{ fontWeight: 700, fontSize: 14, marginBottom: 2 }}>{g.nome}</p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)' }}>
  {g.whatsapp} · {g.email} ·{' '}
- <span style={{ color: g.ativo ? 'var(--avp-green)' : 'var(--avp-danger)', fontWeight: 600 }}>
- {g.ativo ? 'Ativo' : 'Inativo'}
+ <span style={{ color: 'var(--avp-green)', fontWeight: 600 }}>
+ {'Ativo'}
  </span>
  </p>
  </div>

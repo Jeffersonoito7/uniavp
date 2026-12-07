@@ -25,12 +25,14 @@ export default async function VincularAlunosPage() {
   if (tid) q = q.eq('tenant_id', tid)
   const { data: semGestor } = await q
 
-  // Gestores disponiveis
-  let gq = adminClient.from('gestores')
-    .select('id, nome, whatsapp, ativo, status_assinatura')
+  // PROs disponiveis
+  let gq = (adminClient.from('alunos') as any)
+    .select('gestor_id, nome, whatsapp, plano, status_assinatura')
+    .eq('plano', 'pro')
     .order('nome')
   if (tid) gq = gq.eq('tenant_id', tid)
-  const { data: gestores } = await gq
+  const { data: gestoresRaw } = await gq
+  const gestores = (gestoresRaw ?? []).map((g: any) => ({ ...g, id: g.gestor_id, ativo: true }))
 
   return (
     <>

@@ -19,15 +19,17 @@ export default async function UsuariosPage() {
  adminClient.from('alunos')
  .select('id, nome, whatsapp, email, status, created_at, gestor_nome, gestor_whatsapp, user_id, indicador:indicadores(whatsapp, nome)')
  .order('created_at', { ascending: false }),
- adminClient.from('gestores')
- .select('id, nome, email, whatsapp, ativo, created_at, user_id')
+ (adminClient.from('alunos') as any)
+ .select('gestor_id, nome, email, whatsapp, plano, created_at, user_id')
+ .eq('plano', 'pro')
  .order('created_at', { ascending: false }),
  ])
 
+ const gestoresMapped = (gestores ?? []).map((g: any) => ({ ...g, id: g.gestor_id, ativo: g.plano === 'pro' }))
  return (
  <UsuariosCliente
  consultoresIniciais={consultores ?? []}
- gestoresIniciais={gestores ?? []}
+ gestoresIniciais={gestoresMapped}
  />
  )
 }
