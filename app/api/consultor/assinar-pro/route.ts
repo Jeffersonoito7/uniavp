@@ -164,6 +164,7 @@ export async function POST(req: Request) {
     await adminClient.from('gestores')
       .update({ ativo: true, status_assinatura: 'ativo', plano_vencimento: vencimento, pix_txid: null })
       .eq('id', gestorId)
+    try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('user_id', user.id) } catch {}
     // Reconcilia equipe: migra alunos captados via link FREE para gestor_whatsapp
     reconciliarEquipeGestor(aluno.whatsapp, aluno.nome, adminClient).catch(() => {})
     return NextResponse.json({ ok: true, gratuito: true, incluso: true, vencimento })
@@ -179,6 +180,7 @@ export async function POST(req: Request) {
       await adminClient.from('gestores')
         .update({ ativo: true, status_assinatura: 'ativo', plano_vencimento: vencimento, pix_txid: null })
         .eq('id', gestorId)
+      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('user_id', user.id) } catch {}
       // Reconcilia equipe: migra alunos captados via link FREE para gestor_whatsapp
       reconciliarEquipeGestor(aluno.whatsapp, aluno.nome, adminClient).catch(() => {})
       return NextResponse.json({ ok: true, gratuito: true, vencimento })
