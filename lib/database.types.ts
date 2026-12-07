@@ -532,6 +532,7 @@ export type Database = {
           plano_vencimento: string | null
           pix_txid: string | null
           gestor_origem_id: string | null
+          gestor_id: string | null
         }
         Insert: {
           bio?: string | null
@@ -549,6 +550,7 @@ export type Database = {
           plano_vencimento?: string | null
           pix_txid?: string | null
           gestor_origem_id?: string | null
+          gestor_id?: string | null
           gestor_whatsapp?: string | null
           id?: string
           indicador_id?: string | null
@@ -578,6 +580,7 @@ export type Database = {
           foto_url?: string | null
           gestor_nome?: string | null
           gestor_origem_id?: string | null
+          gestor_id?: string | null
           gestor_whatsapp?: string | null
           id?: string
           indicador_id?: string | null
