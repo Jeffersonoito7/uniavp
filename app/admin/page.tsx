@@ -209,7 +209,7 @@ export default async function AdminDashboard({
    { href: '/admin/aulas-ao-vivo', label: 'Aulas ao Vivo', desc: 'Agendar transmissões' },
    { href: '/admin/contratos', label: 'Contratos', desc: 'Contratos digitais' },
    { href: '/admin/crm', label: 'CRM', desc: 'Interações e notas' },
-   { href: '/admin/gestores', label: 'Gestores PRO', desc: 'Planos ativos' },
+   { href: '/admin/gestores', label: 'Consultores PRO', desc: 'Planos ativos' },
    { href: '/admin/relatorio-conclusao', label: 'Relatório de Conclusão', desc: 'Diagnóstico completo' },
    { href: '/admin/funil-consultor', label: 'Funil Onboarding', desc: 'Quiz e perguntas do funil' },
  ]

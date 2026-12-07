@@ -87,7 +87,7 @@ export default async function SemAcessoPage() {
           <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: 0 }}>podem receber lembrete</p>
         </div>
         <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '16px 18px' }}>
-          <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--avp-text-dim)', marginBottom: 8 }}>Gestores envolvidos</p>
+          <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--avp-text-dim)', marginBottom: 8 }}>Consultores PRO envolvidos</p>
           <p style={{ fontSize: 32, fontWeight: 800, color: '#818cf8', margin: '0 0 4px', letterSpacing: '-0.02em' }}>{resumoGestores.length}</p>
           <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: 0 }}>cadastraram esses alunos</p>
         </div>
