@@ -4,7 +4,6 @@ import EventosWidget from '@/app/components/EventosWidget'
 import MuralNoticias from '@/app/components/MuralNoticias'
 import LogoutButton from '@/app/components/LogoutButton'
 import PushButton from '@/app/components/PushButton'
-import PWAInstallButton from '@/app/components/PWAInstallButton'
 import ThemeToggle from '@/app/components/ThemeToggle'
 
 type Props = {
@@ -45,8 +44,7 @@ export default function AlunoHeader({ whatsapp, aluno, siteConfig }: Props) {
  </a>
  <ThemeToggle inline />
  <PushButton />
- <PWAInstallButton />
- <MuralNoticias />
+<MuralNoticias />
  <EventosWidget />
  <a href={`/aluno/${whatsapp}/perfil`} aria-label="Meu perfil" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', marginLeft: 4 }}>
  <div aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #22c55e, #16a34a)', border: '2px solid rgba(74,222,128,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, color: '#fff', flexShrink: 0, boxShadow: '0 0 14px rgba(34,197,94,0.4)' }}>

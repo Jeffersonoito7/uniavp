@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { getSiteConfig } from '@/lib/site-config'
 import RegisterSW from './components/RegisterSW'
-import InstalarApp from './components/InstalarApp'
 import { headers } from 'next/headers'
 
 export const dynamic = 'force-dynamic'
@@ -73,7 +72,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
  <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem('avp-theme')==='light'){var e=document.documentElement;e.classList.add('light');var v={'--avp-black':'#f1f5f9','--avp-dark':'#e2e8f0','--avp-card':'#ffffff','--avp-card-hover':'#f8fafc','--avp-border':'#cbd5e1','--avp-text':'#0f172a','--avp-text-dim':'#475569','--avp-header-bg':'rgba(241,245,249,0.97)','--avp-sidebar':'#ffffff'};Object.keys(v).forEach(function(k){e.style.setProperty(k,v[k])})}}catch(e){}})()` }} />
  <RegisterSW />
  {children}
- <InstalarApp />
  </body>
  </html>
  )
