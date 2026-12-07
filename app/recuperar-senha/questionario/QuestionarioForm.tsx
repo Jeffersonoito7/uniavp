@@ -11,14 +11,11 @@ export default function QuestionarioForm({ logoUrl, siteNome }: { logoUrl: strin
   const [aba, setAba] = useState<Aba>('email')
   const [sucesso, setSucesso] = useState(false)
 
-  // --- aba email+telefone ---
+  // --- aba email: so envia link de recovery ---
   const [email, setEmail] = useState('')
-  const [telefone, setTelefone] = useState('')
-  const [senha, setSenha] = useState('')
-  const [confirmar, setConfirmar] = useState('')
-  const [verSenha, setVerSenha] = useState(false)
   const [loadingEmail, setLoadingEmail] = useState(false)
   const [erroEmail, setErroEmail] = useState('')
+  const [sucessoEmail, setSucessoEmail] = useState(false)
 
   // --- aba so whatsapp (OTP) ---
   const [etapaWpp, setEtapaWpp] = useState<EtapaWpp>('telefone')
@@ -34,23 +31,20 @@ export default function QuestionarioForm({ logoUrl, siteNome }: { logoUrl: strin
   async function enviarEmail(e: React.FormEvent) {
     e.preventDefault()
     setErroEmail('')
-    if (!email || !telefone) { setErroEmail('Preencha e-mail e telefone.'); return }
-    if (senha.length < 6) { setErroEmail('A nova senha deve ter pelo menos 6 caracteres.'); return }
-    if (senha !== confirmar) { setErroEmail('As senhas nao coincidem.'); return }
+    if (!email) { setErroEmail('Informe o e-mail.'); return }
 
     setLoadingEmail(true)
     try {
-      const res = await fetch('/api/auth/recuperar-questionario', {
+      const res = await fetch('/api/auth/recuperar-senha', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, telefone, novaSenha: senha }),
+        body: JSON.stringify({ email }),
       })
       const data = await res.json()
       if (res.ok && data.ok) {
-        setSucesso(true)
-        setTimeout(() => router.push('/login'), 2000)
+        setSucessoEmail(true)
       } else {
-        setErroEmail(data.error ?? 'Nao foi possivel redefinir a senha.')
+        setErroEmail(data.error ?? 'Nao foi possivel enviar o link.')
       }
     } catch {
       setErroEmail('Erro de conexao. Verifique sua internet.')
@@ -173,52 +167,40 @@ export default function QuestionarioForm({ logoUrl, siteNome }: { logoUrl: strin
                 ))}
               </div>
 
-              {/* Aba: sei meu e-mail */}
+              {/* Aba: sei meu e-mail — envia link de recovery, nao redefine direto */}
               {aba === 'email' && (
                 <>
-                  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, textAlign: 'center', marginBottom: 20, lineHeight: 1.6 }}>
-                    Confirme o <strong style={{ color: 'var(--avp-text)' }}>e-mail</strong> e o <strong style={{ color: 'var(--avp-text)' }}>telefone</strong> do cadastro e defina a nova senha.
-                  </p>
-                  {erroEmail && (
-                    <div style={{ background: '#e6394620', border: '1px solid #e63946', borderRadius: 8, padding: '10px 14px', color: '#e63946', fontSize: 14, marginBottom: 16 }}>
-                      {erroEmail}
+                  {sucessoEmail ? (
+                    <div style={{ textAlign: 'center', padding: '8px 0' }}>
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: 16 }}><polyline points="20 6 9 17 4 12"/></svg>
+                      <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 8 }}>Link enviado!</h3>
+                      <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, lineHeight: 1.6 }}>
+                        Enviamos um link de recuperacao para <strong style={{ color: 'var(--avp-text)' }}>{email}</strong>. Verifique sua caixa de entrada (e a pasta de spam).
+                      </p>
                     </div>
-                  )}
-                  <form onSubmit={enviarEmail} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    <div>
-                      <label style={lbl}>E-mail do cadastro</label>
-                      <input type="email" placeholder="seu@email.com" value={email}
-                        onChange={e => setEmail(e.target.value)} required style={inp} autoComplete="email" />
-                    </div>
-                    <div>
-                      <label style={lbl}>Telefone do cadastro</label>
-                      <PhoneInput value={telefone} onChange={setTelefone} required />
-                    </div>
-                    <div style={{ borderTop: '1px solid var(--avp-border)', paddingTop: 16 }}>
-                      <div style={{ marginBottom: 16 }}>
-                        <label style={lbl}>Nova senha</label>
-                        <div style={{ position: 'relative' }}>
-                          <input type={verSenha ? 'text' : 'password'} placeholder="Minimo 6 caracteres"
-                            value={senha} onChange={e => setSenha(e.target.value)} required minLength={6}
-                            style={{ ...inp, paddingRight: 44 }} autoComplete="new-password" />
-                          <button type="button" onClick={() => setVerSenha(v => !v)}
-                            style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--avp-text-dim)', display: 'flex' }}>
-                            <Eye v={verSenha} />
-                          </button>
+                  ) : (
+                    <>
+                      <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, textAlign: 'center', marginBottom: 20, lineHeight: 1.6 }}>
+                        Informe seu <strong style={{ color: 'var(--avp-text)' }}>e-mail</strong> de cadastro. Enviaremos um link para criar uma nova senha.
+                      </p>
+                      {erroEmail && (
+                        <div style={{ background: '#e6394620', border: '1px solid #e63946', borderRadius: 8, padding: '10px 14px', color: '#e63946', fontSize: 14, marginBottom: 16 }}>
+                          {erroEmail}
                         </div>
-                      </div>
-                      <div>
-                        <label style={lbl}>Confirmar nova senha</label>
-                        <input type={verSenha ? 'text' : 'password'} placeholder="Repita a senha"
-                          value={confirmar} onChange={e => setConfirmar(e.target.value)} required minLength={6}
-                          style={inp} autoComplete="new-password" />
-                      </div>
-                    </div>
-                    <button type="submit" disabled={loadingEmail}
-                      style={{ background: 'var(--grad-brand)', color: '#fff', border: 'none', borderRadius: 10, padding: '14px', fontWeight: 700, fontSize: 15, cursor: loadingEmail ? 'not-allowed' : 'pointer', opacity: loadingEmail ? 0.7 : 1 }}>
-                      {loadingEmail ? 'Verificando...' : 'Redefinir senha'}
-                    </button>
-                  </form>
+                      )}
+                      <form onSubmit={enviarEmail} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                        <div>
+                          <label style={lbl}>E-mail do cadastro</label>
+                          <input type="email" placeholder="seu@email.com" value={email}
+                            onChange={e => setEmail(e.target.value)} required style={inp} autoComplete="email" />
+                        </div>
+                        <button type="submit" disabled={loadingEmail}
+                          style={{ background: 'var(--grad-brand)', color: '#fff', border: 'none', borderRadius: 10, padding: '14px', fontWeight: 700, fontSize: 15, cursor: loadingEmail ? 'not-allowed' : 'pointer', opacity: loadingEmail ? 0.7 : 1 }}>
+                          {loadingEmail ? 'Enviando...' : 'Enviar link de recuperacao'}
+                        </button>
+                      </form>
+                    </>
+                  )}
                 </>
               )}
 
