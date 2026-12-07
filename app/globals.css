@@ -138,6 +138,7 @@ body { min-height: 100vh; }
 .text-gradient { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .bg-gradient { background: var(--grad-brand); }
 button { cursor: pointer; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
 input, select, textarea { font-family: inherit; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
