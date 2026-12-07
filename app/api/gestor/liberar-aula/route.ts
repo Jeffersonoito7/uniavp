@@ -1,19 +1,14 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 import { enviarPushParaAluno } from '@/lib/push'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, nome').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await autenticarGestor('id, nome')
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
   const { progresso_id, espera_horas } = await req.json()
   if (!progresso_id) return NextResponse.json({ error: 'progresso_id obrigatório' }, { status: 400 })
@@ -42,14 +37,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, whatsapp').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await autenticarGestor('id, whatsapp')
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
   // Busca consultores do gestor com liberações pendentes
   const { data: alunos } = await adminClient.from('alunos')

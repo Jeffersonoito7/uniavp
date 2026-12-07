@@ -1,20 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 async function getGestor() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return null
-  const admin = createServiceRoleClient()
-  const { data: gestor } = await (admin as any).from('gestores')
-    .select('id, nome, painel_gestao')
-    .eq('user_id', user.id)
-    .eq('ativo', true)
-    .maybeSingle()
-  if (!gestor?.painel_gestao) return null
-  return { gestor, admin }
+  const ctx = await autenticarGestor('id, nome, painel_gestao')
+  if (!ctx || !(ctx.gestor as any).painel_gestao) return null
+  return { gestor: ctx.gestor, admin: ctx.admin }
 }
 
 // GET: busca meta e resultados do mes

@@ -1,17 +1,13 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 async function getGestor() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return null
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, whatsapp').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  return gestor ? { gestor, adminClient } : null
+  const ctx = await autenticarGestor('id, whatsapp')
+  if (!ctx) return null
+  return { gestor: ctx.gestor, adminClient: ctx.admin }
 }
 
 export async function GET() {

@@ -1,18 +1,13 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 export async function PUT(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id').eq('user_id', user.id).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Não encontrado' }, { status: 404 })
+  const ctx = await autenticarGestor('id')
+  if (!ctx) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
+  const { user, gestor, admin: adminClient } = ctx
 
   const { nome, link_externo, cpf, meta_pixel_id } = await req.json()
 

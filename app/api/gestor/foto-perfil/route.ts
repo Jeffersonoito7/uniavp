@@ -1,17 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id').eq('user_id', user.id).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 404 })
+  const ctx = await autenticarGestor('id')
+  if (!ctx) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 404 })
+  const { gestor, admin: adminClient } = ctx
 
   const formData = await req.formData()
   const foto = formData.get('foto') as File | null

@@ -1,20 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 export async function DELETE(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, whatsapp')
-    .eq('user_id', user.id)
-    .eq('ativo', true)
-    .maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 403 })
+  const ctx = await autenticarGestor('id, whatsapp')
+  if (!ctx) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
   const { alunoId } = await req.json()
 
@@ -37,17 +29,9 @@ export async function DELETE(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, whatsapp')
-    .eq('user_id', user.id)
-    .eq('ativo', true)
-    .maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 403 })
+  const ctx = await autenticarGestor('id, whatsapp')
+  if (!ctx) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
   const { alunoId, status } = await req.json()
   if (!['ativo', 'pausado'].includes(status)) {

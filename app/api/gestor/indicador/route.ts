@@ -1,26 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 export async function PUT(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
+  const ctx = await autenticarGestor('id, whatsapp, tenant_id, indicado_por_gestor_id')
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
-  const adminClient = createServiceRoleClient()
   const { gestor_id, indicador_whatsapp } = await req.json()
 
   if (!gestor_id) return NextResponse.json({ error: 'gestor_id obrigatório' }, { status: 400 })
-
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, user_id, whatsapp, tenant_id, indicado_por_gestor_id')
-    .eq('id', gestor_id)
-    .maybeSingle()
-
-  if (!gestor || gestor.user_id !== user.id) {
-    return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
-  }
+  if (gestor_id !== gestor.id) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   if (gestor.indicado_por_gestor_id) {
     return NextResponse.json({ error: 'Indicador já registrado e não pode ser alterado.' }, { status: 400 })

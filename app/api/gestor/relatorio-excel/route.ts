@@ -1,18 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 import * as XLSX from 'xlsx'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, nome, whatsapp').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await autenticarGestor('id, nome, whatsapp')
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const { gestor, admin: adminClient } = ctx
 
   const { data: consultores } = await adminClient.from('alunos')
     .select('id, nome, whatsapp, email, status, created_at, streak_atual, maior_streak, ultimo_estudo_em')

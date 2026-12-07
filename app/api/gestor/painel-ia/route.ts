@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,18 +22,9 @@ Você ajuda o gestor a:
 Responda sempre em português do Brasil. Seja objetivo. Quando o gestor descrever um problema, dê uma orientação prática com passos claros.`
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const admin = createServiceRoleClient()
-  const { data: gestor } = await (admin as any).from('gestores')
-    .select('id, nome, painel_gestao')
-    .eq('user_id', user.id)
-    .eq('ativo', true)
-    .maybeSingle()
-
-  if (!gestor?.painel_gestao) return NextResponse.json({ error: 'Sem acesso' }, { status: 403 })
+  const ctx = await autenticarGestor('id, nome, painel_gestao')
+  if (!ctx || !(ctx.gestor as any).painel_gestao) return NextResponse.json({ error: 'Sem acesso' }, { status: 403 })
+  const { gestor, admin } = ctx
 
   const { mensagem } = await req.json()
   if (!mensagem?.trim()) return NextResponse.json({ error: 'Mensagem vazia' }, { status: 400 })
@@ -79,18 +70,9 @@ export async function POST(req: NextRequest) {
 
 // GET: retorna historico do chat
 export async function GET() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const admin = createServiceRoleClient()
-  const { data: gestor } = await (admin as any).from('gestores')
-    .select('id, painel_gestao')
-    .eq('user_id', user.id)
-    .eq('ativo', true)
-    .maybeSingle()
-
-  if (!gestor?.painel_gestao) return NextResponse.json({ error: 'Sem acesso' }, { status: 403 })
+  const ctx = await autenticarGestor('id, painel_gestao')
+  if (!ctx || !ctx.gestor.painel_gestao) return NextResponse.json({ error: 'Sem acesso' }, { status: 403 })
+  const { gestor, admin } = ctx
 
   const { data } = await (admin as any).from('gestor_chat_ia')
     .select('id, role, conteudo, created_at')

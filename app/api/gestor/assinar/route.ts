@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 import { criarCobrancaPixMP } from '@/lib/mercadopago'
 import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indicados'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
@@ -9,16 +9,9 @@ import { vencimentoMeses } from '@/lib/date-utils'
 export const dynamic = 'force-dynamic'
 
 export async function POST() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, nome, whatsapp, status_assinatura, plano_vencimento, tenant_id')
-    .eq('user_id', user.id).eq('ativo', true).maybeSingle()
-
-  if (!gestor) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 404 })
+  const ctx = await autenticarGestor('id, nome, whatsapp, status_assinatura, plano_vencimento, tenant_id')
+  if (!ctx) return NextResponse.json({ error: 'Gestor não encontrado' }, { status: 404 })
+  const { user, gestor, admin: adminClient } = ctx
 
   // Verifica se já tem pagamento pendente
   const { data: pagPendente } = await adminClient.from('gestor_pagamentos')
@@ -130,16 +123,9 @@ export async function POST() {
 }
 
 export async function GET() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-
-  const adminClient = createServiceRoleClient()
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('id, whatsapp, status_assinatura, trial_expira_em, plano_vencimento, tenant_id')
-    .eq('user_id', user.id).maybeSingle()
-
-  if (!gestor) return NextResponse.json({ error: 'Não encontrado' }, { status: 404 })
+  const ctx = await autenticarGestor('id, whatsapp, status_assinatura, trial_expira_em, plano_vencimento, tenant_id')
+  if (!ctx) return NextResponse.json({ error: 'Não encontrado' }, { status: 404 })
+  const { gestor, admin: adminClient } = ctx
 
   const agora = new Date()
   const trialAtivo = gestor.status_assinatura === 'trial' && gestor.trial_expira_em && new Date(gestor.trial_expira_em) > agora

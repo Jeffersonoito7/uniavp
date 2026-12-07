@@ -1,17 +1,12 @@
 import { NextResponse } from 'next/server'
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { autenticarGestor } from '@/lib/gestor-context'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
-
-  const admin = createServiceRoleClient()
-  const { data: gestor } = await admin.from('gestores')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!gestor) return NextResponse.json({ error: 'Não autorizado' }, { status: 403 })
+  const ctx = await autenticarGestor('id, tenant_id')
+  if (!ctx) return NextResponse.json({ error: 'Não autorizado' }, { status: 403 })
+  const { gestor, admin } = ctx
 
   let modulosQ = admin.from('modulos')
     .select('id, titulo, ordem, descricao, capa_url')
