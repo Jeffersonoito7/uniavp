@@ -68,7 +68,7 @@ export default function HeroBanner({
             {siteNome}
           </p>
           <h1 style={{ fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.5px', margin: '0 0 8px', color: '#ffffff' }}>
-            Olá, <span style={{ color: corSecundaria }}>{firstName}</span>!
+            Olá, <span style={{ color: 'rgba(255,255,255,0.75)' }}>{firstName}</span>!
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, margin: 0 }}>
             {progressoGeral < 100
@@ -126,11 +126,13 @@ export default function HeroBanner({
             </div>
             <Link
               href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}`}
-              className="btn btn-primary"
+              className="btn"
               style={{
                 textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap',
-                background: `linear-gradient(135deg, ${corPrimaria}, ${corSecundaria})`,
-                boxShadow: `0 4px 16px ${rgba(0.4)}`,
+                background: '#ffffff',
+                color: corPrimaria,
+                fontWeight: 800,
+                boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
                 borderRadius: 10,
               }}
             >
