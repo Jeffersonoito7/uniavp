@@ -73,7 +73,7 @@ export default function SetupInicial({
  </p>
  <h2 style={{ fontSize: 26, fontWeight: 900, marginBottom: 12 }}>Cadastre-se no Sistema Parceiro</h2>
  <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 15, lineHeight: 1.7, marginBottom: 28 }}>
- Para ter acesso completo às aulas, você precisa se cadastrar no sistema parceiro do seu gestor.
+ Para ter acesso completo às aulas, você precisa se cadastrar no sistema parceiro da plataforma.
  </p>
 
  <div style={{ background: 'rgba(2,161,83,0.08)', border: '2px solid rgba(2,161,83,0.4)', borderRadius: 20, padding: '28px 24px', marginBottom: 20 }}>
@@ -85,7 +85,7 @@ export default function SetupInicial({
  </a>
  ) : (
  <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.6)', marginBottom: 14, lineHeight: 1.6 }}>
- Solicite o link de cadastro ao seu gestor e acesse o sistema parceiro antes de continuar.
+ Solicite o link de cadastro à plataforma e acesse o sistema parceiro antes de continuar.
  </p>
  )}
  </div>

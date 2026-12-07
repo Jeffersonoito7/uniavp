@@ -48,7 +48,7 @@ export default function CountdownAoVivo({ aoVivoData, aoVivoLink, plataforma }: 
  {fmt(h)}:{fmt(m)}:{fmt(s)} para o início
  </p>
  </div>
- <span style={{ background: '#33368720', color: '#6366f1', borderRadius: 20, padding: '4px 12px', fontSize: 12, fontWeight: 700 }}>{plataforma.toUpperCase()}</span>
+ <span style={{ background: 'rgba(34,197,94,0.12)', color: 'var(--avp-green)', borderRadius: 20, padding: '4px 12px', fontSize: 12, fontWeight: 700 }}>{plataforma.toUpperCase()}</span>
  </div>
  )
 }

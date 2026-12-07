@@ -37,7 +37,7 @@ export default function CertificadoCard({
         padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(129,140,248,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(34,197,94,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <span style={{ fontSize: 20 }}>🎓</span>
           </div>
           <div>
@@ -46,7 +46,7 @@ export default function CertificadoCard({
           </div>
         </div>
         <button onClick={() => setAberto(true)} style={{
-          background: '#818cf8', color: '#fff', border: 'none', borderRadius: 8,
+          background: 'var(--avp-green)', color: '#fff', border: 'none', borderRadius: 8,
           padding: '8px 16px', fontWeight: 700, fontSize: 13, cursor: 'pointer', flexShrink: 0
         }}>Ver certificado</button>
       </div>

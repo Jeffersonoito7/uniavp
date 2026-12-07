@@ -59,8 +59,8 @@ export default function SupportChat({ painel, bottomOffset = 24 }: { painel?: st
  style={{
  position: 'fixed', bottom: bottomOffset, right: 24, zIndex: 9000,
  width: 52, height: 52, borderRadius: '50%',
- background: '#4f46e5',
- border: 'none', cursor: 'pointer', boxShadow: '0 4px 20px rgba(79,70,229,0.4)',
+ background: 'var(--avp-green)',
+ border: 'none', cursor: 'pointer', boxShadow: '0 4px 20px rgba(34,197,94,0.35)',
  display: 'flex', alignItems: 'center', justifyContent: 'center',
  transition: 'transform 0.2s',
  }}
@@ -93,7 +93,7 @@ export default function SupportChat({ painel, bottomOffset = 24 }: { painel?: st
  }}>
  {/* Header */}
  <div style={{
- padding: '14px 16px', background: '#4f46e5',
+ padding: '14px 16px', background: 'var(--avp-green)',
  display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
  }}>
  <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -115,7 +115,7 @@ export default function SupportChat({ painel, bottomOffset = 24 }: { painel?: st
  <div key={i} style={{ display: 'flex', justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start' }}>
  <div style={{
  maxWidth: '82%', padding: '9px 13px', borderRadius: m.role === 'user' ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
- background: m.role === 'user' ? '#4f46e5' : 'var(--avp-black)',
+ background: m.role === 'user' ? 'var(--avp-green)' : 'var(--avp-black)',
  border: m.role === 'user' ? 'none' : '1px solid var(--avp-border)',
  color: 'var(--avp-text)', fontSize: 13, lineHeight: 1.5,
  whiteSpace: 'pre-wrap',

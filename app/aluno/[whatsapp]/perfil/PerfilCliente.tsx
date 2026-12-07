@@ -42,7 +42,7 @@ type Aluno = {
 
 const STATUS_LABEL: Record<string, { label: string; color: string; bg: string }> = {
  ativo: { label: 'Ativo', color: '#02A153', bg: '#02A15315' },
- concluido: { label: 'Formado', color: '#6366f1', bg: '#6366f115' },
+ concluido: { label: 'Formado', color: '#22c55e', bg: '#22c55e15' },
  pausado: { label: 'Pausado', color: '#f59e0b', bg: '#f59e0b15' },
  desligado: { label: 'Desligado', color: '#ef4444', bg: '#ef444415' },
 }

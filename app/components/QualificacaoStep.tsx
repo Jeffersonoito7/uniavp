@@ -100,7 +100,7 @@ export default function QualificacaoStep({ gestorNome, siteNome, onAprovado }: P
  <span style={{ fontSize: 12, color: '#60a5fa', fontWeight: 700 }}>{progresso}%</span>
  </div>
  <div style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 100, height: 4 }}>
- <div style={{ width: `${progresso}%`, height: '100%', background: '#4f46e5', borderRadius: 100, transition: 'width 0.4s ease' }} />
+ <div style={{ width: `${progresso}%`, height: '100%', background: 'var(--avp-green)', borderRadius: 100, transition: 'width 0.4s ease' }} />
  </div>
  </div>
 

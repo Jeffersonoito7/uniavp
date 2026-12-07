@@ -74,7 +74,7 @@ export default function IndicadorPopup({ entityId, entityWhatsapp, tipo }: Props
     >
       <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 18, width: '100%', maxWidth: 460, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.6)' }}>
 
-        <div style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #818cf8 100%)', padding: '28px 28px 22px', position: 'relative' }}>
+        <div style={{ background: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)', padding: '28px 28px 22px', position: 'relative' }}>
           <button
             onClick={adiar}
             style={{ position: 'absolute', top: 14, right: 14, background: 'rgba(0,0,0,0.25)', border: 'none', borderRadius: '50%', width: 32, height: 32, cursor: 'pointer', color: '#fff', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}

@@ -8,7 +8,7 @@ type Props = {
  corPrimaria?: string
 }
 
-export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimaria = '#4f46e5' }: Props) {
+export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimaria = '#22c55e' }: Props) {
  const hex = corPrimaria.replace('#', '')
  const r = parseInt(hex.slice(0, 2), 16)
  const g = parseInt(hex.slice(2, 4), 16)

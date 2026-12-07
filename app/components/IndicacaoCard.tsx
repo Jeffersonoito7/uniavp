@@ -174,7 +174,7 @@ export default function IndicacaoCard({
           <div style={{
             width: `${pct}%`,
             height: '100%',
-            background: limiteBatido ? '#4f46e5' : pct >= 75 ? '#f59e0b' : '#22c55e',
+            background: limiteBatido ? 'var(--avp-green)' : pct >= 75 ? '#f59e0b' : '#22c55e',
             borderRadius: 100,
             transition: 'width 0.4s',
           }} />
@@ -188,10 +188,10 @@ export default function IndicacaoCard({
 
       {limiteBatido ? (
         /* CTA de upgrade */
-        <div style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.3)', borderRadius: 12, padding: '18px 20px', textAlign: 'center' }}>
+        <div style={{ background: 'rgba(34,197,94,0.07)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: 12, padding: '18px 20px', textAlign: 'center' }}>
           <p style={{ fontWeight: 800, fontSize: 15, marginBottom: 6 }}>Limite atingido: 20 indicações</p>
           <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>
-            Com o <strong style={{ color: '#818cf8' }}>UNIAVP PRO</strong> você indica sem limites e acessa o painel de gestão.
+            Com o <strong style={{ color: 'var(--avp-green)' }}>UNIAVP PRO</strong> você indica sem limites e acessa o painel de gestão.
           </p>
           <a href="/assinar-pro" className="btn btn-primary" style={{ textDecoration: 'none' }}>
             Quero ser UNIAVP PRO

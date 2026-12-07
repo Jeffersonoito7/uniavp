@@ -306,7 +306,7 @@ export default function FunilCaptacao({
  )}
 
  <button type="submit" disabled={loading}
- className="btn btn-full btn-lg" style={{ marginTop: 4, background: plano === 'pro' ? '#4f46e5' : '#3b82f6', fontSize: 16 }}>
+ className="btn btn-full btn-lg" style={{ marginTop: 4, background: 'var(--avp-green)', fontSize: 16 }}>
  {loading ? 'Criando conta...' : plano === 'pro' ? 'Criar conta e ir para o pagamento PRO' : 'Iniciar minha formação'}
  </button>
  </form>
@@ -381,7 +381,7 @@ export default function FunilCaptacao({
  </p>
  <h2 style={{ fontSize: 26, fontWeight: 900, marginBottom: 12 }}>Cadastre-se no Sistema Parceiro</h2>
  <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 15, lineHeight: 1.7, marginBottom: 28 }}>
- Sua conta na plataforma foi criada. Agora você precisa se cadastrar também no sistema do seu gestor para ativar seu acesso completo.
+ Sua conta na plataforma foi criada. Agora você precisa se cadastrar também no sistema parceiro para ativar seu acesso completo.
  </p>
 
  <div style={{ background: 'rgba(2,161,83,0.08)', border: '2px solid rgba(2,161,83,0.4)', borderRadius: 20, padding: '28px 24px', marginBottom: 20 }}>
@@ -393,7 +393,7 @@ export default function FunilCaptacao({
  </a>
  ) : (
  <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.6)', marginBottom: 14, lineHeight: 1.6 }}>
- Solicite o link de cadastro ao seu gestor e acesse o sistema parceiro antes de continuar.
+ Solicite o link de cadastro à plataforma e acesse o sistema parceiro antes de continuar.
  </p>
  )}
  <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', margin: 0 }}>

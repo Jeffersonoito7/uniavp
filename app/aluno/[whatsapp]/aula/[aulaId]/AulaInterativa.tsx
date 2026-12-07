@@ -183,7 +183,7 @@ export default function AulaInterativa({
  </p>
  )}
  <button onClick={handleLinkClick}
- style={{ background: '#4f46e5', color: '#fff', border: 'none', borderRadius: 10, padding: '14px 32px', fontWeight: 700, fontSize: 15, cursor: 'pointer', width: '100%' }}>
+ style={{ background: 'var(--avp-green)', color: '#fff', border: 'none', borderRadius: 10, padding: '14px 32px', fontWeight: 700, fontSize: 15, cursor: 'pointer', width: '100%' }}>
  {linkExternoTitulo || 'Cadastre-se na plataforma parceira'}
  </button>
  </div>
