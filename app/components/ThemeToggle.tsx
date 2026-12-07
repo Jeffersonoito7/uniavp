@@ -3,15 +3,17 @@ import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 const LIGHT_VARS: Record<string, string> = {
-  '--avp-black': '#f1f5f9',
+  '--avp-black': '#eef2f8',
   '--avp-dark': '#e2e8f0',
   '--avp-card': '#ffffff',
-  '--avp-card-hover': '#f8fafc',
-  '--avp-border': '#cbd5e1',
-  '--avp-text': '#0f172a',
-  '--avp-text-dim': '#475569',
-  '--avp-header-bg': 'rgba(241,245,249,0.97)',
+  '--avp-card-hover': '#f5f7fb',
+  '--avp-border': '#d4dce9',
+  '--avp-text': '#111827',
+  '--avp-text-dim': '#6b7280',
+  '--avp-header-bg': 'rgba(238,242,248,0.97)',
   '--avp-sidebar': '#ffffff',
+  '--avp-bg': '#eef2f8',
+  '--avp-accent': '#1c6ef2',
 }
 
 function applyTheme(isLight: boolean) {

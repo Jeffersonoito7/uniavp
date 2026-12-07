@@ -15,17 +15,17 @@
 }
 
 html.light {
-  --avp-black: #f1f5f9;
+  --avp-black: #eef2f8;
   --avp-dark: #e2e8f0;
   --avp-card: #ffffff;
-  --avp-card-hover: #f8fafc;
-  --avp-border: #cbd5e1;
-  --avp-text: #0f172a;
-  --avp-text-dim: #475569;
-  --avp-header-bg: rgba(241,245,249,0.97);
+  --avp-card-hover: #f5f7fb;
+  --avp-border: #d4dce9;
+  --avp-text: #111827;
+  --avp-text-dim: #6b7280;
+  --avp-header-bg: rgba(238,242,248,0.97);
   --avp-sidebar: #ffffff;
-  --avp-bg: #f1f5f9;
-  --avp-accent: #4f46e5;
+  --avp-bg: #eef2f8;
+  --avp-accent: #1c6ef2;
 }
 
 /* Logo fica preta no tema claro */
@@ -138,7 +138,7 @@ body { min-height: 100vh; }
 .text-gradient { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .bg-gradient { background: var(--grad-brand); }
 button { cursor: pointer; font-family: inherit; }
-a { color: inherit; text-decoration: none; }
+a, a:visited { color: inherit; text-decoration: none; }
 input, select, textarea { font-family: inherit; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -421,7 +421,8 @@ html.light .alert-info    { background: #ede9fe; border-color: #a5b4fc; color: #
 }
 
 /* ── Sidebar admin ── */
-.sb-link {
+.sb-link,
+.sb-link:visited {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 12px; border-radius: 10px;
   font-size: 13px; font-weight: 500;

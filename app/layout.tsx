@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
  </head>
  <body style={{ overflowX: 'hidden' }}>
  {/* Aplica tema antes da hidratação para evitar flash */}
- <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem('avp-theme')==='light'){var e=document.documentElement;e.classList.add('light');var v={'--avp-black':'#f1f5f9','--avp-dark':'#e2e8f0','--avp-card':'#ffffff','--avp-card-hover':'#f8fafc','--avp-border':'#cbd5e1','--avp-text':'#0f172a','--avp-text-dim':'#475569','--avp-header-bg':'rgba(241,245,249,0.97)','--avp-sidebar':'#ffffff'};Object.keys(v).forEach(function(k){e.style.setProperty(k,v[k])})}}catch(e){}})()` }} />
+ <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem('avp-theme')==='light'){var e=document.documentElement;e.classList.add('light');var v={'--avp-black':'#eef2f8','--avp-dark':'#e2e8f0','--avp-card':'#ffffff','--avp-card-hover':'#f5f7fb','--avp-border':'#d4dce9','--avp-text':'#111827','--avp-text-dim':'#6b7280','--avp-header-bg':'rgba(238,242,248,0.97)','--avp-sidebar':'#ffffff','--avp-bg':'#eef2f8','--avp-accent':'#1c6ef2'};Object.keys(v).forEach(function(k){e.style.setProperty(k,v[k])})}}catch(e){}})()` }} />
  <RegisterSW />
  {children}
  </body>
