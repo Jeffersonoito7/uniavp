@@ -66,6 +66,11 @@ export async function POST(req: NextRequest) {
         continue
       }
 
+      // Dupla escrita: espelha PRO em alunos (reparar-gestores)
+      if (gestor.whatsapp) {
+        try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch {}
+      }
+
       await audit({
         acao: 'pagamento.confirmado',
         entidade: 'gestor_pagamentos',

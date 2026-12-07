@@ -117,6 +117,14 @@ export async function PUT(request: NextRequest) {
     await (adminClient.from('gestores') as any).update({ cpf: cpfLimpo }).eq('id', id)
   }
 
+  // Dupla escrita: espelha status PRO/FREE em alunos quando admin altera ativo
+  if (gestor?.whatsapp && ativo !== undefined) {
+    const alunoUpdate = ativo === false
+      ? { plano: 'free', status_assinatura: 'free', plano_vencimento: null as string | null }
+      : { plano: 'pro', status_assinatura: 'ativo', plano_vencimento: gestor.plano_vencimento as string | null }
+    try { await adminClient.from('alunos').update(alunoUpdate).eq('whatsapp', gestor.whatsapp) } catch {}
+  }
+
   if (gestor.user_id) {
     const authUpdates: Record<string, unknown> = {}
     if (email) authUpdates.email = email

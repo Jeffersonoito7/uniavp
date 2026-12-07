@@ -51,6 +51,11 @@ export async function POST(req: NextRequest) {
     .maybeSingle()
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 400 })
 
+  // Dupla escrita: espelha PRO em alunos (ativação manual pelo admin)
+  if (gestor?.whatsapp) {
+    try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch {}
+  }
+
   // Reconcilia equipe: migra alunos captados quando era FREE (indicador_id) e corrige DDI
   if (gestor?.whatsapp) {
     reconciliarEquipeGestor(gestor.whatsapp, gestor.nome, adminClient).catch(() => {})
