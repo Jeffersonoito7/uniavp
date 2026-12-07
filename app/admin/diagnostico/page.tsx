@@ -87,7 +87,7 @@ export default async function DiagnosticoPage() {
         ]} />
       </Section>
 
-      <Section title="Consultores PRO sem CPF" count={gestoresSemCpf?.length ?? 0} color="rgba(251,191,36,0.8)">
+      <Section title="Alunos PRO sem CPF" count={gestoresSemCpf?.length ?? 0} color="rgba(251,191,36,0.8)">
         <Table rows={gestoresSemCpf ?? []} cols={[
           { key: 'nome', label: 'Nome' },
           { key: 'whatsapp', label: 'WhatsApp' },
@@ -96,7 +96,7 @@ export default async function DiagnosticoPage() {
         ]} />
       </Section>
 
-      <Section title="Consultores PRO sem link de indicação" count={gestoresSemLink?.length ?? 0} color="rgba(248,113,113,0.8)">
+      <Section title="Alunos PRO sem link de indicação" count={gestoresSemLink?.length ?? 0} color="rgba(248,113,113,0.8)">
         <Table rows={gestoresSemLink ?? []} cols={[
           { key: 'nome', label: 'Nome' },
           { key: 'whatsapp', label: 'WhatsApp' },
@@ -104,7 +104,7 @@ export default async function DiagnosticoPage() {
         ]} />
       </Section>
 
-      <Section title="Consultores PRO sem user_id (órfãos)" count={gestoresSemAluno?.length ?? 0} color="rgba(248,113,113,0.8)">
+      <Section title="Alunos PRO sem user_id (órfãos)" count={gestoresSemAluno?.length ?? 0} color="rgba(248,113,113,0.8)">
         <Table rows={gestoresSemAluno ?? []} cols={[
           { key: 'nome', label: 'Nome' },
           { key: 'whatsapp', label: 'WhatsApp' },

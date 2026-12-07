@@ -51,7 +51,7 @@ const paineis = [
  },
  {
  label: 'Cadastro PRO',
- desc: 'Página que o Consultor PRO usa para se cadastrar',
+ desc: 'Página que o Aluno PRO usa para se cadastrar',
  href: '/convite/gestor',
  icon: '',
  cor: '#8a8fa3',

@@ -135,13 +135,13 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  </div>
 
  <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--avp-text-dim)', marginBottom: 8 }}>
- Selecione o gestor:
+ Selecione o Aluno PRO:
  </label>
  <select
  value={gestorSelecionado}
  onChange={e => setGestorSelecionado(e.target.value)}
  style={{ width: '100%', background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '10px 14px', color: 'var(--avp-text)', fontSize: 14, outline: 'none', marginBottom: 16, cursor: 'pointer' }}>
- <option value="">— Escolha um Consultor PRO —</option>
+ <option value="">— Escolha um Aluno PRO —</option>
  {gestores.map(g => (
  <option key={g.id} value={g.id}>{g.nome} ({g.whatsapp})</option>
  ))}
@@ -175,7 +175,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
 
  {!gestorSelecionado && (
  <div style={{ textAlign: 'center', padding: '20px 0', color: 'var(--avp-text-dim)', fontSize: 13 }}>
- Selecione um gestor acima para gerar o link personalizado
+ Selecione um Aluno PRO acima para gerar o link personalizado
  </div>
  )}
  </div>

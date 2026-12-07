@@ -198,7 +198,7 @@ export default async function AdminDashboard({
    { label: 'Nunca abriu aula', value: nuncaAbriu, sub: `${totalAlunos ? Math.round(nuncaAbriu / (totalAlunos ?? 1) * 100) : 0}% do total`, cor: '#f87171' },
    { label: 'Cursando', value: cursandoMod1, sub: 'pelo menos 1 aula feita', cor: '#fbbf24' },
    { label: 'Concluíram Mod. 1', value: concluiuMod1, sub: 'todas as aulas do Módulo 1', cor: '#4ade80' },
-   { label: 'PROs Ativos', value: gestoresAtivos ?? 0, sub: `de ${totalGestores ?? 0} Consultores PRO`, cor: '#38bdf8' },
+   { label: 'PROs Ativos', value: gestoresAtivos ?? 0, sub: `de ${totalGestores ?? 0} Alunos PRO`, cor: '#38bdf8' },
    { label: 'Novos no Período', value: novosNoPeriodo ?? 0, sub: `Anterior: ${novosNoPrev ?? 0}`, cor: '#c084fc' },
  ]
 
@@ -209,7 +209,7 @@ export default async function AdminDashboard({
    { href: '/admin/aulas-ao-vivo', label: 'Aulas ao Vivo', desc: 'Agendar transmissões' },
    { href: '/admin/contratos', label: 'Contratos', desc: 'Contratos digitais' },
    { href: '/admin/crm', label: 'CRM', desc: 'Interações e notas' },
-   { href: '/admin/gestores', label: 'Consultores PRO', desc: 'Planos ativos' },
+   { href: '/admin/gestores', label: 'Alunos PRO', desc: 'Planos ativos' },
    { href: '/admin/relatorio-conclusao', label: 'Relatório de Conclusão', desc: 'Diagnóstico completo' },
    { href: '/admin/funil-consultor', label: 'Funil Onboarding', desc: 'Quiz e perguntas do funil' },
  ]

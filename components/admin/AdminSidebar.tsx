@@ -33,7 +33,7 @@ const nav: NavGroup[] = [
     title: 'Gestão',
     items: [
       { kind: 'leaf', href: '/admin/alunos',          label: 'Alunos',          icon: GraduationCap },
-      { kind: 'leaf', href: '/admin/gestores',         label: 'Consultores PRO', icon: UserCog },
+      { kind: 'leaf', href: '/admin/gestores',         label: 'Alunos PRO', icon: UserCog },
       { kind: 'leaf', href: '/admin/vincular-alunos',  label: 'Vincular Alunos', icon: UserPlus },
       { kind: 'leaf', href: '/admin/admins',           label: 'Administradores', icon: ShieldCheck },
       { kind: 'leaf', href: '/admin/crm',             label: 'CRM',             icon: BarChart3 },

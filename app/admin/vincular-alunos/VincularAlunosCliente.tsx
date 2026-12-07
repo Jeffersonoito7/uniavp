@@ -64,7 +64,7 @@ export default function VincularAlunosCliente({
       {lista.length === 0 && !resultado ? (
         <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '24px', textAlign: 'center' }}>
           <p style={{ color: '#4ade80', fontWeight: 700, fontSize: 16 }}>Todos os alunos ja estao vinculados a um PRO.</p>
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 8 }}>Nenhum aluno sem Consultor PRO encontrado.</p>
+          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 8 }}>Nenhum aluno sem Aluno PRO encontrado.</p>
         </div>
       ) : (
     <div>
@@ -97,7 +97,7 @@ export default function VincularAlunosCliente({
           <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '20px 24px', marginBottom: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--avp-text)', margin: 0 }}>
-                2. Selecione os alunos ({lista.length} sem Consultor PRO):
+                2. Selecione os alunos ({lista.length} sem Aluno PRO):
               </p>
               <button onClick={toggleTodos} style={{ background: 'none', border: '1px solid var(--avp-border)', borderRadius: 6, padding: '4px 12px', color: 'var(--avp-text-dim)', fontSize: 12, cursor: 'pointer' }}>
                 {selecionados.size === lista.length ? 'Desmarcar todos' : 'Selecionar todos'}
@@ -136,7 +136,7 @@ export default function VincularAlunosCliente({
 
       {lista.length === 0 && resultado && (
         <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '24px', textAlign: 'center' }}>
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Nenhum aluno sem Consultor PRO restante.</p>
+          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Nenhum aluno sem Aluno PRO restante.</p>
         </div>
       )}
     </div>
