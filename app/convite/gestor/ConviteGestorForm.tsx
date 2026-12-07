@@ -124,7 +124,7 @@ export default function ConviteGestorForm({ siteNome, logoUrl }: { siteNome: str
                 style={{ borderColor: cpfLimpo.length === 11 && !cpfValido ? 'rgba(248,113,113,0.6)' : undefined }}
               />
               {cpfLimpo.length === 11 && !cpfValido && (
-                <p style={{ fontSize: 12, color: '#f87171', marginTop: 4 }}>CPF inválido — verifique os números</p>
+                <p style={{ fontSize: 12, color: '#f87171', marginTop: 4 }}>CPF inválido. Verifique os números</p>
               )}
             </div>
             <div>

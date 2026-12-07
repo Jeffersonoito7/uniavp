@@ -16,8 +16,8 @@ const ALT_VAZIAS: Alternativa[] = [
 
 const TIPOS: { id: QuizTipo; label: string; desc: string }[] = [
  { id: 'obrigatorio', label: 'Quiz obrigatório', desc: 'Aluno deve passar no quiz para avançar' },
- { id: 'indicativo', label: 'Quiz indicativo', desc: 'Aluno pode pular — serve como indicador' },
- { id: 'sim_nao', label: 'Sim ou Não', desc: 'Perguntas obrigatórias — aluno deve responder Sim em todas para continuar' },
+ { id: 'indicativo', label: 'Quiz indicativo', desc: 'Aluno pode pular (indicativo)' },
+ { id: 'sim_nao', label: 'Sim ou Não', desc: 'Perguntas obrigatórias: aluno deve responder Sim em todas para continuar' },
 ]
 
 export default function QuestoesAula({
@@ -298,7 +298,7 @@ export default function QuestoesAula({
  <textarea
  value={item.nao_mensagem}
  onChange={e => atualizarPergunta(idx, 'nao_mensagem', e.target.value)}
- placeholder="Mensagem se responder Não (opcional) — Ex: Tudo bem! Volte quando estiver pronto."
+ placeholder="Mensagem se responder Não (opcional) Ex: Tudo bem! Volte quando estiver pronto."
  style={{ ...inp, minHeight: 52, resize: 'vertical' }}
  />
  </div>

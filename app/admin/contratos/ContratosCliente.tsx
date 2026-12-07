@@ -368,7 +368,7 @@ function GeradorLinkPersonalizado({ acordos }: { acordos: Acordo[] }) {
  )}
  <div>
  <label style={{ fontSize: 11, color: 'var(--avp-text-dim)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.8, display: 'block', marginBottom: 6 }}>
- WhatsApp do consultor (opcional — pre-preenche o formulario)
+ WhatsApp do consultor (opcional, pre-preenche o formulario)
  </label>
  <input value={wpp} onChange={e => setWpp(e.target.value)} placeholder="87 99999-9999" style={inpStyle} />
  </div>
@@ -424,7 +424,7 @@ function PainelSemCnpj({ contratos }: { contratos: Contrato[] }) {
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
  <div>
  <p style={{ fontWeight: 800, fontSize: 14, margin: 0, color: '#fb923c' }}>
- Contratos sem CNPJ — revisao pendente
+ Contratos sem CNPJ: revisao pendente
  </p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '3px 0 0' }}>
  <strong style={{ color: '#fb923c' }}>{lista.length}</strong> consultor(es) assinaram sem CNPJ. Solicite o aditivo quando tiverem o CNPJ ou definirem quem emite NF por eles.

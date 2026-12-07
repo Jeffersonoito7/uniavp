@@ -121,7 +121,7 @@ export default function NovoContratoPage() {
       .then(r => r.json()).then(d => {
         if (d.contrato) {
           setContratoBase(d.contrato)
-          setTitulo(`Aditivo — ${d.contrato.titulo}`)
+          setTitulo(`Aditivo: ${d.contrato.titulo}`)
           if (d.contrato.corpo_renderizado) setCorpoHtml(d.contrato.corpo_renderizado)
           if (d.contrato.assinantes?.length > 0) {
             const a = d.contrato.assinantes[0]
@@ -355,7 +355,7 @@ export default function NovoContratoPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Título do contrato *</label>
-              <input style={inputStyle} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Ex: Contrato de Representação — Consultor" required />
+              <input style={inputStyle} value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Ex: Contrato de Representação - Consultor" required />
             </div>
             <div>
               <label style={labelStyle}>Usar template (opcional)</label>

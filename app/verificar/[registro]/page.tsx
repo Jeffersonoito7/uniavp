@@ -35,9 +35,9 @@ export default async function VerificarPage({ params }: { params: { registro: st
  const c = cores[status]
 
  const msgs = {
- valido: 'Documento VÁLIDO — Consultor Certificado',
- expirado: 'Certificação EXPIRADA — Prazo de 2 anos vencido',
- invalido: 'Documento INVÁLIDO — Curso não concluído',
+ valido: 'Documento VÁLIDO: Consultor Certificado',
+ expirado: 'Certificação EXPIRADA: Prazo de 2 anos vencido',
+ invalido: 'Documento INVÁLIDO: Curso não concluído',
  nao_encontrado:'Registro NÃO ENCONTRADO',
  }
 
@@ -71,7 +71,7 @@ export default async function VerificarPage({ params }: { params: { registro: st
  <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
  <Row label="Nome" value={aluno.nome} />
  <Row label="Nº de Registro" value={String(aluno.numero_registro).padStart(6, '0')} />
- <Row label="Curso" value={`Formação de Consultor — ${config.nome}`} />
+ <Row label="Curso" value={`Formação de Consultor / ${config.nome}`} />
  {dataFormacao && <Row label="Data de Formação" value={dataFormacao.toLocaleDateString('pt-BR')} />}
  {dataValidade && (
  <Row

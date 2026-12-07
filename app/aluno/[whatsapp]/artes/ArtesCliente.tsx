@@ -375,7 +375,7 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
  <p style={{ fontWeight: 700, fontSize: 15, margin: 0 }}>
- {pronto ? 'Arte gerada — pronta para baixar' : 'Preview ao vivo'}
+ {pronto ? 'Arte gerada: pronta para baixar' : 'Preview ao vivo'}
  </p>
  {fotoLocal && !pronto && (
  <span style={{ fontSize: 12, color: 'var(--avp-text-dim)', background: 'var(--avp-black)', border: '1px solid var(--avp-border)', padding: '3px 10px', borderRadius: 6 }}>

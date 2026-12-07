@@ -37,7 +37,7 @@ export default async function UpgradePage() {
  { Icon: BarChart2, titulo: 'Relatórios e métricas', desc: 'Veja o progresso da equipe, inativos e progresso médio' },
  { Icon: MessageCircle, titulo: 'WhatsApp direto', desc: 'Envie mensagens para consultores diretamente do painel' },
  { Icon: Image, titulo: 'Templates de arte', desc: 'Crie e personalize artes para sua equipe compartilhar' },
- { Icon: Repeat2, titulo: 'Indicações ilimitadas', desc: `Indique sem limite — no plano ${nomeFree} o limite é 20` },
+ { Icon: Repeat2, titulo: 'Indicações ilimitadas', desc: `Indique sem limite. No plano ${nomeFree} o limite é 20` },
  { Icon: Award, titulo: 'Carteira de Formação', desc: 'Certificado e carteirinha para sua equipe' },
  ]
 
@@ -81,7 +81,7 @@ export default async function UpgradePage() {
  </h1>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 16, lineHeight: 1.7, maxWidth: 480, margin: '0 auto' }}>
  No <strong style={{ color: 'var(--avp-text)' }}>{nomeFree}</strong> você acessa módulos limitados.
- Faça upgrade para o <strong style={{ color: cor }}>{nomePro}</strong> e desbloqueie tudo — sem limites.
+ Faça upgrade para o <strong style={{ color: cor }}>{nomePro}</strong> e desbloqueie tudo, sem limites.
  </p>
  </div>
 

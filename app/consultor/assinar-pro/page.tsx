@@ -231,7 +231,7 @@ export default function AssinarProPage() {
  Gera um QR Code PIX. Pague e o acesso PRO mensal é liberado na hora.
  </p>
  <button onClick={() => gerarPagamento('pix')} disabled={gerando} className="btn btn-primary btn-full btn-lg" style={{ fontSize: 16 }}>
- {gerando ? 'Gerando PIX...' : `Gerar PIX — R$ ${valorMensal.toFixed(2).replace('.', ',')}/mês`}
+ {gerando ? 'Gerando PIX...' : `Gerar PIX: R$ ${valorMensal.toFixed(2).replace('.', ',')}/mês`}
  </button>
  </>
  )}

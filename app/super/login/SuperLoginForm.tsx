@@ -128,7 +128,7 @@ export default function SuperLoginPage() {
       <div className="page-box">
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 32 }}>
           <LogoOito7 />
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Painel Master — Gestão de Clientes</p>
+          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Painel Master: Gestão de Clientes</p>
         </div>
 
         <div className="card" style={{ padding: 32 }}>

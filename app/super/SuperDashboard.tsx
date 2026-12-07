@@ -533,7 +533,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  </div>
 
  <div style={{ ...card, padding: 24 }}>
- <p style={{ fontWeight: 600, fontSize: 13, marginBottom: 16, color: C.text }}>Links Rápidos — Domínio Principal</p>
+ <p style={{ fontWeight: 600, fontSize: 13, marginBottom: 16, color: C.text }}>Links Rápidos: Domínio Principal</p>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
  {[
  { label: 'Admin', link: `${BASE_URL}/admin`, color: C.accent },
@@ -663,10 +663,10 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  {!editando && !tipoNovo && (
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, marginBottom: 32 }}>
  {[
- { tipo: 'empresa' as const, label: 'Associação', desc: 'Empresa ou associação cliente — tem admin próprio, cria conteúdo para todos os membros' },
+ { tipo: 'empresa' as const, label: 'Associação', desc: 'Empresa ou associação cliente: tem admin próprio, cria conteúdo para todos os membros' },
  { tipo: 'lideranca' as const, label: 'Painel Liderança', desc: 'Líder independente que cria treinamentos para sua equipe sem precisar de uma associação' },
- { tipo: 'gestor' as const, label: 'Usuário PRO', desc: 'PRO vinculado a uma associação já cadastrada — cadastre pelo painel admin dela' },
- { tipo: 'consultor' as const, label: 'Usuário FREE', desc: 'FREE vinculado a uma associação já cadastrada — cadastre pelo painel admin dela' },
+ { tipo: 'gestor' as const, label: 'Usuário PRO', desc: 'PRO vinculado a uma associação já cadastrada: cadastre pelo painel admin dela' },
+ { tipo: 'consultor' as const, label: 'Usuário FREE', desc: 'FREE vinculado a uma associação já cadastrada: cadastre pelo painel admin dela' },
  ].map(({ tipo, label, desc }) => (
  <button key={tipo} onClick={() => setTipoNovo(tipo)}
  style={{ ...card, padding: '22px 18px', cursor: 'pointer', textAlign: 'left', border: `1px solid ${C.border}`, transition: 'border-color 0.15s' }}
@@ -687,7 +687,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  {Icons.chevronLeft} Voltar
  </button>
  )}
- <div><label style={lbl}>Nome da empresa *</label><input style={inp} value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} placeholder="Auto Vale Prevenções — Uni AVP" /></div>
+ <div><label style={lbl}>Nome da empresa *</label><input style={inp} value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} placeholder="Auto Vale Prevenções - Uni AVP" /></div>
  <div><label style={lbl}>Domínio personalizado</label><input style={inp} value={form.dominio} onChange={e => setForm(p => ({ ...p, dominio: e.target.value }))} placeholder="uni.empresa.com.br" /></div>
  <div style={{ background: darkMode ? '#080810' : '#f8fafc', borderRadius: 8, padding: '14px 16px' }}>
  <p style={{ fontSize: 11, color: C.dim, fontWeight: 700, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Recursos contratados</p>
@@ -728,7 +728,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  <div style={{ background: '#3d1c0015', border: '1px solid #78350f40', borderRadius: 8, padding: '12px 16px' }}>
  <p style={{ fontSize: 12, color: '#fbbf24', fontWeight: 700, marginBottom: 4 }}>Painel Liderança</p>
  <p style={{ fontSize: 12, color: C.dim, lineHeight: 1.5 }}>
- Para líderes que querem criar treinamentos e gerenciar sua equipe — sem precisar que a associação deles assine a plataforma.
+ Para líderes que querem criar treinamentos e gerenciar sua equipe, sem precisar que a associação deles assine a plataforma.
  </p>
  </div>
  <div><label style={lbl}>Nome do líder *</label><input style={inp} value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} placeholder="João Silva" /></div>
@@ -1249,13 +1249,13 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
 
  {alertas.length === 0 && (
  <div style={{ ...card, padding: '14px 18px', borderColor: '#166534', background: '#052e1610', marginBottom: 24 }}>
- <p style={{ color: '#4ade80', fontWeight: 600, fontSize: 13 }}>Nenhum alerta — plataforma saudável</p>
+ <p style={{ color: '#4ade80', fontWeight: 600, fontSize: 13 }}>Nenhum alerta: plataforma saudável</p>
  </div>
  )}
 
  {/* Consumo dos Crons */}
  <div style={{ marginBottom: 24 }}>
- <p style={{ fontSize: 12, fontWeight: 700, color: C.dim, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>Consumo dos Crons (Vercel — limite 60s)</p>
+ <p style={{ fontSize: 12, fontWeight: 700, color: C.dim, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>Consumo dos Crons (Vercel: limite 60s)</p>
  <div style={{ ...card, padding: '18px 20px' }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
  <span style={{ fontSize: 13, color: C.text, fontWeight: 600 }}>Cron de Inatividade</span>
@@ -1368,8 +1368,8 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  'Acesse o painel da Evolution API (URL configurada no servidor)',
  'Clique em Create Instance → dê um nome curto e único (ex: assoc-xyz)',
  'Clique em Connect e escaneie o QR Code com o WhatsApp DO CLIENTE',
- 'Aguarde o status Connected — agora o número do cliente está conectado',
- 'ANOTE o nome da instância — você vai precisar nos próximos passos',
+ 'Aguarde o status Connected: agora o número do cliente está conectado',
+ 'ANOTE o nome da instância: você vai precisar nos próximos passos',
  'O WhatsApp precisa estar ativo (não pode ser conta Business com restrições de API)',
  ],
  },
@@ -1381,7 +1381,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  '• URL: [URL_DA_PLATAFORMA]/api/webhooks/whatsapp',
  '• Ex: https://[dominio-do-cliente]/api/webhooks/whatsapp',
  'Ative os eventos: MESSAGES_UPSERT e CONNECTION_UPDATE',
- 'Salve — agora mensagens recebidas chegam para a plataforma',
+ 'Salve: agora mensagens recebidas chegam para a plataforma',
  ],
  },
  {
@@ -1389,7 +1389,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  steps: [
  'Acesse Clientes → Novo Cliente → Associação',
  'Preencha: Nome da empresa, Domínio (ex: uni.assoc.com.br), WhatsApp e E-mail do responsável',
- 'Clique em Cadastrar — o cliente fica salvo mas ainda INATIVO',
+ 'Clique em Cadastrar: o cliente fica salvo mas ainda INATIVO',
  'O domínio deve ser o domínio RAIZ do cliente (sem subdomínio)',
  ],
  },
@@ -1398,8 +1398,8 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  steps: [
  'Na lista de Clientes, clique em Onboarding no card do cliente',
  'Preencha: Nome do Admin, E-mail do Admin, Domínio e Instância WhatsApp (ex: assoc-xyz)',
- 'Clique em Executar Onboarding — o sistema faz TUDO automaticamente:',
- '• Ativa o cliente (sem PIX — pagou a implantação no contrato)',
+ 'Clique em Executar Onboarding: o sistema faz TUDO automaticamente:',
+ '• Ativa o cliente (sem PIX, pagou a implantação no contrato)',
  '• Cria usuário admin sem senha (acesso por link)',
  '• Registra os subdomínios free., pro., adm. no Vercel',
  '• Configura DNS no Cloudflare (se token configurado no servidor)',
@@ -1420,7 +1420,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  stepsPos: [
  'Se o domínio está no Cloudflare com token configurado no servidor → DNS já foi criado automaticamente no passo 5',
  'Propagação DNS: normalmente minutos, pode levar até 48h',
- 'Teste: acesse adm.dominiodocliente.com.br — deve abrir a plataforma',
+ 'Teste: acesse adm.dominiodocliente.com.br: deve abrir a plataforma',
  ],
  },
  {
@@ -1431,16 +1431,16 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  '• PRO paga individual → cada PRO paga direto para você (Oito7)',
  '• PRO incluso no plano → associação paga tudo, PROs são gratuitos',
  '• PRO por rede (gratuito) → PRO ganha acesso ao acumular 20+ indicações',
- 'Se modo individual: defina o Valor PRO (R$) — preço mensal por painel PRO',
+ 'Se modo individual: defina o Valor PRO (R$): preço mensal por painel PRO',
  'Defina a Mensalidade da associação (mensalidade que a associação paga para você)',
- 'Clique fora dos campos para salvar — aparece automaticamente',
+ 'Clique fora dos campos para salvar: aparece automaticamente',
  ],
  },
  {
  num: '8', titulo: 'Registrar Webhook do PIX (EFI Bank)', cor: '#22c55e',
  steps: [
  'Acesse a aba Cobranças neste painel',
- 'Clique em Registrar Webhook Efí — configura notificações automáticas de PIX',
+ 'Clique em Registrar Webhook Efí: configura notificações automáticas de PIX',
  'Só precisa fazer isso UMA VEZ — vale para todos os clientes',
  'A partir daí o sistema confirma PIX automaticamente e ativa/renova planos',
  ],
@@ -1957,7 +1957,7 @@ function NfsePanel({ C, inp, btn, btnGhost, lbl, darkMode }: { C: any; inp: any;
     </div>
     <div>
      <h2 style={{ fontSize: 17, fontWeight: 700, color: C.text, margin: 0 }}>Emitir NFS-e</h2>
-     <p style={{ fontSize: 13, color: C.dim, margin: 0 }}>Oito7 Digital — CNPJ 62.302.560/0001-58 — Petrolina-PE</p>
+     <p style={{ fontSize: 13, color: C.dim, margin: 0 }}>Oito7 Digital — CNPJ 62.302.560/0001-58, Petrolina-PE</p>
     </div>
    </div>
 

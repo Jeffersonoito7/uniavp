@@ -625,7 +625,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  {isMaster && <div style={{ ...card, border: '2px dashed var(--avp-border)' }}>
  <p style={{ fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}><Banknote size={15} style={{ opacity: 0.6 }} />Boleto Bancário (Efí) <span style={{ fontSize: 11, fontWeight: 600, color: '#f59e0b', background: '#f59e0b15', borderRadius: 6, padding: '2px 8px', marginLeft: 6 }}>Exclusivo Oito7Digital</span></p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginTop: -8 }}>
- Configuração exclusiva do painel master Oito7Digital — não aparece para clientes white-label. Configure a mensagem e as instruções do boleto. A logo é configurada no painel da Efí: <strong style={{ color: 'var(--avp-text)' }}>app.efipay.com.br → Minha Conta → Personalização</strong>.
+ Configuração exclusiva do painel master Oito7Digital: não aparece para clientes white-label. Configure a mensagem e as instruções do boleto. A logo é configurada no painel da Efí: <strong style={{ color: 'var(--avp-text)' }}>app.efipay.com.br → Minha Conta → Personalização</strong>.
  </p>
  <div>
  <label style={lbl}>Mensagem no boleto</label>
@@ -706,9 +706,9 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  </p>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
  {[
- { valor: 'sempre', label: ' Sempre — aparece logo ao entrar no painel', desc: 'O aluno vê a carteira desde o primeiro acesso' },
+ { valor: 'sempre', label: ' Sempre: aparece logo ao entrar no painel', desc: 'O aluno vê a carteira desde o primeiro acesso' },
  { valor: 'percentual', label: ' A partir de X% do curso', desc: 'Aparece quando o aluno atinge o percentual mínimo' },
- { valor: 'concluido', label: ' Somente ao concluir 100%', desc: 'Comportamento atual — só aparece após terminar tudo' },
+ { valor: 'concluido', label: ' Somente ao concluir 100%', desc: 'Comportamento atual: só aparece após terminar tudo' },
  ].map(op => (
  <label key={op.valor} onClick={() => setCarteiraQuando(op.valor)}
  style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '10px 14px', background: carteiraQuando === op.valor ? 'rgba(99,102,241,0.08)' : 'rgba(255,255,255,0.02)', border: `1px solid ${carteiraQuando === op.valor ? 'rgba(99,102,241,0.4)' : 'var(--avp-border)'}`, borderRadius: 8, cursor: 'pointer', transition: 'all 0.15s' }}>
@@ -821,7 +821,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  {moduloCapaPadrao && moduloCapaPadrao.startsWith('http') && (
  <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
  <img src={moduloCapaPadrao} alt="preview" style={{ width: 140, height: 90, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--avp-border)' }} />
- <p style={{ fontSize: 12, color: 'var(--avp-green)' }}>Imagem configurada — módulos sem capa vão usar esta</p>
+ <p style={{ fontSize: 12, color: 'var(--avp-green)' }}>Imagem configurada: módulos sem capa vão usar esta</p>
  </div>
  )}
  </div>
@@ -870,7 +870,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div>
  <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>Bloquear avanço do vídeo</p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '3px 0 0' }}>
- Quando ativado, o candidato não pode pular partes — precisa assistir do início ao fim.
+ Quando ativado, o candidato não pode pular partes: precisa assistir do início ao fim.
  </p>
  </div>
  <button
@@ -895,7 +895,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ background: 'var(--avp-black)', border: `1px solid ${captacaoMostrarParceiro ? 'rgba(2,161,83,0.4)' : 'var(--avp-border)'}`, borderRadius: 12, padding: '16px 18px' }}>
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
  <div>
- <p style={{ fontWeight: 700, fontSize: 14, margin: 0, display: 'flex', alignItems: 'center', gap: 7 }}><ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />Passo 1 — Cadastro no sistema parceiro</p>
+ <p style={{ fontWeight: 700, fontSize: 14, margin: 0, display: 'flex', alignItems: 'center', gap: 7 }}><ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />Passo 1: Cadastro no sistema parceiro</p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>
  Exibe tela pedindo que o consultor acesse o link da plataforma parceira antes de entrar no painel
  </p>
@@ -924,7 +924,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 6, borderTop: '1px solid var(--avp-border)' }}>
  <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 14px', background: captacaoBloquearParceiro ? 'rgba(230,57,70,0.06)' : 'rgba(255,255,255,0.03)', border: `1px solid ${captacaoBloquearParceiro ? 'rgba(230,57,70,0.3)' : 'var(--avp-border)'}`, borderRadius: 8, cursor: 'pointer' }}>
  <div>
- <p style={{ fontWeight: 600, fontSize: 13, margin: 0 }}>Obrigatório — bloquear avanço até clicar</p>
+ <p style={{ fontWeight: 600, fontSize: 13, margin: 0 }}>Obrigatório: bloquear avanço até clicar</p>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Consultor só continua após clicar no botão do sistema parceiro</p>
  </div>
  <button type="button" onClick={() => setCaptacaoBloquearParceiro(v => !v)}
@@ -947,7 +947,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ background: 'var(--avp-black)', border: `1px solid ${captacaoMostrarApp ? 'rgba(99,102,241,0.4)' : 'var(--avp-border)'}`, borderRadius: 12, padding: '16px 18px' }}>
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: captacaoMostrarApp ? 16 : 0 }}>
  <div>
- <p style={{ fontWeight: 700, fontSize: 14, margin: 0, display: 'flex', alignItems: 'center', gap: 7 }}><ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />Passo 2 — Baixar o app do consultor</p>
+ <p style={{ fontWeight: 700, fontSize: 14, margin: 0, display: 'flex', alignItems: 'center', gap: 7 }}><ChevronRight size={14} style={{ opacity: 0.6, flexShrink: 0 }} />Passo 2: Baixar o app do consultor</p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>
  Exibe tela com os botões da App Store e Google Play (links configurados abaixo)
  </p>
@@ -961,7 +961,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  {captacaoMostrarApp && (
  <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 14px', background: captacaoBloquearApp ? 'rgba(230,57,70,0.06)' : 'rgba(255,255,255,0.03)', border: `1px solid ${captacaoBloquearApp ? 'rgba(230,57,70,0.3)' : 'var(--avp-border)'}`, borderRadius: 8, cursor: 'pointer' }}>
  <div>
- <p style={{ fontWeight: 600, fontSize: 13, margin: 0 }}>Obrigatório — bloquear avanço até clicar</p>
+ <p style={{ fontWeight: 600, fontSize: 13, margin: 0 }}>Obrigatório: bloquear avanço até clicar</p>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Consultor só vai para o login após clicar em um dos botões do app</p>
  </div>
  <button type="button" onClick={() => setCaptacaoBloquearApp(v => !v)}
@@ -979,7 +979,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div>
  <p style={{ fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}><ListChecks size={15} style={{ opacity: 0.6 }} />Passos iniciais no painel do aluno</p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginTop: 4, lineHeight: 1.6 }}>
- Quando ativado, o aluno vê os passos configurados acima (parceiro + app) assim que entra no painel — <strong style={{ color: 'var(--avp-text)' }}>antes de acessar as aulas</strong>. Ideal para garantir que ele já tem o app e o cadastro no sistema parceiro antes de começar.
+ Quando ativado, o aluno vê os passos configurados acima (parceiro + app) assim que entra no painel, <strong style={{ color: 'var(--avp-text)' }}>antes de acessar as aulas</strong>. Ideal para garantir que ele já tem o app e o cadastro no sistema parceiro antes de começar.
  </p>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', marginTop: 6 }}>
  Os passos exibidos são os mesmos configurados em <strong style={{ color: 'var(--avp-text)' }}>Fluxo pós-cadastro</strong> acima.
@@ -1074,7 +1074,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  Faça upload do template PNG e configure onde o nome do aluno aparece. O certificado baixado terá o nome gravado na posição definida.
  </p>
 
- <LogoCard label="Template do certificado" campo="certUrl" value={certUrl} desc="PNG em alta resolução — A4 paisagem" rec="2480×1748px (mín.)" fileRef={certUrlRef} uploading={uploading} onUpload={uploadImagem} onDelete={deletarImagem} />
+ <LogoCard label="Template do certificado" campo="certUrl" value={certUrl} desc="PNG em alta resolução, A4 paisagem" rec="2480×1748px (mín.)" fileRef={certUrlRef} uploading={uploading} onUpload={uploadImagem} onDelete={deletarImagem} />
 
  {/* Logos esquerda e direita do certificado */}
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
@@ -1151,7 +1151,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  label="Assinatura do Presidente (certificado)"
  campo="certAssinaturaUrl"
  value={certAssinaturaUrl}
- desc="PNG com fundo transparente — assinatura manuscrita"
+ desc="PNG com fundo transparente, assinatura manuscrita"
  rec="PNG transparente · 400×150px"
  fileRef={certAssinaturaUrlRef}
  uploading={uploading}
@@ -1307,7 +1307,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
   <div style={{ gridColumn: '1 / -1' }}>
    <label style={{ display: 'block', fontSize: 12, color: 'var(--avp-text-dim)', marginBottom: 6 }}>Endereco completo</label>
    <input style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '9px 13px', color: 'var(--avp-text)', fontSize: 13, width: '100%', outline: 'none', boxSizing: 'border-box' }}
-   value={contratanteEndereco} onChange={e => setContratanteEndereco(e.target.value)} placeholder="Rua, numero, bairro, cidade — UF, CEP" />
+   value={contratanteEndereco} onChange={e => setContratanteEndereco(e.target.value)} placeholder="Rua, numero, bairro, cidade / UF, CEP" />
   </div>
   <div style={{ gridColumn: '1 / -1' }}>
    <label style={{ display: 'block', fontSize: 12, color: 'var(--avp-text-dim)', marginBottom: 6 }}>Representante Legal</label>

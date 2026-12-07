@@ -188,7 +188,7 @@ export default function BoletoAvulsoCliente({ alunos }: { alunos: Aluno[] }) {
             </div>
             <div style={{ gridColumn: '1/-1' }}>
               <label style={lbl}>Descrição / motivo</label>
-              <input style={inp} value={descricao} onChange={e => setDescricao(e.target.value)} placeholder="Ex: Plano PRO — setembro/2026" />
+              <input style={inp} value={descricao} onChange={e => setDescricao(e.target.value)} placeholder="Ex: Plano PRO: setembro/2026" />
             </div>
           </div>
 

@@ -136,7 +136,7 @@ export default function UsuariosCliente({ consultoresIniciais, gestoresIniciais 
  {/* Header */}
  <div style={{ marginBottom: 24 }}>
  <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 4 }}>Usuários</h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Gerencie todos os cadastros — edite dados e redefina senhas</p>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Gerencie todos os cadastros. Edite dados e redefina senhas.</p>
  </div>
 
  {msg && (

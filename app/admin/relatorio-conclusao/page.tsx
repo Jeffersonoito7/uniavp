@@ -205,12 +205,12 @@ export default async function RelatorioConclusaoPage() {
         {card('Concluíram', totalConcluidos ?? 0, pct(totalConcluidos ?? 0, totalAlunos ?? 1) + ' do total', '#4ade80')}
         {card('Inativos', totalInativos ?? 0, pct(totalInativos ?? 0, totalAlunos ?? 1) + ' do total', '#f87171')}
         {card('Concluíram Módulo 1', concluiramMod1, 'ativos + concluídos que passaram em todas as aulas', '#fbbf24')}
-        {card('Nunca Acessaram', semUserid ?? 0, 'sem user_id — nunca logaram', '#94a3b8')}
+        {card('Nunca Acessaram', semUserid ?? 0, 'sem user_id, nunca logaram', '#94a3b8')}
       </div>
 
       {/* Progresso por módulo */}
       <h2 style={{ fontSize: 16, fontWeight: 700, color: 'var(--avp-text)', margin: '0 0 16px' }}>
-        Progresso dos {idsAtivos.length} alunos ativos — por módulo
+        Progresso dos {idsAtivos.length} alunos ativos por módulo
       </h2>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 32 }}>
@@ -232,7 +232,7 @@ export default async function RelatorioConclusaoPage() {
                     <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--avp-text)', margin: 0 }}>{mod.titulo}</p>
                     <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: 0 }}>
                       {mod.totalAulas} aula{mod.totalAulas !== 1 ? 's' : ''}
-                      {emiteCertificado ? ' — emite certificado' : ''}
+                      {emiteCertificado ? ', emite certificado' : ''}
                     </p>
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export default async function RelatorioConclusaoPage() {
         <div>
           <p style={{ fontWeight: 700, fontSize: 14, color: '#fff', margin: '0 0 4px' }}>Resumo</p>
           <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', margin: 0 }}>
-            De {totalAlunos} alunos: {semUserid} nunca acessaram, {totalInativos} estão inativos, {nuncaComecou} ativos nunca começaram, {emAndamento} estão em andamento. {totalConcluidos} concluíram a trilha toda — {concluiramMod1} passaram em todas as aulas do Módulo 1 (critério real do certificado).
+            De {totalAlunos} alunos: {semUserid} nunca acessaram, {totalInativos} estão inativos, {nuncaComecou} ativos nunca começaram, {emAndamento} estão em andamento. {totalConcluidos} concluíram a trilha toda. {concluiramMod1} passaram em todas as aulas do Módulo 1 (critério real do certificado).
           </p>
         </div>
         <Link href="/admin" style={{ background: '#4f46e5', color: '#fff', padding: '10px 20px', borderRadius: 8, textDecoration: 'none', fontWeight: 700, fontSize: 13, whiteSpace: 'nowrap', flexShrink: 0 }}>

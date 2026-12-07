@@ -581,7 +581,7 @@ export default function AulasCliente({ moduloId, aulasIniciais }: { moduloId: st
  <TogglePill checked={!!form.bloquear_avancar} />
  <div>
  <p style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Bloquear avanço do vídeo</p>
- <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Aluno não pode pular para frente — precisa assistir na ordem</p>
+ <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Aluno não pode pular para frente: precisa assistir na ordem</p>
  </div>
  </label>
  </div>
@@ -645,7 +645,7 @@ export default function AulasCliente({ moduloId, aulasIniciais }: { moduloId: st
  {tipo === 'obrigatorio' ? 'Obrigatório' : 'Indicativo'}
  </p>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>
- {tipo === 'obrigatorio' ? 'Aluno deve passar no quiz para desbloquear a próxima aula' : 'Aluno pode pular o quiz — serve como indicador de participação'}
+ {tipo === 'obrigatorio' ? 'Aluno deve passar no quiz para desbloquear a próxima aula' : 'Aluno pode pular o quiz (serve como indicador)'}
  </p>
  </div>
  </label>
@@ -752,7 +752,7 @@ export default function AulasCliente({ moduloId, aulasIniciais }: { moduloId: st
  <TogglePill checked={!!editForm.bloquear_avancar} />
  <div>
  <p style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Bloquear avanço do vídeo</p>
- <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Aluno não pode pular para frente — precisa assistir na ordem</p>
+ <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>Aluno não pode pular para frente: precisa assistir na ordem</p>
  </div>
  </label>
  </div>
@@ -815,7 +815,7 @@ export default function AulasCliente({ moduloId, aulasIniciais }: { moduloId: st
  {tipo === 'obrigatorio' ? 'Obrigatório' : 'Indicativo'}
  </p>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>
- {tipo === 'obrigatorio' ? 'Aluno deve passar no quiz para desbloquear a próxima aula' : 'Aluno pode pular o quiz — serve como indicador de participação'}
+ {tipo === 'obrigatorio' ? 'Aluno deve passar no quiz para desbloquear a próxima aula' : 'Aluno pode pular o quiz (serve como indicador)'}
  </p>
  </div>
  </label>

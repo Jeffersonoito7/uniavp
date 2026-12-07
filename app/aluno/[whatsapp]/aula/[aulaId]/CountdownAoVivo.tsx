@@ -29,7 +29,7 @@ export default function CountdownAoVivo({ aoVivoData, aoVivoLink, plataforma }: 
  rel="noopener noreferrer"
  style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--avp-green)', color: '#fff', borderRadius: 12, padding: '16px 24px', textDecoration: 'none', fontWeight: 700, fontSize: 16, marginBottom: 24 }}
 >
- Entrar na Aula Ao Vivo — {plataforma.toUpperCase()}
+ Entrar na Aula Ao Vivo: {plataforma.toUpperCase()}
  </a>
  )
  }
@@ -43,7 +43,7 @@ export default function CountdownAoVivo({ aoVivoData, aoVivoLink, plataforma }: 
  return (
  <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '16px 24px', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 16 }}>
  <div>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, marginBottom: 4 }}>AULA AO VIVO — {new Date(aoVivoData).toLocaleString('pt-BR')}</p>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, marginBottom: 4 }}>AULA AO VIVO, {new Date(aoVivoData).toLocaleString('pt-BR')}</p>
  <p style={{ fontWeight: 700, fontSize: 18 }}>
  {fmt(h)}:{fmt(m)}:{fmt(s)} para o início
  </p>

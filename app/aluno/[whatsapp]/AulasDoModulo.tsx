@@ -105,7 +105,7 @@ export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
 
  {isPro ? (
  <a href="/upgrade" className="btn btn-primary btn-full" style={{ textDecoration: 'none' }}>
- Desbloquear — Ser Pro
+ Desbloquear: Ser Pro
  </a>
  ) : (isDisponivel || isConcluida) ? (
  <Link href={`/aluno/${whatsapp}/aula/${aula.aula_id}`}

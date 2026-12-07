@@ -337,12 +337,12 @@ export default function ModuloEditorCliente({ modulo: inicial, aulas }: { modulo
  <div>
  <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--avp-text-dim)', marginBottom: 6, textTransform: 'uppercase' as const, letterSpacing: 1 }}>Estilo da fonte</label>
  <select style={{ ...inp, cursor: 'pointer' }} value={certNomeEstilo} onChange={e => setCertNomeEstilo(e.target.value)}>
- <option value="bold-georgia">Georgia — Negrito</option>
- <option value="normal-georgia">Georgia — Normal</option>
- <option value="italic-georgia">Georgia — Negrito Itálico</option>
- <option value="bold-arial">Arial — Negrito</option>
- <option value="normal-arial">Arial — Normal</option>
- <option value="bold-times">Times New Roman — Negrito</option>
+ <option value="bold-georgia">Georgia Negrito</option>
+ <option value="normal-georgia">Georgia Normal</option>
+ <option value="italic-georgia">Georgia Negrito Itálico</option>
+ <option value="bold-arial">Arial Negrito</option>
+ <option value="normal-arial">Arial Normal</option>
+ <option value="bold-times">Times New Roman Negrito</option>
  </select>
  </div>
  <div>

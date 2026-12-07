@@ -30,7 +30,7 @@ export default async function ModulosPage() {
  <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>Módulos</h1>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Gerencie os módulos e aulas da trilha</p>
  <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', marginTop: 6, fontFamily: 'monospace' }}>
-   Tenant ID desta conta: <strong>{tid ?? '(global — super admin)'}</strong> · {modulos?.length ?? 0} módulo(s) visível(is)
+   Tenant ID desta conta: <strong>{tid ?? '(global: super admin)'}</strong> · {modulos?.length ?? 0} módulo(s) visível(is)
  </p>
  </div>
  <ModulosCliente modulosIniciais={modulos ?? []} capaDefault={capaDefault} />

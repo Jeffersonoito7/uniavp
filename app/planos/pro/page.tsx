@@ -113,7 +113,7 @@ export default async function PlanoProPage() {
  ) : null}
 
  <a href="/captacao?direto=1&plano=pro" className="btn btn-primary btn-lg" style={{ textDecoration: 'none', marginBottom: 12, fontSize: 18, borderRadius: 14, padding: '18px 52px' }}>
- Quero ser PRO — R${Number(valorPro).toFixed(2).replace('.', ',')}/mês
+ Quero ser PRO por R${Number(valorPro).toFixed(2).replace('.', ',')}/mês
  </a>
  <p style={{ fontSize: 12, color: 'rgba(241,245,249,0.4)', marginTop: 12 }}>
  Pagamento via PIX • Acesso imediato • Cancele quando quiser
@@ -212,7 +212,7 @@ export default async function PlanoProPage() {
  Gerencie sua equipe de FREEs com painel, relatórios e ferramentas de engajamento.
  </p>
  <a href="/captacao?direto=1&plano=pro" className="btn btn-primary" style={{ textDecoration: 'none', marginBottom: 16, fontSize: 20, borderRadius: 14, padding: '20px 60px' }}>
- Quero ser PRO — R${Number(valorPro).toFixed(2).replace('.', ',')}/mês
+ Quero ser PRO por R${Number(valorPro).toFixed(2).replace('.', ',')}/mês
  </a>
  <p style={{ fontSize: 13, color: 'rgba(241,245,249,0.35)', marginTop: 14 }}>
  Pagamento via PIX • Acesso em minutos • Sem fidelidade

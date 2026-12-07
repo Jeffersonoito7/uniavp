@@ -74,7 +74,7 @@ export default function PushButton() {
  if (status === 'unsupported') return null
 
  const isOn = status === 'subscribed'
- const tooltip = isOn ? 'Notificações ativas — clique para desativar' : status === 'denied' ? 'Notificações bloqueadas pelo navegador' : 'Ativar notificações'
+ const tooltip = isOn ? 'Notificações ativas (clique para desativar)' : status === 'denied' ? 'Notificações bloqueadas pelo navegador' : 'Ativar notificações'
 
  return (
  <button

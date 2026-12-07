@@ -278,7 +278,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  {/* Badges de perfis permitidos */}
  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
  {(m.perfis_permitidos ?? ['consultor', 'gestor']).length === 0
- ? <span style={{ fontSize: 11, color: 'var(--avp-danger)', fontWeight: 600 }}>Nenhum perfil — módulo invisível</span>
+ ? <span style={{ fontSize: 11, color: 'var(--avp-danger)', fontWeight: 600 }}>Nenhum perfil: módulo invisível</span>
  : (m.perfis_permitidos ?? ['consultor', 'gestor']).map(pid => {
  const perf = PERFIS.find(p => p.id === pid)
  if (!perf) return null

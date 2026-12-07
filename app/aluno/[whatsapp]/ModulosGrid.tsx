@@ -130,7 +130,7 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  )}
 
  {eProExclusivo
- ? <a href="/upgrade" className="btn btn-primary btn-full" style={{ textDecoration: 'none', marginTop: 'auto' }}>Desbloquear — Ser PRO</a>
+ ? <a href="/upgrade" className="btn btn-primary btn-full" style={{ textDecoration: 'none', marginTop: 'auto' }}>Desbloquear: Ser PRO</a>
  : <div className="btn btn-full" style={{
  background: todasConcluidas
  ? 'linear-gradient(135deg, #16a34a, #22c55e)'

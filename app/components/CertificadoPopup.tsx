@@ -263,7 +263,7 @@ export default function CertificadoPopup({
  </button>
  </div>
  <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', marginTop: 14 }}>
- Alta resolução — ideal para imprimir em A4 paisagem
+ Alta resolução, ideal para imprimir em A4 paisagem
  </p>
  </div>
  </div>

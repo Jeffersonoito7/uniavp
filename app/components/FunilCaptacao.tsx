@@ -153,7 +153,7 @@ export default function FunilCaptacao({
  <div style={{ textAlign: 'center', marginBottom: 10 }}>
  {logoUrl && <img src={logoUrl} alt={siteNome} style={{ height: 32, objectFit: 'contain', marginBottom: 8 }} />}
  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 100, padding: '5px 14px', fontSize: 11, fontWeight: 700, color: '#ef4444', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 8 }}>
- Vídeo obrigatório — assista até o fim
+ Vídeo obrigatório: assista até o fim
  </div>
  <h2 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.5rem)', fontWeight: 800, color: '#fff', lineHeight: 1.3, margin: 0 }}>
  Antes de se cadastrar, assista a apresentação completa

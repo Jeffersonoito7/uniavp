@@ -110,7 +110,7 @@ export default function WhatsAppConectar() {
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#e6394620', border: '1px solid var(--avp-danger)', borderRadius: 8, padding: '10px 14px' }}>
  <span></span>
- <p style={{ fontSize: 13, color: 'var(--avp-danger)' }}>WhatsApp não conectado — notificações desativadas</p>
+ <p style={{ fontSize: 13, color: 'var(--avp-danger)' }}>WhatsApp não conectado: notificações desativadas</p>
  </div>
  <button onClick={conectar} disabled={loading}
  style={{ background: '#25d366', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: loading ? 'not-allowed' : 'pointer', fontSize: 14, fontWeight: 700, alignSelf: 'flex-start', opacity: loading ? 0.7 : 1 }}>
