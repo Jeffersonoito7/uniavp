@@ -23,14 +23,13 @@ export async function POST(req: NextRequest) {
   const adminClient = createServiceRoleClient()
   const emailLower = email.toLowerCase().trim()
 
-  // Verifica nas três tabelas de usuários
-  const [{ data: aluno }, { data: gestor }, { data: admin }] = await Promise.all([
+  // Verifica nas tabelas de usuários (alunos cobre FREE e PRO)
+  const [{ data: aluno }, { data: admin }] = await Promise.all([
     adminClient.from('alunos').select('whatsapp').ilike('email', emailLower).maybeSingle(),
-    adminClient.from('gestores').select('whatsapp').ilike('email', emailLower).maybeSingle(),
     adminClient.from('admins').select('whatsapp').ilike('email', emailLower).maybeSingle(),
   ])
 
-  const telefoneNaBase = aluno?.whatsapp || gestor?.whatsapp || admin?.whatsapp
+  const telefoneNaBase = aluno?.whatsapp || admin?.whatsapp
 
   if (!telefoneNaBase) {
     // Não expõe se o e-mail existe ou não

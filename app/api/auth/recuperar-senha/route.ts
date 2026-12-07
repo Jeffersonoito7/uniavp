@@ -14,10 +14,10 @@ async function buscarWhatsAppPorEmail(email: string, adminClient: ReturnType<typ
   if (aluno?.whatsapp) {
     let instancia: string | null = null
     if (aluno.gestor_nome) {
-      let q = adminClient.from('gestores').select('whatsapp_instancia').eq('nome', aluno.gestor_nome).eq('ativo', true)
-      if (aluno.tenant_id) q = q.eq('tenant_id', aluno.tenant_id)
-      const { data: g } = await q.maybeSingle()
-      instancia = g?.whatsapp_instancia ?? null
+      instancia = await (async () => {
+        const { getInstanciaGestorPorNome } = await import('@/lib/whatsapp')
+        return getInstanciaGestorPorNome(aluno.gestor_nome!, adminClient, aluno.tenant_id ?? null)
+      })()
     }
     if (!instancia) {
       let q = adminClient.from('admins').select('whatsapp_instancia').eq('ativo', true).not('whatsapp_instancia', 'is', null).limit(1)
@@ -26,12 +26,6 @@ async function buscarWhatsAppPorEmail(email: string, adminClient: ReturnType<typ
       instancia = adm?.whatsapp_instancia ?? null
     }
     return { whatsapp: aluno.whatsapp, instancia, tenantId: aluno.tenant_id ?? null }
-  }
-
-  const { data: gestor } = await adminClient.from('gestores')
-    .select('whatsapp, whatsapp_instancia, tenant_id').eq('email', email).maybeSingle()
-  if (gestor?.whatsapp) {
-    return { whatsapp: gestor.whatsapp, instancia: gestor.whatsapp_instancia ?? null, tenantId: gestor.tenant_id ?? null }
   }
 
   const { data: admin } = await adminClient.from('admins')

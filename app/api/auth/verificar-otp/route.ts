@@ -49,14 +49,12 @@ export async function POST(req: NextRequest) {
     if (superRec) {
       redirect = '/super'
     } else {
-      const { data: gestor } = await adminClient.from('gestores')
-        .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-      if (gestor) {
+      const { data: aluno } = await adminClient.from('alunos')
+        .select('whatsapp, plano').eq('user_id', user.id).maybeSingle()
+      if (aluno?.plano === 'pro') {
         redirect = '/pro'
-      } else {
-        const { data: aluno } = await adminClient.from('alunos')
-          .select('whatsapp').eq('user_id', user.id).maybeSingle()
-        if (aluno?.whatsapp) redirect = `/aluno/${aluno.whatsapp}`
+      } else if (aluno?.whatsapp) {
+        redirect = `/aluno/${aluno.whatsapp}`
       }
     }
   }
