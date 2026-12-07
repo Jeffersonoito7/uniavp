@@ -56,7 +56,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  }
 
  const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp, email, cpf, status, numero_registro, streak_atual, maior_streak, tenant_id, setup_concluido, gestor_whatsapp, indicador_id, link_externo')
+ .select('id, nome, whatsapp, email, cpf, status, numero_registro, streak_atual, maior_streak, tenant_id, setup_concluido, gestor_whatsapp, indicador_id, link_externo, plano, status_assinatura')
  .eq(isAdminPreview ? 'whatsapp' : 'user_id', isAdminPreview ? params.whatsapp : user.id)
  .maybeSingle()
 
@@ -148,33 +148,9 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  const setupLinkParceiro = aluno.link_externo || gestorLink?.link_externo || indicadorAluno?.link_externo || certMap['captacao_link_externo'] || undefined
 
- let gestorAtivo: { id: string } | null = null
- {
-   // Primeira tentativa: por user_id (caminho normal)
-   const { data: g1 } = await adminClient.from('gestores')
-     .select('id, user_id')
-     .eq('user_id', user.id)
-     .eq('ativo', true)
-     .maybeSingle()
-   if (g1) {
-     gestorAtivo = g1
-   } else if (user.email) {
-     // Fallback: admin pode ter promovido antes do aluno fazer o primeiro login
-     const { data: g2 } = await (adminClient.from('gestores') as any)
-       .select('id, user_id')
-       .ilike('email', user.email)
-       .eq('ativo', true)
-       .maybeSingle() as { data: { id: string; user_id: string | null } | null }
-     if (g2) {
-       gestorAtivo = g2
-       // Vincular user_id agora que o aluno está logando
-       if (!g2.user_id) {
-         await adminClient.from('gestores').update({ user_id: user.id } as any).eq('id', g2.id)
-       }
-     }
-   }
- }
- if (gestorAtivo && !isAdminPreview) redirect('/gestor')
+ // Fase 3: plano PRO lido direto de alunos; redireciona para painel gestor
+ const ehPrAtivo = aluno?.plano === 'pro' && aluno?.status_assinatura === 'ativo'
+ if (ehPrAtivo && !isAdminPreview) redirect('/gestor')
 
  const { data: limiteRow } = await adminClient.from('configuracoes')
  .select('valor').eq('chave', 'free_max_modulos').maybeSingle()
@@ -570,7 +546,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <AlunoBottomNav
    whatsapp={params.whatsapp}
    corPrimaria={siteConfig.corPrimaria}
-   ehPro={!!gestorAtivo}
+   ehPro={ehPrAtivo}
  />
 
  <RankingWidget meuId={aluno.id} />
