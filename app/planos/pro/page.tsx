@@ -29,8 +29,8 @@ export default async function PlanoProPage() {
  .select('valor').eq('chave', 'plano_pro_valor').maybeSingle()
  const valorPro = Math.max(1, parseFloat(String(valorCfg?.valor ?? '').replace(/"/g, '')) || 97)
 
- const { count: totalPros } = await admin.from('gestores')
- .select('id', { count: 'exact', head: true }).eq('ativo', true).eq('status_assinatura', 'ativo')
+ const { count: totalPros } = await (admin.from('alunos') as any)
+ .select('id', { count: 'exact', head: true }).eq('plano', 'pro').eq('status_assinatura', 'ativo')
  const { count: totalFrees } = await admin.from('alunos')
  .select('id', { count: 'exact', head: true }).eq('status', 'ativo')
 

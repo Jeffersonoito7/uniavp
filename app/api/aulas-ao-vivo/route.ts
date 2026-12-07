@@ -34,11 +34,11 @@ export async function GET(req: NextRequest) {
 
   if (modo === 'gestor' && gestorId) {
     // Verifica que o usuario logado e o proprio gestor solicitado
-    const { data: gestor } = await adminClient.from('gestores')
-      .select('id, tenant_id')
+    const { data: gestor } = await (adminClient.from('alunos') as any)
+      .select('gestor_id, tenant_id')
       .eq('user_id', user.id)
-      .eq('id', gestorId)
-      .eq('ativo', true)
+      .eq('gestor_id', gestorId)
+      .eq('plano', 'pro')
       .maybeSingle()
     if (!gestor) return NextResponse.json({ error: 'Acesso negado' }, { status: 403 })
     const { data } = await db.select('*').eq('gestor_id', gestorId).order('data_hora')
@@ -56,8 +56,8 @@ export async function GET(req: NextRequest) {
 
     let gestorIdAluno: string | null = null
     if (aluno?.gestor_whatsapp) {
-      const { data: gestor } = await adminClient.from('gestores').select('id').eq('whatsapp', aluno.gestor_whatsapp).maybeSingle()
-      gestorIdAluno = gestor?.id ?? null
+      const { data: gestor } = await (adminClient.from('alunos') as any).select('gestor_id').eq('whatsapp', aluno.gestor_whatsapp).eq('plano', 'pro').maybeSingle()
+      gestorIdAluno = gestor?.gestor_id ?? null
     }
 
     const { data } = await db

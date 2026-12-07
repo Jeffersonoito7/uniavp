@@ -32,20 +32,20 @@ export async function GET(req: Request) {
   const resultados = []
 
   for (const aluno of alunos ?? []) {
-    // Buscar gestor pelo email exato (case insensitive)
-    let gestorEmailQ = adminClient.from('gestores')
-      .select('id, nome, email, whatsapp, ativo, status_assinatura, plano_vencimento, user_id')
-      .ilike('email', aluno.email ?? '')
-    if (tid) gestorEmailQ = (gestorEmailQ as any).eq('tenant_id', tid)
+    // Buscar PRO pelo email exato (case insensitive)
+    let gestorEmailQ = (adminClient.from('alunos') as any)
+      .select('gestor_id, nome, email, whatsapp, plano, status_assinatura, plano_vencimento, user_id')
+      .ilike('email', aluno.email ?? '').eq('plano', 'pro')
+    if (tid) gestorEmailQ = gestorEmailQ.eq('tenant_id', tid)
     const { data: gestorPorEmail } = await gestorEmailQ
 
-    // Buscar gestor pelo user_id
+    // Buscar PRO pelo user_id
     let gestorUserQ = aluno.user_id
-      ? adminClient.from('gestores')
-          .select('id, nome, email, whatsapp, ativo, status_assinatura, plano_vencimento, user_id')
-          .eq('user_id', aluno.user_id)
+      ? (adminClient.from('alunos') as any)
+          .select('gestor_id, nome, email, whatsapp, plano, status_assinatura, plano_vencimento, user_id')
+          .eq('user_id', aluno.user_id).eq('plano', 'pro')
       : null
-    if (gestorUserQ && tid) gestorUserQ = (gestorUserQ as any).eq('tenant_id', tid)
+    if (gestorUserQ && tid) gestorUserQ = gestorUserQ.eq('tenant_id', tid)
     const { data: gestorPorUserId } = gestorUserQ ? await gestorUserQ : { data: null }
 
     // Buscar pagamentos

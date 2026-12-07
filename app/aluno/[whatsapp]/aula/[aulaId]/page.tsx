@@ -92,8 +92,8 @@ export default async function AulaPage({ params }: { params: { whatsapp: string;
  .select('gestor_whatsapp, link_externo').eq('id', aluno.id).maybeSingle()
  let linkExternoPro: string | null = alunoCompleto?.link_externo ?? null
  if (!linkExternoPro && alunoCompleto?.gestor_whatsapp) {
- const { data: gestorLink } = await adminClient.from('gestores')
- .select('link_externo').eq('whatsapp', alunoCompleto.gestor_whatsapp).eq('ativo', true).maybeSingle()
+ const { data: gestorLink } = await (adminClient.from('alunos') as any)
+ .select('link_externo').eq('whatsapp', alunoCompleto.gestor_whatsapp).eq('plano', 'pro').maybeSingle()
  linkExternoPro = gestorLink?.link_externo ?? null
  }
 

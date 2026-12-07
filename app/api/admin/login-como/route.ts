@@ -29,8 +29,8 @@ export async function GET(req: NextRequest) {
   let tenantId: string | null = null
 
   if (tipo === 'pro') {
-    const { data: gestor } = await adminClient.from('gestores')
-      .select('email, nome, tenant_id').eq('whatsapp', whatsapp).maybeSingle()
+    const { data: gestor } = await (adminClient.from('alunos') as any)
+      .select('email, nome, tenant_id').eq('whatsapp', whatsapp).eq('plano', 'pro').maybeSingle()
     if (!gestor) return NextResponse.json({ error: 'PRO não encontrado' }, { status: 404 })
     email = gestor.email
     nome = gestor.nome

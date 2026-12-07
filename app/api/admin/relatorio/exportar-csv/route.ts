@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
     const chunk = ids.slice(i, i + CHUNK)
     const emailsChunk = alunos.slice(i, i + CHUNK).map((a: any) => a.email).filter(Boolean)
     if (emailsChunk.length === 0) continue
-    let gq = adminClient.from('gestores').select('email').eq('ativo', true).in('email', emailsChunk)
+    let gq = (adminClient.from('alunos') as any).select('email').eq('plano', 'pro').in('email', emailsChunk)
     if (tid) gq = gq.eq('tenant_id', tid)
     const { data: gestores } = await gq
     const emailsGestor = new Set((gestores ?? []).map((g: any) => g.email))

@@ -135,7 +135,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  // Resolve link parceiro: próprio aluno → PRO do aluno → FREE que indicou → global admin
  const { data: gestorLink } = !aluno.link_externo && aluno.gestor_whatsapp
- ? await adminClient.from('gestores').select('link_externo').eq('whatsapp', aluno.gestor_whatsapp).maybeSingle()
+ ? await (adminClient.from('alunos') as any).select('link_externo').eq('whatsapp', aluno.gestor_whatsapp).eq('plano', 'pro').maybeSingle()
  : { data: null }
 
  const { data: indicadorRow } = !aluno.link_externo && !gestorLink?.link_externo && aluno.indicador_id
@@ -280,8 +280,8 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  // Aulas ao vivo: admin (gestor_id null) + gestor do aluno
  let gestorIdAluno: string | null = null
  if (aluno.gestor_whatsapp) {
- const { data: gestorRow } = await adminClient.from('gestores').select('id').eq('whatsapp', aluno.gestor_whatsapp).maybeSingle()
- gestorIdAluno = gestorRow?.id ?? null
+ const { data: gestorRow } = await (adminClient.from('alunos') as any).select('gestor_id').eq('whatsapp', aluno.gestor_whatsapp).eq('plano', 'pro').maybeSingle()
+ gestorIdAluno = gestorRow?.gestor_id ?? null
  }
  const { data: aulasVivo } = await adminClient
  .from('aulas_ao_vivo')

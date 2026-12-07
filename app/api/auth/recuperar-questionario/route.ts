@@ -60,17 +60,12 @@ export async function POST(req: NextRequest) {
     // Procura a conta por e-mail em alunos e, se não achar, em gestores.
     // Ambas as tabelas têm user_id/email/whatsapp. Admins ficam de fora de
     // propósito (escopo definido: apenas alunos e gestores).
-    const [{ data: aluno }, { data: gestor }] = await Promise.all([
-      adminClient.from('alunos').select('id, user_id, email, whatsapp').eq('email', email).maybeSingle(),
-      adminClient.from('gestores').select('id, user_id, email, whatsapp').eq('email', email).maybeSingle(),
-    ])
+    // alunos cobre FREE e PRO; gestores nao e mais necessario
+    const { data: aluno } = await adminClient.from('alunos').select('id, user_id, email, whatsapp').eq('email', email).maybeSingle()
 
-    // Pode haver conta de aluno E de gestor com o mesmo e-mail. Considera as
-    // candidatas e aceita aquela cujo telefone cadastrado confere com o digitado.
     type Candidata = { id: string; user_id: string | null; whatsapp: string | null; tipo: 'aluno' | 'gestor' }
     const candidatas: Candidata[] = []
     if (aluno) candidatas.push({ ...(aluno as any), tipo: 'aluno' })
-    if (gestor) candidatas.push({ ...(gestor as any), tipo: 'gestor' })
 
     if (candidatas.length === 0) {
       log.warn('tentativa de recuperação: email não encontrado', { ip })

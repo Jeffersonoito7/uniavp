@@ -38,8 +38,8 @@ export async function GET() {
     admin.from('alunos').select('id', { count: 'exact', head: true }),
     admin.from('alunos').select('id', { count: 'exact', head: true }).gte('created_at', ha30dias),
     admin.from('alunos').select('id', { count: 'exact', head: true }).gte('created_at', ha60dias).lt('created_at', ha30dias),
-    admin.from('gestores').select('id', { count: 'exact', head: true }).eq('ativo', true).eq('status_assinatura', 'ativo'),
-    admin.from('gestores').select('id', { count: 'exact', head: true }).eq('status_assinatura', 'suspenso'),
+    (admin.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').eq('status_assinatura', 'ativo'),
+    (admin.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').eq('status_assinatura', 'suspenso'),
     admin.from('admins').select('id', { count: 'exact', head: true }).eq('ativo', true),
     admin.from('clientes').select('id', { count: 'exact', head: true }).eq('ativo', true),
     // Admins por tenant para detectar quais não têm instância WhatsApp
@@ -49,7 +49,7 @@ export async function GET() {
     // Cobranças SaaS pendentes
     admin.from('cobrancas').select('id, cliente_id, vencimento').eq('status', 'pendente').limit(50),
     // Gestores que vencem nos próximos 7 dias (aviso antecipado de churn)
-    admin.from('gestores').select('id, nome, tenant_id, plano_vencimento').eq('ativo', true).eq('status_assinatura', 'ativo')
+    (admin.from('alunos') as any).select('gestor_id, nome, tenant_id, plano_vencimento').eq('plano', 'pro').eq('status_assinatura', 'ativo')
       .lte('plano_vencimento', new Date(agora.getTime() + 7 * 86400000).toISOString())
       .gte('plano_vencimento', agora.toISOString()).limit(100),
     admin.from('alunos').select('id', { count: 'exact', head: true })

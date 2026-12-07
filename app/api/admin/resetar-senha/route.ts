@@ -22,11 +22,8 @@ export async function POST(req: NextRequest) {
     // Verifica se o user_id pertence a um aluno ou gestor do tenant do admin
     // Impede que admin de tenant A resete senha de usuários de outros tenants
     if (ctx.tenantId) {
-      const [{ data: alunoDoTenant }, { data: gestorDoTenant }] = await Promise.all([
-        adminClient.from('alunos').select('id').eq('user_id', user_id).eq('tenant_id', ctx.tenantId).maybeSingle(),
-        adminClient.from('gestores').select('id').eq('user_id', user_id).eq('tenant_id', ctx.tenantId).maybeSingle(),
-      ])
-      if (!alunoDoTenant && !gestorDoTenant)
+      const { data: alunoDoTenant } = await adminClient.from('alunos').select('id').eq('user_id', user_id).eq('tenant_id', ctx.tenantId).maybeSingle()
+      if (!alunoDoTenant)
         return NextResponse.json({ error: 'Sem permissão para redefinir a senha deste usuário' }, { status: 403 })
     }
 

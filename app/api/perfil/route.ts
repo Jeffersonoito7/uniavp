@@ -92,12 +92,9 @@ export async function PUT(req: NextRequest) {
 
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 400 })
 
-  // Sincroniza CPF para gestor se o aluno tiver um registro PRO sem CPF
+  // Sincroniza CPF para registro PRO sem CPF
   if (cpfLimpo) {
-    await (adminClient.from('gestores') as any)
-      .update({ cpf: cpfLimpo })
-      .eq('user_id', user.id)
-      .is('cpf', null)
+    try { await (adminClient.from('alunos') as any).update({ cpf: cpfLimpo }).eq('user_id', user.id).eq('plano', 'pro').is('cpf', null) } catch {}
   }
 
   return NextResponse.json({ ok: true })

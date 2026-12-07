@@ -32,7 +32,7 @@ export default async function SuperPage() {
  ] = await Promise.all([
  adminClient.from('clientes').select('*').order('created_at'),
  adminClient.from('alunos').select('*', { count: 'exact', head: true }),
- adminClient.from('gestores').select('*', { count: 'exact', head: true }),
+ (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro'),
  adminClient.from('admins').select('*', { count: 'exact', head: true }),
  adminClient.from('modulos').select('*', { count: 'exact', head: true }),
  adminClient.from('aulas').select('*', { count: 'exact', head: true }),

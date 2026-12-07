@@ -169,17 +169,17 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
    .select('id', { count: 'exact', head: true })
    .eq('gestor_whatsapp', gestor.whatsapp)
    .eq('tenant_id', gestor.tenant_id)
- const { count: prosViaLink } = await adminClient.from('gestores')
+ const { count: prosViaLink } = await (adminClient.from('alunos') as any)
    .select('id', { count: 'exact', head: true })
    .eq('indicado_por_gestor_id', gestor.id)
    .eq('tenant_id', gestor.tenant_id)
 
  // PROs ativos indicados por este gestor (para o benefício de PRO gratuito)
  const [{ count: prosIndicados }, limiteProGratuito] = await Promise.all([
- adminClient.from('gestores')
+ (adminClient.from('alunos') as any)
  .select('id', { count: 'exact', head: true })
  .eq('indicado_por_gestor_id', gestor.id)
- .eq('ativo', true)
+ .eq('plano', 'pro')
  .eq('status_assinatura', 'ativo'),
  getLimitePROGratuito(adminClient, gestor.tenant_id),
  ])
