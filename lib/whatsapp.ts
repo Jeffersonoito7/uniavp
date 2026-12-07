@@ -163,9 +163,10 @@ export async function getInstanciaTenant(tenantId: string | null | undefined, ad
 }
 
 export async function getInstanciaGestorPorNome(gestorNome: string, adminClient: AdminClient, tenantId?: string | null): Promise<string | null> {
-  let q = adminClient.from('gestores')
+  let q = (adminClient.from('alunos') as any)
     .select('whatsapp_instancia')
     .eq('nome', gestorNome)
+    .eq('plano', 'pro')
   if (tenantId) q = q.eq('tenant_id', tenantId)
   const { data } = await q.maybeSingle()
   return data?.whatsapp_instancia || null

@@ -41,11 +41,10 @@ export async function contarPROsAtivosIndicados(
   const gestorIdsEncontrados = new Set<string>()
 
   // ── Path A: vínculo direto por indicado_por_gestor_id ─────────────────────
-  const { data: pathA } = await admin
-    .from('gestores')
+  const { data: pathA } = await (admin.from('alunos') as any)
     .select('id')
     .eq('indicado_por_gestor_id', gestorId)
-    .eq('ativo', true)
+    .eq('plano', 'pro')
     .eq('status_assinatura', 'ativo')
     .gt('plano_vencimento', agora)
 
@@ -73,10 +72,10 @@ export async function contarPROsAtivosIndicados(
       const whatsapps = [...new Set(alunosIndicados.map(a => a.whatsapp))]
 
       const { data: pathB } = await admin
-        .from('gestores')
+        .from('alunos')
         .select('id')
         .in('whatsapp', whatsapps)
-        .eq('ativo', true)
+        .eq('plano', 'pro')
         .eq('status_assinatura', 'ativo')
         .gt('plano_vencimento', agora)
 

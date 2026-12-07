@@ -40,9 +40,9 @@ export async function GET(req: NextRequest) {
   }
 
   // ── 1. Busca PROs ativos com plano ativo (não trial) ─────────────
-  const { data: gestores } = await admin.from('gestores')
-    .select('id, nome, whatsapp, plano_vencimento, status_assinatura, indicado_por_gestor_id, tenant_id')
-    .eq('ativo', true)
+  const { data: gestores } = await (admin.from('alunos') as any)
+    .select('gestor_id, nome, whatsapp, plano_vencimento, status_assinatura, indicado_por_gestor_id, tenant_id')
+    .eq('plano', 'pro')
     .eq('status_assinatura', 'ativo')
     .not('plano_vencimento', 'is', null)
 
@@ -72,9 +72,7 @@ export async function GET(req: NextRequest) {
     if (diasParaVencer < -2) {
       await admin.from('gestores')
         .update({ status_assinatura: 'free', plano_vencimento: null })
-        .eq('id', g.id)
-
-      // Dupla escrita: espelha FREE em alunos
+        .eq('id', g.gestor_id)
       try { await admin.from('alunos').update({ plano: 'free', status_assinatura: 'free', plano_vencimento: null }).eq('whatsapp', g.whatsapp) } catch {}
 
       await enviarWhatsApp(g.whatsapp,
@@ -84,14 +82,14 @@ export async function GET(req: NextRequest) {
 
       // ── Notifica o PRO da rede (indicado_por_gestor_id) ──────────
       if (g.indicado_por_gestor_id) {
-        const { data: gestorOrigem } = await admin.from('gestores')
-          .select('id, nome, whatsapp, tenant_id')
-          .eq('id', g.indicado_por_gestor_id)
-          .eq('ativo', true)
+        const { data: gestorOrigem } = await (admin.from('alunos') as any)
+          .select('gestor_id, nome, whatsapp, tenant_id')
+          .eq('gestor_id', g.indicado_por_gestor_id)
+          .eq('plano', 'pro')
           .maybeSingle()
 
         if (gestorOrigem?.whatsapp) {
-          const totalAgora = await contarPROsAtivosIndicados(gestorOrigem.id, gestorOrigem.whatsapp, admin)
+          const totalAgora = await contarPROsAtivosIndicados(gestorOrigem.gestor_id, gestorOrigem.whatsapp, admin)
           const limiteOrigem = await limiteDo(gestorOrigem.tenant_id)
           const faltam = limiteOrigem - totalAgora
           const perdeuBeneficio = totalAgora === limiteOrigem - 1

@@ -97,8 +97,8 @@ export async function GET(req: NextRequest) {
   let relatorios = 0
 
   // ── Relatório por gestor ──────────────────────────────────────
-  const { data: gestores } = await admin.from('gestores')
-    .select('id, nome, email, whatsapp, tenant_id').eq('ativo', true)
+  const { data: gestores } = await (admin.from('alunos') as any)
+    .select('gestor_id, nome, email, whatsapp, tenant_id').eq('plano', 'pro')
 
   for (const g of gestores ?? []) {
     const { data: consultores } = await admin.from('alunos')

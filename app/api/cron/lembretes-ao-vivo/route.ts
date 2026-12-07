@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
     })
     const plataformaNome = aula.plataforma === 'zoom' ? 'Zoom' : 'Google Meet'
     const tenantId = aula.gestor_id
-      ? ((await adminClient.from('gestores').select('tenant_id').eq('id', aula.gestor_id).maybeSingle())?.data?.tenant_id ?? null)
+      ? ((await (adminClient.from('alunos') as any).select('tenant_id').eq('gestor_id', aula.gestor_id).eq('plano', 'pro').maybeSingle())?.data?.tenant_id ?? null)
       : null
     const vars = {
       titulo: aula.titulo,
@@ -103,10 +103,10 @@ export async function GET(req: NextRequest) {
         // Push complementar
         await Promise.allSettled((alunos ?? []).map(a => enviarPushParaAluno(a.id, pushPayload)))
       } else {
-        const { data: gestor } = await adminClient
-          .from('gestores')
+        const { data: gestor } = await (adminClient.from('alunos') as any)
           .select('whatsapp, whatsapp_instancia, tenant_id')
-          .eq('id', aula.gestor_id)
+          .eq('gestor_id', aula.gestor_id)
+          .eq('plano', 'pro')
           .maybeSingle()
 
         if (gestor?.whatsapp) {
