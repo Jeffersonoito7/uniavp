@@ -128,6 +128,15 @@ export async function PUT(request: NextRequest) {
   if (gestor?.whatsapp && painel_gestao !== undefined) {
     try { await (adminClient.from('alunos') as any).update({ painel_gestao }).eq('whatsapp', gestor.whatsapp) } catch {}
   }
+  // Dupla escrita: campos de perfil editados pelo admin
+  if (gestor?.whatsapp) {
+    const perfilAluno: Record<string, unknown> = {}
+    if (nome !== undefined) perfilAluno.nome = nome
+    if (cpf !== undefined) perfilAluno.cpf = cpf ? String(cpf).replace(/\D/g, '') || null : null
+    if (Object.keys(perfilAluno).length > 0) {
+      try { await (adminClient.from('alunos') as any).update(perfilAluno).eq('whatsapp', gestor.whatsapp) } catch {}
+    }
+  }
 
   if (gestor.user_id) {
     const authUpdates: Record<string, unknown> = {}

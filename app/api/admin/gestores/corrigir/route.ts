@@ -58,6 +58,7 @@ export async function POST(req: NextRequest) {
       await adminClient.from('gestores')
         .update({ status_assinatura: 'ativo', plano_vencimento: novoVencimento })
         .eq('id', g.id)
+      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: novoVencimento }).eq('whatsapp', g.whatsapp) } catch {}
       corrigido = true
       acao = `status ativo, vencimento ${new Date(novoVencimento).toLocaleDateString('pt-BR')}`
     }
