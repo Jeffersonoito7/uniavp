@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase-server'
+import { rateLimit, LIMITS } from '@/lib/rate-limit'
+import { getIp } from '@/lib/audit'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,6 +17,12 @@ function telefonesBatem(a: string, b: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getIp(req)
+  const rl = await rateLimit(`verificar-identidade:${ip}`, LIMITS.verificarIdent)
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Muitas tentativas. Aguarde alguns minutos.' }, { status: 429 })
+  }
+
   const { email, telefone } = await req.json()
   if (!email || !telefone) {
     return NextResponse.json({ error: 'E-mail e telefone são obrigatórios.' }, { status: 400 })

@@ -91,6 +91,8 @@ export const LIMITS = {
   quiz:           { limit: 30, windowSeconds: 60 },  // 30 respostas/min por usuario
   assinar:        { limit: 5,  windowSeconds: 60 },  // 5 tentativas de assinatura/min por token
   login:          { limit: 10, windowSeconds: 60 },  // 10 tentativas/min por IP
-  otp:            { limit: 3,  windowSeconds: 300 }, // 3 OTPs por 5 min por usuario
-  recuperarSenha: { limit: 3,  windowSeconds: 300 }, // 3 tentativas por 5 min por IP
+  otp:              { limit: 3,  windowSeconds: 300 }, // 3 OTPs por 5 min por usuario
+  recuperarSenha:   { limit: 3,  windowSeconds: 300 }, // 3 tentativas por 5 min por IP
+  verificarIdent:   { limit: 5,  windowSeconds: 300 }, // 5 tentativas por 5 min por IP
+  otpWhatsapp:      { limit: 3,  windowSeconds: 300 }, // 3 envios OTP WhatsApp por 5 min por IP
 }
