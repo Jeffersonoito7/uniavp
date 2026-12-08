@@ -85,27 +85,39 @@ export default function RedefinirSenhaForm({ logoUrl, siteNome }: { logoUrl: str
  return
  }
 
- // Aguardar evento PASSWORD_RECOVERY (implicit flow)
- const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
- if (done.current) return
- if (event === 'PASSWORD_RECOVERY') {
- done.current = true
- window.history.replaceState({}, '', '/redefinir-senha')
- setEstado('verificando_identidade')
- subscription.unsubscribe()
- }
+ // Checa sessão já ativa (race condition: hash processado antes do useEffect)
+ supabase.auth.getSession().then(({ data }) => {
+   if (done.current) return
+   if (data.session) {
+     done.current = true
+     window.history.replaceState({}, '', '/redefinir-senha')
+     setEstado('formulario')
+     return
+   }
+
+   // Aguardar evento PASSWORD_RECOVERY (implicit flow)
+   const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+     if (done.current) return
+     if (event === 'PASSWORD_RECOVERY') {
+       done.current = true
+       window.history.replaceState({}, '', '/redefinir-senha')
+       setEstado('formulario')
+       subscription.unsubscribe()
+     }
+   })
+
+   // Timeout de 10s
+   const timeout = setTimeout(() => {
+     if (done.current) return
+     done.current = true
+     subscription.unsubscribe()
+     setMsgErro('timeout')
+     setEstado('erro')
+   }, 10000)
+
+   // eslint-disable-next-line consistent-return
+   return () => { clearTimeout(timeout); subscription.unsubscribe() }
  })
-
- // Timeout de 10s
- const timeout = setTimeout(() => {
- if (done.current) return
- done.current = true
- subscription.unsubscribe()
- setMsgErro('timeout')
- setEstado('erro')
- }, 10000)
-
- return () => { clearTimeout(timeout); subscription.unsubscribe() }
  }, [])
 
  async function salvarSenha(e: React.FormEvent) {
