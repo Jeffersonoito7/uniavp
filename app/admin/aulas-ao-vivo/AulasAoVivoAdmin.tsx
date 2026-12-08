@@ -48,8 +48,11 @@ export default function AulasAoVivoAdmin({ inicial }: { inicial: AulaAoVivo[] })
  const nova = await res.json()
  setAulas(prev => [...prev, nova].sort((a, b) => new Date(a.data_hora).getTime() - new Date(b.data_hora).getTime()))
  setForm({ titulo: '', descricao: '', plataforma: 'zoom', link: '', data_hora: '', duracao_minutos: 60, obrigatoria: false })
- setMsg(' Aula ao vivo criada!')
- } else { setMsg(' Erro ao criar.') }
+ setMsg('OK: Aula ao vivo criada!')
+ } else {
+   const json = await res.json().catch(() => null)
+   setMsg(`Erro ao criar${json?.error ? ': ' + json.error : '.'} (status ${res.status})`)
+ }
  setSalvando(false)
  }
 
@@ -108,7 +111,7 @@ export default function AulasAoVivoAdmin({ inicial }: { inicial: AulaAoVivo[] })
  <span style={{ color: 'var(--avp-text)' }}>Presença obrigatória</span>
  </label>
 
- {msg && <p style={{ fontSize: 13, color: msg.startsWith('') ? '#22c55e' : '#ef4444', margin: 0 }}>{msg}</p>}
+ {msg && <p style={{ fontSize: 13, color: msg.startsWith('OK:') ? '#22c55e' : '#ef4444', margin: 0 }}>{msg}</p>}
 
  <button onClick={criar} disabled={salvando} style={{ background: 'var(--avp-green)', color: '#fff', border: 'none', borderRadius: 8, padding: '11px 0', fontWeight: 700, fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
  <Plus size={16} />{salvando ? 'Criando...' : 'Criar Aula ao Vivo'}

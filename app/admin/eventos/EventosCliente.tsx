@@ -22,13 +22,23 @@ export default function EventosCliente({ inicial }: { inicial: Evento[] }) {
  const labelStyle: React.CSSProperties = { display: 'block', color: 'var(--avp-text-dim)', fontSize: 13, marginBottom: 6, fontWeight: 500 }
 
  function selecionarImagem(file: File) {
- if (file.size> 5 * 1024 * 1024) { setMsg(' Imagem muito grande. Use até 5MB.'); return }
+ if (file.size > 10 * 1024 * 1024) { setMsg('Imagem muito grande. Use até 10MB.'); return }
  setUploadando(true)
  setImagem(URL.createObjectURL(file))
- const reader = new FileReader()
- reader.onload = ev => { setImagemBase64(ev.target?.result as string); setUploadando(false) }
- reader.onerror = () => { setMsg(' Erro ao ler imagem'); setUploadando(false) }
- reader.readAsDataURL(file)
+ // comprime para max 1200px e qualidade 0.75 antes de salvar como base64
+ const img = new Image()
+ img.onload = () => {
+   const MAX = 1200
+   const scale = Math.min(1, MAX / Math.max(img.width, img.height))
+   const canvas = document.createElement('canvas')
+   canvas.width = Math.round(img.width * scale)
+   canvas.height = Math.round(img.height * scale)
+   canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
+   setImagemBase64(canvas.toDataURL('image/jpeg', 0.75))
+   setUploadando(false)
+ }
+ img.onerror = () => { setMsg('Erro ao processar imagem.'); setUploadando(false) }
+ img.src = URL.createObjectURL(file)
  }
 
  async function criar() {
@@ -45,7 +55,8 @@ export default function EventosCliente({ inicial }: { inicial: Evento[] }) {
  setImagem(null); setImagemBase64(null)
  setMsg(form.notificar ? 'Evento criado e consultores notificados!' : 'Evento criado!')
  } else {
- setMsg('Erro ao criar evento.')
+ const json = await res.json().catch(() => null)
+ setMsg(`Erro ao criar evento${json?.error ? ': ' + json.error : '.'} (status ${res.status})`)
  }
  setSalvando(false)
  }
@@ -138,7 +149,7 @@ export default function EventosCliente({ inicial }: { inicial: Evento[] }) {
  </label>
  </div>
 
- {msg && <p style={{ fontSize: 13, color: msg.includes('Erro') || msg.includes('') ? 'var(--avp-danger)' : 'var(--avp-green)' }}>{msg}</p>}
+ {msg && <p style={{ fontSize: 13, color: msg.toLowerCase().includes('erro') || msg.toLowerCase().includes('grande') ? 'var(--avp-danger)' : 'var(--avp-green)' }}>{msg}</p>}
 
  <button onClick={criar} disabled={salvando || uploadando} style={{ background: 'var(--grad-brand)', color: '#fff', border: 'none', borderRadius: 8, padding: '12px', fontWeight: 700, fontSize: 14, cursor: salvando ? 'not-allowed' : 'pointer', opacity: salvando ? 0.7 : 1 }}>
  {salvando ? 'Criando...' : 'Criar Evento'}

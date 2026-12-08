@@ -241,6 +241,19 @@ export default async function AdminDashboard({
 
      {isMaster && <LinksTeste />}
 
+     {/* Visualizar como aluno */}
+     <div style={{ marginBottom: 24, background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '16px 20px' }}>
+       <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--avp-text-dim)', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12 }}>Visualizar como</p>
+       <div style={{ display: 'flex', gap: 10 }}>
+         <Link href="/admin/ver-pro" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'rgba(2,161,83,0.15)', border: '1px solid rgba(2,161,83,0.4)', color: '#02A153', borderRadius: 10, padding: '12px 16px', textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
+           Painel PRO
+         </Link>
+         <Link href="/admin/ver-free" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.4)', color: '#818cf8', borderRadius: 10, padding: '12px 16px', textDecoration: 'none', fontWeight: 700, fontSize: 14 }}>
+           Painel FREE
+         </Link>
+       </div>
+     </div>
+
      <DashboardFiltro periodoAtual={periodo} inicioAtual={searchParams?.inicio} fimAtual={searchParams?.fim} />
 
      {/* BI visual — gráfico de rosca + cards */}

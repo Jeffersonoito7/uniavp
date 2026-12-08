@@ -17,11 +17,12 @@ export async function POST(req: NextRequest) {
   const { nome, descricao, custo_pontos, quantidade_disponivel } = body
   if (!nome || !custo_pontos) return NextResponse.json({ error: 'Dados inválidos' }, { status: 400 })
 
-  const { data: premio } = await adminClient.from('premios')
-    .insert({ nome, descricao: descricao ?? null, custo_pontos, quantidade_disponivel: quantidade_disponivel ?? null })
+  const { data: premio, error } = await (adminClient.from('premios') as any)
+    .insert({ nome, descricao: descricao ?? null, custo_pontos, quantidade_disponivel: quantidade_disponivel ?? null, ...(ctx.tenantId ? { tenant_id: ctx.tenantId } : {}) })
     .select('*')
     .single()
 
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ premio })
 }
 
@@ -37,7 +38,9 @@ export async function PATCH(req: NextRequest) {
   const { id, status } = await req.json()
   if (!id || !status) return NextResponse.json({ error: 'Dados inválidos' }, { status: 400 })
 
-  await adminClient.from('resgates').update({ status }).eq('id', id)
+  let q = adminClient.from('resgates').update({ status }).eq('id', id)
+  if (ctx.tenantId) q = (q as any).eq('tenant_id', ctx.tenantId)
+  await q
 
   return NextResponse.json({ ok: true })
 }

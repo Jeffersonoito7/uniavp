@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
 
     const whatsapp = String(row.whatsapp).replace(/\D/g, '')
     const email = String(row.email).toLowerCase().trim()
-    const nome = String(row.nome).trim()
+    const nome = String(row.nome).trim().toLowerCase().replace(/\b\w/g, c => c.toUpperCase())
     const senha = String(row.senha)
 
     const { data: authUser, error: authErr } = await adminClient.auth.admin.createUser({

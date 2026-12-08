@@ -85,39 +85,40 @@ export default function RedefinirSenhaForm({ logoUrl, siteNome }: { logoUrl: str
  return
  }
 
- // Checa sessão já ativa (race condition: hash processado antes do useEffect)
- supabase.auth.getSession().then(({ data }) => {
+ // Registra listener PRIMEIRO para não perder o evento (sem race condition)
+ const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
    if (done.current) return
-   if (data.session) {
+   if (event === 'PASSWORD_RECOVERY') {
      done.current = true
      window.history.replaceState({}, '', '/redefinir-senha')
      setEstado('formulario')
-     return
+     subscription.unsubscribe()
    }
+ })
 
-   // Aguardar evento PASSWORD_RECOVERY (implicit flow)
-   const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-     if (done.current) return
-     if (event === 'PASSWORD_RECOVERY') {
-       done.current = true
-       window.history.replaceState({}, '', '/redefinir-senha')
-       setEstado('formulario')
-       subscription.unsubscribe()
-     }
-   })
-
-   // Timeout de 10s
-   const timeout = setTimeout(() => {
-     if (done.current) return
+ // Atalho só se não há hash: significa que o evento já disparou antes deste useEffect
+ // Se há hash, o link foi recém-aberto → esperar o evento PASSWORD_RECOVERY
+ supabase.auth.getSession().then(({ data }) => {
+   if (done.current) return
+   if (data.session && !window.location.hash.includes('access_token')) {
      done.current = true
      subscription.unsubscribe()
-     setMsgErro('timeout')
-     setEstado('erro')
-   }, 10000)
-
-   // eslint-disable-next-line consistent-return
-   return () => { clearTimeout(timeout); subscription.unsubscribe() }
+     window.history.replaceState({}, '', '/redefinir-senha')
+     setEstado('formulario')
+   }
  })
+
+ // Timeout de 10s
+ const timeout = setTimeout(() => {
+   if (done.current) return
+   done.current = true
+   subscription.unsubscribe()
+   setMsgErro('timeout')
+   setEstado('erro')
+ }, 10000)
+
+ // eslint-disable-next-line consistent-return
+ return () => { clearTimeout(timeout); subscription.unsubscribe() }
  }, [])
 
  async function salvarSenha(e: React.FormEvent) {
@@ -127,7 +128,8 @@ export default function RedefinirSenhaForm({ logoUrl, siteNome }: { logoUrl: str
  setLoading(true)
  const { error } = await supabase.auth.updateUser({ password: senha })
  if (error) {
- alert('Erro ao salvar. O link pode ter expirado — solicite um novo.')
+ console.error('[redefinir-senha] updateUser error:', error.message, error.status, error)
+ alert(`Erro ao salvar: ${error.message}\n\nSe o link expirou, solicite um novo.`)
  setLoading(false)
  return
  }

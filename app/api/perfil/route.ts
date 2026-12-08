@@ -79,7 +79,7 @@ export async function PUT(req: NextRequest) {
   const cpfLimpo = cpf !== undefined ? (cpf?.replace(/\D/g, '') || null) : undefined
 
   const camposUpdate: Record<string, unknown> = {}
-  if (nome !== undefined) camposUpdate.nome = nome
+  if (nome !== undefined) camposUpdate.nome = typeof nome === 'string' ? nome.trim().toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()) : nome
   if (bio !== undefined) camposUpdate.bio = bio ?? null
   if (link_externo !== undefined) camposUpdate.link_externo = link_externo || null
   if (cpfLimpo !== undefined) camposUpdate.cpf = cpfLimpo

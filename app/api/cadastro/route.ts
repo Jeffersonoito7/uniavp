@@ -201,7 +201,7 @@ export async function POST(req: NextRequest) {
   const { data: aluno, error: alunoErr } = await (adminClient.from('alunos') as any)
     .insert({
       user_id: authUser.user.id,
-      nome: nome.trim(),
+      nome: nome.trim().toLowerCase().replace(/\b\w/g, c => c.toUpperCase()),
       whatsapp: whatsappLimpo,
       email: emailLimpo,
       cpf: cpf?.replace(/\D/g, '') || null,

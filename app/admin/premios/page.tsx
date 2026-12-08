@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 import PremiosCliente from './PremiosCliente'
 
 export default async function PremiosPage() {
@@ -8,16 +9,14 @@ export default async function PremiosPage() {
  const { data: { user } } = await supabase.auth.getUser()
  if (!user) redirect('/entrar?p=adm')
  const adminClient = createServiceRoleClient()
- const [{ data: adminRecord }, { data: superRecord }] = await Promise.all([
-    adminClient.from('admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-    adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-  ])
-  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
+ const ctx = await getAdminContext(user.id, adminClient)
+ if (!ctx) redirect('/entrar?p=adm')
+ const tq = (q: any) => ctx.tenantId ? q.eq('tenant_id', ctx.tenantId) : q
 
- const { data: premios } = await adminClient.from('premios').select('*').order('created_at', { ascending: false })
- const { data: resgates } = await adminClient.from('resgates')
+ const { data: premios } = await tq(adminClient.from('premios').select('*').order('created_at', { ascending: false }))
+ const { data: resgates } = await tq(adminClient.from('resgates')
  .select('*, aluno:alunos(nome), premio:premios(nome)')
- .order('created_at', { ascending: false })
+ .order('created_at', { ascending: false }))
 
  return (
     <>

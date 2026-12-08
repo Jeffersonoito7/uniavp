@@ -63,6 +63,10 @@ export default function FunilCaptacao({
  async function cadastrar(e: React.FormEvent) {
  e.preventDefault()
  setErro('')
+ if (/^\d[\d.\-\/]+$/.test(form.nome.trim())) {
+ setErro('O campo "Nome completo" parece ter um CPF ou numero. Digite seu nome, nao o CPF.')
+ return
+ }
  setLoading(true)
  const res = await fetch('/api/cadastro', {
  method: 'POST',
@@ -260,7 +264,10 @@ export default function FunilCaptacao({
  <form onSubmit={cadastrar} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
  <div>
  <label style={{ display: 'block', color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: 700, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 1 }}>Seu nome completo *</label>
- <input type="text" placeholder="Como você se chama?" value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} required style={inp} />
+ <input type="text" placeholder="Ex: Maria da Silva" value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} required style={{ ...inp, ...((/^\d[\d.\-\/]+$/.test(form.nome.trim())) ? { borderColor: 'rgba(248,113,113,0.6)' } : {}) }} />
+ {/^\d[\d.\-\/]+$/.test(form.nome.trim()) && (
+ <p style={{ fontSize: 12, color: '#f87171', marginTop: 4 }}>Parece um CPF. Coloque seu nome aqui. O CPF vai no campo CPF.</p>
+ )}
  </div>
  <div>
  <label style={{ display: 'block', color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: 700, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 1 }}>Seu WhatsApp *</label>

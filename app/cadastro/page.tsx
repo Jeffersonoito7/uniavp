@@ -46,6 +46,10 @@ export default function CadastroPage() {
  e.preventDefault()
  setErro('')
  setSucesso('')
+ if (/^\d[\d.\-\/]+$/.test(form.nome.trim())) {
+ setErro('O campo "Nome completo" parece ter um CPF ou numero. Por favor, informe seu nome completo.')
+ return
+ }
  const cpfLimpo = form.cpf.replace(/\D/g, '')
  if (!cpfLimpo || cpfLimpo.length !== 11) {
  setErro('CPF é obrigatório. Preencha todos os 11 dígitos.')
@@ -131,12 +135,15 @@ export default function CadastroPage() {
  <label style={labelStyle}>Nome completo *</label>
  <input
  type="text"
- placeholder="Seu nome"
+ placeholder="Ex: Maria da Silva"
  value={form.nome}
  onChange={e => setForm(p => ({ ...p, nome: e.target.value }))}
  required
- style={inputStyle}
+ style={{ ...inputStyle, borderColor: /^\d[\d.\-\/]+$/.test(form.nome.trim()) ? 'rgba(248,113,113,0.6)' : 'var(--avp-border)' }}
  />
+ {/^\d[\d.\-\/]+$/.test(form.nome.trim()) && (
+ <p style={{ fontSize: 12, color: '#f87171', marginTop: 4 }}>Parece um CPF. Digite seu nome completo aqui. O CPF vai no campo abaixo.</p>
+ )}
  </div>
  <div>
  <label style={labelStyle}>WhatsApp *</label>

@@ -73,24 +73,26 @@ export async function POST(req: NextRequest) {
 
   for (const aluno of alunos) {
     try {
-      // Fix 2: idempotencia — pula aluno que ja possui contrato ativo com este template
-      const { data: contratoExistente } = await adminClient
-        .from('contratos_digitais')
-        .select('id')
-        .eq('template_id', templateId)
-        .neq('status', 'cancelado')
-        .in('id',
-          (await adminClient
-            .from('contrato_assinantes')
-            .select('contrato_id')
-            .eq('email', aluno.email ?? '')
-          ).data?.map((r: { contrato_id: string }) => r.contrato_id) ?? []
-        )
-        .maybeSingle()
-
-      if (contratoExistente) {
-        jaPossui.push(aluno.nome ?? aluno.id)
-        continue
+      // idempotencia — pula aluno que ja possui contrato ativo com este template
+      if (aluno.email) {
+        const assinantesExist = await adminClient
+          .from('contrato_assinantes')
+          .select('contrato_id')
+          .eq('email', aluno.email)
+        const contratoIds = assinantesExist.data?.map((r: { contrato_id: string }) => r.contrato_id) ?? []
+        if (contratoIds.length > 0) {
+          const { data: contratoExistente } = await adminClient
+            .from('contratos_digitais')
+            .select('id')
+            .eq('template_id', templateId)
+            .neq('status', 'cancelado')
+            .in('id', contratoIds)
+            .maybeSingle()
+          if (contratoExistente) {
+            jaPossui.push(aluno.nome ?? aluno.id)
+            continue
+          }
+        }
       }
 
       // Monta variaveis: contratante sempre substituida; contratado so se contratadoPreenche=false

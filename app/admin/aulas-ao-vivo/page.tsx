@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 import AulasAoVivoAdmin from './AulasAoVivoAdmin'
 
 export default async function AulasAoVivoPage() {
@@ -9,13 +10,12 @@ export default async function AulasAoVivoPage() {
  if (!user) redirect('/entrar?p=adm')
 
  const adminClient = createServiceRoleClient()
- const [{ data: adminRecord }, { data: superRecord }] = await Promise.all([
-    adminClient.from('admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-    adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-  ])
-  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
+ const ctx = await getAdminContext(user.id, adminClient)
+ if (!ctx) redirect('/entrar?p=adm')
 
- const { data: aulas } = await adminClient.from('aulas_ao_vivo').select('*').is('gestor_id', null).order('data_hora')
+ let q = adminClient.from('aulas_ao_vivo').select('*').order('data_hora')
+ if (ctx.tenantId) q = (q as any).eq('tenant_id', ctx.tenantId)
+ const { data: aulas } = await q
 
  return (
     <>

@@ -39,7 +39,10 @@ export default function NoticiasCliente({ inicial }: { inicial: Noticia[] }) {
  setNoticias(prev => [nova, ...prev])
  setForm({ titulo: '', conteudo: '', imagem_url: '' })
  setMsg('Notícia publicada!')
- } else setMsg('Erro ao publicar.')
+ } else {
+   const json = await res.json().catch(() => null)
+   setMsg(`Erro ao publicar${json?.error ? ': ' + json.error : '.'} (${res.status})`)
+ }
  setSalvando(false)
  }
 

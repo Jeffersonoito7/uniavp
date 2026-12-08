@@ -502,7 +502,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <p style={{ fontWeight: 800, fontSize: 16, color: 'var(--avp-text)', margin: '0 0 3px', letterSpacing: '-0.2px' }}>Biblioteca do Poder</p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: 0 }}>Audiobooks e podcasts selecionados para acelerar sua evolução</p>
  </div>
- <div style={{ background: 'linear-gradient(135deg, rgba(79,70,229,0.25), rgba(79,70,229,0.15))', border: '1px solid rgba(129,140,248,0.4)', borderRadius: 10, padding: '9px 18px', color: '#c7d2fe', fontWeight: 700, fontSize: 13, whiteSpace: 'nowrap', flexShrink: 0 }}>
+ <div style={{ background: '#1c6ef2', borderRadius: 10, padding: '9px 18px', color: '#fff', fontWeight: 700, fontSize: 13, whiteSpace: 'nowrap', flexShrink: 0 }}>
  Acessar →
  </div>
  </div>

@@ -58,15 +58,22 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
     const { data: assinante } = await adminClient
       .from('contrato_assinantes')
-      .select('nome, whatsapp, token_acesso')
+      .select('nome, whatsapp, token_acesso, token_expira_em')
       .eq('id', body.reenviar_assinante_id)
       .eq('contrato_id', params.id)
       .maybeSingle()
 
     if (assinante?.whatsapp && assinante.token_acesso) {
+      // Renova token se expirado
+      let token = assinante.token_acesso
+      if (assinante.token_expira_em && new Date(assinante.token_expira_em) < new Date()) {
+        const renewed = gerarTokenAssinante()
+        await adminClient.from('contrato_assinantes').update({ token_acesso: renewed.token, token_expira_em: renewed.expira.toISOString() }).eq('id', body.reenviar_assinante_id)
+        token = renewed.token
+      }
       const instancia = await getInstanciaTenant(ctx.tenantId, adminClient)
       if (instancia) {
-        const link = `${appUrl}/contrato/assinar/${assinante.token_acesso}`
+        const link = `${appUrl}/contrato/assinar/${token}`
         const msg = `Ola, ${assinante.nome}! Seu contrato *${contrato.titulo}* ainda aguarda sua assinatura:\n${link}`
         await enviarWhatsApp(assinante.whatsapp, msg, instancia).catch(() => {})
       }

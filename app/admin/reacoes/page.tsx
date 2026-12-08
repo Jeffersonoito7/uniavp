@@ -26,7 +26,7 @@ export default async function ReacoesPage() {
  alunoIds.length > 0
    ? adminClient.from('reacoes_aula').select('*').in('aluno_id', alunoIds).order('created_at', { ascending: false })
    : Promise.resolve({ data: [] }),
- adminClient.from('aulas').select('id, titulo, modulo_id'),
+ tq(adminClient.from('aulas').select('id, titulo, modulo_id')),
  ])
 
  const reacoesData = reacoes ?? []

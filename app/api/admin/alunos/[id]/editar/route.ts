@@ -45,7 +45,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   // Atualizar tabela alunos PRIMEIRO: se o status (ou qualquer campo) for inválido,
   // a request falha aqui, antes de tocar na senha — nada fica em estado parcial.
-  const { error: errUpd } = await adminClient.from('alunos').update({ nome, whatsapp, email, cpf: cpf || null, status }).eq('id', id)
+  const nomeNorm = typeof nome === 'string' ? nome.trim().toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()) : nome
+  const { error: errUpd } = await adminClient.from('alunos').update({ nome: nomeNorm, whatsapp, email, cpf: cpf || null, status }).eq('id', id)
   if (errUpd) return NextResponse.json({ error: errUpd.message }, { status: 500 })
 
   const userId = (aluno as any).user_id as string | null

@@ -96,38 +96,38 @@ html.light .adm-sidebar-free-active { background: #16a34a !important; color: #ff
 .adm-sidebar-manual { background: rgba(217,119,6,0.25); border: 1px solid rgba(251,191,36,0.5); color: #fde68a; }
 html.light .adm-sidebar-manual { background: rgba(217,119,6,0.12); border: 1px solid rgba(217,119,6,0.45); color: #92400e; }
 
-/* ── Stat Cards ── */
+/* ── Stat Cards — paleta unificada azul (#1c6ef2) ── */
 .stat-card { border-radius: 10px; padding: 20px 22px; position: relative; overflow: hidden; }
-.stat-card-blue   { background: rgba(79,70,229,0.09);  border: 1px solid rgba(79,70,229,0.22); }
-.stat-card-sky    { background: rgba(59,130,246,0.09);  border: 1px solid rgba(59,130,246,0.22); }
-.stat-card-green  { background: rgba(34,197,94,0.08);   border: 1px solid rgba(34,197,94,0.2); }
-.stat-card-violet { background: rgba(99,102,241,0.09);  border: 1px solid rgba(99,102,241,0.22); }
+.stat-card-blue   { background: rgba(28,110,242,0.10); border: 1px solid rgba(28,110,242,0.25); }
+.stat-card-sky    { background: rgba(28,110,242,0.07); border: 1px solid rgba(28,110,242,0.18); }
+.stat-card-green  { background: rgba(28,110,242,0.07); border: 1px solid rgba(28,110,242,0.18); }
+.stat-card-violet { background: rgba(28,110,242,0.10); border: 1px solid rgba(28,110,242,0.25); }
 .stat-card-base   { background: var(--avp-card); border: 1px solid var(--avp-border); }
 
-html.light .stat-card-blue   { background: #ede9fe; border-color: #c4b5fd; }
-html.light .stat-card-sky    { background: #dbeafe; border-color: #93c5fd; }
-html.light .stat-card-green  { background: #dcfce7; border-color: #86efac; }
-html.light .stat-card-violet { background: #f3e8ff; border-color: #d8b4fe; }
+html.light .stat-card-blue   { background: #dbeafe; border-color: #93c5fd; }
+html.light .stat-card-sky    { background: #eff6ff; border-color: #bfdbfe; }
+html.light .stat-card-green  { background: #eff6ff; border-color: #bfdbfe; }
+html.light .stat-card-violet { background: #dbeafe; border-color: #93c5fd; }
 html.light .stat-card-base   { background: #fff; border-color: #e2e8f0; }
 
 /* ── Stat label colors ── */
-.stat-label-blue   { color: #818cf8; }
-.stat-label-sky    { color: #60a5fa; }
-.stat-label-green  { color: #4ade80; }
-.stat-label-violet { color: #a78bfa; }
-html.light .stat-label-blue   { color: #4f46e5; }
+.stat-label-blue   { color: #60a5fa; }
+.stat-label-sky    { color: #93c5fd; }
+.stat-label-green  { color: #93c5fd; }
+.stat-label-violet { color: #60a5fa; }
+html.light .stat-label-blue   { color: #1c6ef2; }
 html.light .stat-label-sky    { color: #1d4ed8; }
-html.light .stat-label-green  { color: #15803d; }
-html.light .stat-label-violet { color: #6d28d9; }
+html.light .stat-label-green  { color: #1d4ed8; }
+html.light .stat-label-violet { color: #1c6ef2; }
 
 /* ── Stat value colors ── */
 .stat-value-text   { color: var(--avp-text); }
-.stat-value-green  { color: #22c55e; }
-.stat-value-sky    { color: #60a5fa; }
-.stat-value-violet { color: #a78bfa; }
-html.light .stat-value-green  { color: #15803d; }
-html.light .stat-value-sky    { color: #1d4ed8; }
-html.light .stat-value-violet { color: #6d28d9; }
+.stat-value-green  { color: var(--avp-text); }
+.stat-value-sky    { color: var(--avp-text); }
+.stat-value-violet { color: var(--avp-text); }
+html.light .stat-value-green  { color: #1e3a5f; }
+html.light .stat-value-sky    { color: #1e3a5f; }
+html.light .stat-value-violet { color: #1e3a5f; }
 
 /* ── Stat glow (desativado) ── */
 .stat-glow-blue, .stat-glow-sky, .stat-glow-green, .stat-glow-violet { display: none; }
