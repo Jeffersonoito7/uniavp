@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
   // Busca contexto do usuário para WhatsApp
   const ctx = await buscarWhatsAppPorEmail(email, adminClient)
-  let siteNome = 'Plataforma'
+  let siteNome = 'Universidade'
   let enviadoWpp = false
 
   if (ctx?.tenantId) {

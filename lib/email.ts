@@ -17,7 +17,7 @@ export async function enviarEmailContrato({
   tituloContrato,
   appUrl,
   contratadoPreenche = false,
-  siteNome = 'Plataforma',
+  siteNome = 'Universidade',
 }: {
   nome: string
   email: string
@@ -64,7 +64,7 @@ export async function enviarEmailContrato({
 export async function enviarEmailRecuperacaoSenha({
   email,
   link,
-  siteNome = 'Plataforma',
+  siteNome = 'Universidade',
 }: {
   email: string
   link: string
