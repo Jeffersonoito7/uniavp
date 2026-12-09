@@ -31,7 +31,7 @@ export async function alertarDiscord(
     description: descricao,
     color: CORES[nivel],
     timestamp: new Date().toISOString(),
-    footer: { text: 'UniAVP · Sistema' },
+    footer: { text: 'Universidade PPM · Sistema' },
   }
 
   if (campos?.length) {

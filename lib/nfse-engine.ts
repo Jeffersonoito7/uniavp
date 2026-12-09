@@ -222,7 +222,7 @@ function montarDps(cfg: NfseConfig, dados: DadosEmissao): { xml: string; id: str
     `<infDPS Id="${id}">` +
     `<tpAmb>1</tpAmb>` +
     `<dhEmi>${dhEmi}</dhEmi>` +
-    `<verAplic>UniAVP_2.0</verAplic>` +
+    `<verAplic>UniversidadePPM_2.0</verAplic>` +
     `<serie>${esc(serie)}</serie>` +
     `<nDPS>${nDps}</nDPS>` +
     `<dCompet>${dataCompet}</dCompet>` +
@@ -427,7 +427,7 @@ export async function cancelarNfse(
     `<dhEvento>${dhEvento}</dhEvento>` +
     `<nSeqEvento>1</nSeqEvento>` +
     `<tpEvento>1</tpEvento>` +
-    `<verAplic>UniAVP_2.0</verAplic>` +
+    `<verAplic>UniversidadePPM_2.0</verAplic>` +
     `<detEvento versaoEvento="1.00">` +
     `<descEvento>Cancelamento</descEvento>` +
     `<cMotivo>${esc(codCanc)}</cMotivo>` +
