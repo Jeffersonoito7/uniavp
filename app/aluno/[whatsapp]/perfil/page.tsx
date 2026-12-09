@@ -9,10 +9,10 @@ export default async function PerfilPage({ params, searchParams }: { params: { w
  if (!user) redirect('/entrar?p=free')
 
  const adminClient = createServiceRoleClient()
- const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp, email, cpf, foto_url, bio, status, numero_registro, data_formacao, link_externo, indicador_id, indicador:indicadores(nome, whatsapp)')
+ const { data: aluno } = await (adminClient.from('alunos') as any)
+ .select('id, nome, whatsapp, email, cpf, foto_url, bio, status, numero_registro, data_formacao, link_externo, indicador_id, nivel, indicador:indicadores(nome, whatsapp)')
  .eq('user_id', user.id)
- .maybeSingle()
+ .maybeSingle() as { data: { id: string; nome: string; whatsapp: string; email: string; cpf?: string | null; foto_url: string | null; bio: string | null; status: string; numero_registro?: number | null; data_formacao?: string | null; link_externo?: string | null; indicador_id?: string | null; nivel?: string | null; indicador?: { nome: string; whatsapp: string } | null } | null }
 
  if (!aluno) redirect('/entrar?p=free')
  if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/perfil`)

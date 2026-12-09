@@ -82,6 +82,12 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  const [freePodeConfigurarLink, setFreePodeConfigurarLink] = useState(get('free_pode_configurar_link') !== 'false')
  const [proPodeConfigurarLink, setProPodeConfigurarLink] = useState(get('pro_pode_configurar_link') === 'true')
  const [freeMaxModulos, setFreeMaxModulos] = useState(get('free_max_modulos') || '0')
+ const [diasAusenciaBloqueio, setDiasAusenciaBloqueio] = useState(get('dias_ausencia_bloqueio') || '0')
+ const rawNiveis = get('niveis_graduacao')
+ let niveisIniciais: string[] = []
+ try { niveisIniciais = JSON.parse(rawNiveis ?? '["Iniciante","Consultor Nível 1","Consultor Nível 2"]') } catch { niveisIniciais = ['Iniciante', 'Consultor Nível 1', 'Consultor Nível 2'] }
+ const [niveisGraduacao, setNiveisGraduacao] = useState<string[]>(niveisIniciais)
+ const [novoNivel, setNovoNivel] = useState('')
  const [appIosUrl, setAppIosUrl] = useState(get('app_ios_url') || '')
  const [appAndroidUrl, setAppAndroidUrl] = useState(get('app_android_url') || '')
  const [logoUrl, setLogoUrl] = useState(get('site_logo_url'))
@@ -343,6 +349,8 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  { chave: 'free_pode_configurar_link', valor: String(freePodeConfigurarLink) },
  { chave: 'pro_pode_configurar_link', valor: String(proPodeConfigurarLink) },
  { chave: 'free_max_modulos', valor: String(parseInt(freeMaxModulos) || 0) },
+ { chave: 'dias_ausencia_bloqueio', valor: String(parseInt(diasAusenciaBloqueio) || 0) },
+ { chave: 'niveis_graduacao', valor: JSON.stringify(niveisGraduacao) },
  { chave: 'app_ios_url', valor: appIosUrl },
  { chave: 'app_android_url', valor: appAndroidUrl },
  { chave: 'boleto_mensagem', valor: boletoMensagem },
@@ -585,6 +593,58 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  />
  <span style={{ fontSize: 12, color: 'var(--avp-text-dim)' }}>módulos</span>
  </div>
+ </div>
+ </div>
+
+ {/* Dias de ausência para bloqueio */}
+ <div style={{ background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '14px 16px' }}>
+ <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+ <div>
+ <p style={{ fontWeight: 700, fontSize: 14, margin: 0 }}>Dias de ausencia para bloqueio de acesso</p>
+ <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '4px 0 0', lineHeight: 1.5 }}>
+ Apos esse numero de dias sem acessar, o membro e bloqueado e orientado a contatar a associacao. Use <strong>0</strong> para desativar.
+ </p>
+ </div>
+ <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+ <input
+ type="number" min={0} max={365} step={1}
+ value={diasAusenciaBloqueio}
+ onChange={e => setDiasAusenciaBloqueio(e.target.value)}
+ style={{ width: 72, background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '8px 10px', color: 'var(--avp-text)', fontSize: 16, fontWeight: 700, textAlign: 'center', outline: 'none' }}
+ />
+ <span style={{ fontSize: 12, color: 'var(--avp-text-dim)' }}>dias</span>
+ </div>
+ </div>
+ </div>
+
+ {/* Esteira de graduacao */}
+ <div style={{ background: 'var(--avp-black)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '14px 16px' }}>
+ <p style={{ fontWeight: 700, fontSize: 14, margin: '0 0 4px' }}>Esteira de graduacao (niveis)</p>
+ <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '0 0 12px', lineHeight: 1.5 }}>
+ Niveis da jornada do consultor, em ordem. O admin promove cada membro manualmente.
+ </p>
+ <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+ {niveisGraduacao.map((n, i) => (
+ <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#1d4ed815', color: '#1d4ed8', border: '1px solid #1d4ed840', borderRadius: 20, padding: '4px 12px', fontSize: 13, fontWeight: 600 }}>
+ {String(i + 1).padStart(2, '0')}. {n}
+ <button onClick={() => setNiveisGraduacao(prev => prev.filter((_, j) => j !== i))}
+ style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', fontSize: 14, lineHeight: 1, padding: 0, fontWeight: 700 }}>x</button>
+ </span>
+ ))}
+ </div>
+ <div style={{ display: 'flex', gap: 8 }}>
+ <input
+ value={novoNivel}
+ onChange={e => setNovoNivel(e.target.value)}
+ onKeyDown={e => { if (e.key === 'Enter' && novoNivel.trim()) { setNiveisGraduacao(prev => [...prev, novoNivel.trim()]); setNovoNivel('') } }}
+ placeholder="Ex: Consultor Nível 3"
+ style={{ flex: 1, background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '8px 12px', color: 'var(--avp-text)', fontSize: 14, outline: 'none' }}
+ />
+ <button
+ onClick={() => { if (novoNivel.trim()) { setNiveisGraduacao(prev => [...prev, novoNivel.trim()]); setNovoNivel('') } }}
+ style={{ background: 'var(--avp-blue)', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>
+ Adicionar
+ </button>
  </div>
  </div>
 

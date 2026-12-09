@@ -38,6 +38,7 @@ type Aluno = {
  data_formacao?: string | null
  link_externo?: string | null
  indicador_id?: string | null
+ nivel?: string | null
 }
 
 const STATUS_LABEL: Record<string, { label: string; color: string; bg: string }> = {
@@ -217,10 +218,15 @@ export default function PerfilCliente({ aluno, email, podeCfgLink, indicador, av
  </div>
 
  {/* Info rápida */}
- <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, marginBottom: 24 }}>
+ <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, marginBottom: 24, flexWrap: 'wrap' }}>
  <span style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}40`, borderRadius: 20, padding: '4px 14px', fontSize: 12, fontWeight: 700 }}>
  {statusInfo.label}
  </span>
+ {aluno.nivel && (
+ <span style={{ background: '#1d4ed815', color: '#1d4ed8', border: '1px solid #1d4ed840', borderRadius: 20, padding: '4px 14px', fontSize: 12, fontWeight: 700 }}>
+ {aluno.nivel}
+ </span>
+ )}
  {aluno.numero_registro && (
  <span style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 20, padding: '4px 14px', fontSize: 12, color: 'var(--avp-text-dim)', fontWeight: 600 }}>
  Nº {String(aluno.numero_registro).padStart(6, '0')}

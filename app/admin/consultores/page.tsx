@@ -16,10 +16,18 @@ export default async function ConsultoresPage() {
  const tid = (adminRecord?.tenant_id ?? null) as string | null
 
  let q = (adminClient.from('alunos') as any)
- .select('id, nome, whatsapp, email, status, created_at, user_id, gestor_nome, gestor_whatsapp, cpf, especialista, funil_estado, indicador:indicadores(nome, whatsapp)')
+ .select('id, nome, whatsapp, email, status, created_at, user_id, gestor_nome, gestor_whatsapp, cpf, especialista, funil_estado, nivel, indicador:indicadores(nome, whatsapp)')
  .order('created_at', { ascending: false })
  if (tid) q = q.eq('tenant_id', tid)
- const { data: consultores } = await q
+
+ const [{ data: consultores }, niveisRow] = await Promise.all([
+   q,
+   tid
+     ? adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao').eq('tenant_id', tid).maybeSingle()
+     : adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao').is('tenant_id', null).maybeSingle(),
+ ])
+ let niveisDisponiveis: string[] = []
+ try { niveisDisponiveis = JSON.parse(String((niveisRow as any)?.data?.valor ?? '[]')) } catch { niveisDisponiveis = [] }
 
  return (
     <>
@@ -27,7 +35,7 @@ export default async function ConsultoresPage() {
  <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>Plano FREE</h1>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Gerencie os consultores cadastrados</p>
  </div>
- <ConsultoresCliente consultoresIniciais={consultores ?? []} />
+ <ConsultoresCliente consultoresIniciais={consultores ?? []} niveisDisponiveis={niveisDisponiveis} />
      </>
   )
 }

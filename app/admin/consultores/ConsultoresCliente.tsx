@@ -58,6 +58,7 @@ type Consultor = {
  cpf?: string | null
  especialista?: boolean | null
  funil_estado?: number | null
+ nivel?: string | null
 }
 
 const statusColor: Record<string, string> = {
@@ -69,12 +70,12 @@ const statusColor: Record<string, string> = {
 
 const formVazio = { nome: '', whatsapp: '', email: '', senha: '', gestor_nome: '', gestor_whatsapp: '' }
 
-export default function ConsultoresCliente({ consultoresIniciais }: { consultoresIniciais: Consultor[] }) {
+export default function ConsultoresCliente({ consultoresIniciais, niveisDisponiveis = [] }: { consultoresIniciais: Consultor[]; niveisDisponiveis?: string[] }) {
  const [consultores, setConsultores] = useState<Consultor[]>(consultoresIniciais)
  const [showImport, setShowImport] = useState(false)
  const [showCadastro, setShowCadastro] = useState(false)
  const [editando, setEditando] = useState<Consultor | null>(null)
- const [editForm, setEditForm] = useState({ nome: '', whatsapp: '', email: '', status: 'ativo', gestor_nome: '', gestor_whatsapp: '', indicador_whatsapp: '', nova_senha: '', cpf: '', especialista: false })
+ const [editForm, setEditForm] = useState({ nome: '', whatsapp: '', email: '', status: 'ativo', gestor_nome: '', gestor_whatsapp: '', indicador_whatsapp: '', nova_senha: '', cpf: '', especialista: false, nivel: '' })
  const [busca, setBusca] = useState('')
  const [form, setForm] = useState<typeof formVazio>(formVazio)
  const [salvando, setSalvando] = useState(false)
@@ -113,7 +114,7 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  }
 
  function abrirEdicao(c: Consultor) {
- setEditForm({ nome: c.nome, whatsapp: c.whatsapp, email: c.email, status: c.status, gestor_nome: c.gestor_nome ?? '', gestor_whatsapp: c.gestor_whatsapp ?? '', indicador_whatsapp: c.indicador?.whatsapp ?? '', nova_senha: '', cpf: c.cpf ?? '', especialista: c.especialista ?? false })
+ setEditForm({ nome: c.nome, whatsapp: c.whatsapp, email: c.email, status: c.status, gestor_nome: c.gestor_nome ?? '', gestor_whatsapp: c.gestor_whatsapp ?? '', indicador_whatsapp: c.indicador?.whatsapp ?? '', nova_senha: '', cpf: c.cpf ?? '', especialista: c.especialista ?? false, nivel: c.nivel ?? '' })
  setEditando(c)
  }
 
@@ -137,6 +138,7 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  nova_senha: editForm.nova_senha || null,
  cpf: editForm.cpf.replace(/\D/g, '') || null,
  especialista: editForm.especialista,
+ nivel: editForm.nivel || null,
  }),
  })
  const data = await res.json()
@@ -290,6 +292,19 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  </div>
  </div>
  </div>
+ {niveisDisponiveis.length > 0 && (
+ <div>
+ <label style={labelStyle}>Nivel de graduacao</label>
+ <select
+ value={editForm.nivel}
+ onChange={e => setEditForm(p => ({ ...p, nivel: e.target.value }))}
+ style={{ ...inputStyle, cursor: 'pointer' }}
+ >
+ <option value="">Sem nivel</option>
+ {niveisDisponiveis.map(n => <option key={n} value={n}>{n}</option>)}
+ </select>
+ </div>
+ )}
  <div>
  <label style={labelStyle}>Nova senha <span style={{ color: 'var(--avp-text-dim)', fontWeight: 400 }}>(deixe em branco para não alterar)</span></label>
  <input type="password" style={inputStyle} value={editForm.nova_senha} onChange={e => setEditForm(p => ({ ...p, nova_senha: e.target.value }))} placeholder="Mínimo 6 caracteres" minLength={6} />
@@ -429,9 +444,16 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  </td>
  <td style={{ padding: '14px 16px', color: 'var(--avp-text-dim)', fontSize: 14 }}>{c.indicador?.nome ?? '—'}</td>
  <td style={{ padding: '14px 16px' }}>
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
  <span style={{ background: statusColor[c.status] + '20', color: statusColor[c.status], borderRadius: 20, padding: '3px 10px', fontSize: 12, fontWeight: 600 }}>
  {c.status}
  </span>
+ {c.nivel && (
+ <span style={{ background: '#1d4ed820', color: '#1d4ed8', borderRadius: 20, padding: '2px 8px', fontSize: 11, fontWeight: 600 }}>
+ {c.nivel}
+ </span>
+ )}
+ </div>
  </td>
  <td style={{ padding: '14px 16px', color: 'var(--avp-text-dim)', fontSize: 13 }}>
  {c.created_at ? new Date(c.created_at).toLocaleDateString('pt-BR') : '—'}

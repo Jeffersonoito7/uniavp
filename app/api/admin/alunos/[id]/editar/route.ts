@@ -16,10 +16,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params
   const tid = (adminRecord?.tenant_id ?? null) as string | null
   const body = await req.json()
-  const { nome, whatsapp, email, cpf, status, plano, plano_vencimento, nova_senha } = body as {
+  const { nome, whatsapp, email, cpf, status, plano, plano_vencimento, nova_senha, nivel } = body as {
     nome: string; whatsapp: string; email: string; cpf: string | null
     status: string; plano: 'PRO' | 'Free'; plano_vencimento: string | null
-    nova_senha?: string
+    nova_senha?: string; nivel?: string | null
   }
 
     // Verificar que o aluno pertence ao tenant
@@ -46,7 +46,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   // Atualizar tabela alunos PRIMEIRO: se o status (ou qualquer campo) for inválido,
   // a request falha aqui, antes de tocar na senha — nada fica em estado parcial.
   const nomeNorm = typeof nome === 'string' ? nome.trim().toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase()) : nome
-  const { error: errUpd } = await adminClient.from('alunos').update({ nome: nomeNorm, whatsapp, email, cpf: cpf || null, status }).eq('id', id)
+  const updatePayload: Record<string, unknown> = { nome: nomeNorm, whatsapp, email, cpf: cpf || null, status }
+  if (nivel !== undefined) updatePayload.nivel = nivel || null
+  const { error: errUpd } = await (adminClient.from('alunos') as any).update(updatePayload).eq('id', id)
   if (errUpd) return NextResponse.json({ error: errUpd.message }, { status: 500 })
 
   const userId = (aluno as any).user_id as string | null
