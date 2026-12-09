@@ -60,6 +60,14 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  .eq(isAdminPreview ? 'whatsapp' : 'user_id', isAdminPreview ? params.whatsapp : user.id)
  .maybeSingle()
 
+ // Atualiza ultimo_acesso_em (fire-and-forget, nao bloqueia render)
+ if (!isAdminPreview && aluno) {
+   ;(adminClient.from('alunos') as any)
+     .update({ ultimo_acesso_em: new Date().toISOString() })
+     .eq('id', aluno.id)
+     .then(() => {})
+ }
+
  // Aluno desligado/inativo nao pode acessar (mesmo com sessao ativa)
  if (!isAdminPreview && aluno && (aluno.status === 'desligado' || aluno.status === 'inativo')) {
    redirect('/acesso-bloqueado')
@@ -168,6 +176,10 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  let limiteIndicacoes = 20
  try { limiteIndicacoes = parseInt(JSON.parse(String(limiteIndicRow?.valor ?? '20'))) || 20 } catch { limiteIndicacoes = 20 }
 
+ const { data: niveisRow } = await (tq(adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao')) as any).maybeSingle()
+ let niveisGraduacao: string[] = []
+ try { niveisGraduacao = JSON.parse(niveisRow?.valor ?? '[]') } catch { niveisGraduacao = [] }
+
  const { data: trilhaRaw } = await adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id })
  const trilhaBase: TrilhaItem[] = (trilhaRaw ?? []) as TrilhaItem[]
 
@@ -182,15 +194,17 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  const moduloIds = [...new Set(trilhaBase.map(t => t.modulo_id))]
  const { data: modulosConfig } = moduloIds.length> 0
- ? await adminClient.from('modulos')
- .select('id, perfis_permitidos, cert_ativo, cert_template_url, cert_nome_y, cert_nome_tamanho, cert_nome_cor, cert_nome_estilo, cert_logo_esq_url, cert_logo_dir_url, cert_logo_y, cert_logo_tam, cert_assinatura_url, cert_assinatura_nome, cert_assinatura_cargo, cert_assinatura_y')
- .in('id', moduloIds)
- : { data: [] }
+ ? await (adminClient.from('modulos') as any)
+ .select('id, perfis_permitidos, nivel, cert_ativo, cert_template_url, cert_nome_y, cert_nome_tamanho, cert_nome_cor, cert_nome_estilo, cert_logo_esq_url, cert_logo_dir_url, cert_logo_y, cert_logo_tam, cert_assinatura_url, cert_assinatura_nome, cert_assinatura_cargo, cert_assinatura_y')
+ .in('id', moduloIds) as { data: Array<{ id: string; perfis_permitidos: string[]; nivel: string | null; cert_ativo: boolean | null; cert_template_url: string | null; cert_nome_y: any; cert_nome_tamanho: any; cert_nome_cor: any; cert_nome_estilo: any; cert_logo_esq_url: string | null; cert_logo_dir_url: string | null; cert_logo_y: any; cert_logo_tam: any; cert_assinatura_url: string | null; cert_assinatura_nome: string | null; cert_assinatura_cargo: string | null; cert_assinatura_y: any }> | null }
+ : { data: [] as any[] }
  const moduloPermissoes: Record<string, string[]> = {}
+ const moduloNivelMap: Record<string, string | null> = {}
  const moduloCerts: Record<string, any> = {}
  const certGlobalUrl = certMap['certificado_template_url'] ?? null
  for (const m of (modulosConfig ?? [])) {
  moduloPermissoes[m.id] = m.perfis_permitidos ?? ['consultor', 'gestor']
+ moduloNivelMap[m.id] = (m as any).nivel ?? null
  if (m.cert_ativo && m.cert_template_url) {
  moduloCerts[m.id] = m
  } else if (certGlobalUrl) {
@@ -220,6 +234,31 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  })
  const moduloSelecionadoId = searchParams?.modulo
  const moduloAtivo = moduloSelecionadoId ? modulos.find(m => m.modulo_id === moduloSelecionadoId) ?? null : null
+
+ // Trilha de treinamento: agrupamento de módulos por nível configurado
+ type NivelTrilha = { nome: string; modulosDoNivel: typeof modulos; concluido: boolean; progressoPct: number }
+ const trilhaNiveis: NivelTrilha[] = niveisGraduacao.map(nome => {
+   const modulosDoNivel = modulosOrdenados.filter(m => moduloNivelMap[m.modulo_id] === nome)
+   const totalAulasNivel = modulosDoNivel.reduce((s, m) => s + m.aulas.length, 0)
+   const aulasConcNivel = modulosDoNivel.reduce((s, m) => s + m.aulas.filter((a: any) => a.status === 'concluida').length, 0)
+   const concluido = totalAulasNivel > 0 && aulasConcNivel === totalAulasNivel
+   const progressoPct = totalAulasNivel > 0 ? Math.round((aulasConcNivel / totalAulasNivel) * 100) : 0
+   return { nome, modulosDoNivel, concluido, progressoPct }
+ })
+
+ // Auto-advance: se aluno concluiu módulos de um nível, avançar alunos.nivel (fire-and-forget)
+ if (!isAdminPreview && aluno && niveisGraduacao.length > 0) {
+   const { data: alunoNivelRow } = await (adminClient.from('alunos') as any).select('nivel').eq('id', aluno.id).maybeSingle()
+   const nivelAtual: string | null = alunoNivelRow?.nivel ?? null
+   // Encontrar o maior nível concluído
+   let novoNivel: string | null = nivelAtual
+   for (const n of trilhaNiveis) {
+     if (n.concluido && n.modulosDoNivel.length > 0) novoNivel = n.nome
+   }
+   if (novoNivel && novoNivel !== nivelAtual) {
+     ;(adminClient.from('alunos') as any).update({ nivel: novoNivel }).eq('id', aluno.id).then(() => {})
+   }
+ }
 
  // Verifica se o primeiro módulo foi concluído (libera indicação)
  const primeiroModulo = modulosOrdenados[0] ?? null
@@ -497,6 +536,63 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <span style={{ background: 'var(--avp-border)', color: 'var(--avp-text)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>Baixar</span>
  </a>
  ))}
+ </div>
+ </div>
+ )}
+
+ {/* ── TRILHA DE TREINAMENTO ── */}
+ {!moduloAtivo && trilhaNiveis.length > 0 && (
+ <div style={{ marginBottom: 28 }}>
+ <p style={{ fontWeight: 800, fontSize: 17, color: 'var(--avp-text)', marginBottom: 16, letterSpacing: '-0.3px' }}>Trilha de Treinamento</p>
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+ {trilhaNiveis.map((nivel, idx) => {
+ const anteriorConcluido = idx === 0 || trilhaNiveis[idx - 1].concluido
+ const bloqueado = !anteriorConcluido && nivel.progressoPct === 0
+ return (
+ <div key={nivel.nome} style={{ background: 'var(--avp-card)', border: `1px solid ${nivel.concluido ? 'rgba(34,197,94,0.3)' : bloqueado ? 'var(--avp-border)' : 'rgba(59,130,246,0.3)'}`, borderRadius: 14, padding: '16px 20px', opacity: bloqueado ? 0.55 : 1 }}>
+ <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: nivel.modulosDoNivel.length > 0 ? 10 : 0 }}>
+ <div style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: nivel.concluido ? 'rgba(34,197,94,0.15)' : bloqueado ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.12)', border: `1px solid ${nivel.concluido ? 'rgba(34,197,94,0.3)' : bloqueado ? 'var(--avp-border)' : 'rgba(59,130,246,0.25)'}`, fontWeight: 800, fontSize: 14, color: nivel.concluido ? '#22c55e' : bloqueado ? 'var(--avp-text-dim)' : '#3b82f6' }}>
+ {idx + 1}
+ </div>
+ <div style={{ flex: 1 }}>
+ <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+ <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--avp-text)' }}>{nivel.nome}</span>
+ {nivel.concluido && <span style={{ background: 'rgba(34,197,94,0.15)', color: '#22c55e', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 700 }}>Concluido</span>}
+ {bloqueado && <span style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--avp-text-dim)', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 600 }}>Bloqueado</span>}
+ </div>
+ {nivel.modulosDoNivel.length > 0 && (
+ <div style={{ marginTop: 6 }}>
+ <div style={{ height: 4, background: 'rgba(255,255,255,0.06)', borderRadius: 2, overflow: 'hidden' }}>
+ <div style={{ height: '100%', width: `${nivel.progressoPct}%`, background: nivel.concluido ? '#22c55e' : '#3b82f6', borderRadius: 2, transition: 'width 0.5s' }} />
+ </div>
+ <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '4px 0 0' }}>{nivel.progressoPct}% concluido · {nivel.modulosDoNivel.length} modulo{nivel.modulosDoNivel.length !== 1 ? 's' : ''}</p>
+ </div>
+ )}
+ </div>
+ </div>
+ {!bloqueado && nivel.modulosDoNivel.length > 0 && (
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: '1px solid var(--avp-border)', paddingTop: 12 }}>
+ {nivel.modulosDoNivel.map(mod => {
+ const aulasMod = mod.aulas.length
+ const concMod = mod.aulas.filter((a: any) => a.status === 'concluida').length
+ return (
+ <Link key={mod.modulo_id} href={`/aluno/${params.whatsapp}?modulo=${mod.modulo_id}`}
+ style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: '10px 14px', border: '1px solid var(--avp-border)' }}>
+ <div style={{ flex: 1 }}>
+ <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--avp-text)', margin: 0 }}>{mod.modulo_titulo}</p>
+ <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '2px 0 0' }}>{concMod}/{aulasMod} aulas</p>
+ </div>
+ {concMod === aulasMod && aulasMod > 0
+ ? <span style={{ color: '#22c55e', fontSize: 18 }}>✓</span>
+ : <span style={{ color: '#3b82f6', fontSize: 14 }}>›</span>}
+ </Link>
+ )
+ })}
+ </div>
+ )}
+ </div>
+ )
+ })}
  </div>
  </div>
  )}

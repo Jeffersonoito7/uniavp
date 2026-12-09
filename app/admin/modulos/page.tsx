@@ -17,12 +17,17 @@ export default async function ModulosPage() {
  const tq = (q: any) => tid ? q.eq('tenant_id', tid) : q
 
  // Inclui modulos do proprio tenant E modulos globais (tenant_id null, criados por super admin)
- let modulosQ = adminClient.from('modulos').select('id, titulo, descricao, ordem, publicado, perfis_permitidos')
+ let modulosQ = adminClient.from('modulos').select('id, titulo, descricao, ordem, publicado, perfis_permitidos, nivel')
  if (tid) modulosQ = (modulosQ as any).or(`tenant_id.eq.${tid},tenant_id.is.null`)
  const { data: modulos } = await (modulosQ as any).order('ordem')
 
- const { data: capaCfg } = await tq(adminClient.from('configuracoes').select('valor').eq('chave', 'modulo_capa_padrao')).maybeSingle()
+ const [{ data: capaCfg }, { data: niveisCfg }] = await Promise.all([
+   tq(adminClient.from('configuracoes').select('valor').eq('chave', 'modulo_capa_padrao')).maybeSingle(),
+   tq(adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao')).maybeSingle(),
+ ])
  const capaDefault = capaCfg?.valor ? String(capaCfg.valor).replace(/"/g, '') : null
+ let niveisDisponiveis: string[] = []
+ try { niveisDisponiveis = JSON.parse(niveisCfg?.valor ?? '[]') } catch { niveisDisponiveis = [] }
 
  return (
     <>
@@ -33,7 +38,7 @@ export default async function ModulosPage() {
    Tenant ID desta conta: <strong>{tid ?? '(global: super admin)'}</strong> · {modulos?.length ?? 0} módulo(s) visível(is)
  </p>
  </div>
- <ModulosCliente modulosIniciais={modulos ?? []} capaDefault={capaDefault} />
+ <ModulosCliente modulosIniciais={modulos ?? []} capaDefault={capaDefault} niveisDisponiveis={niveisDisponiveis} />
      </>
   )
 }

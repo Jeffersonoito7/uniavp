@@ -39,16 +39,17 @@ type Modulo = {
  ordem: number
  publicado: boolean
  perfis_permitidos: PerfilId[]
+ nivel?: string | null
 }
 
-type EditForm = { titulo: string; descricao: string; capaPreview: string | null; capaBase64: string | null; perfis_permitidos: PerfilId[] }
+type EditForm = { titulo: string; descricao: string; capaPreview: string | null; capaBase64: string | null; perfis_permitidos: PerfilId[]; nivel: string }
 
-export default function ModulosCliente({ modulosIniciais, capaDefault }: { modulosIniciais: Modulo[]; capaDefault?: string | null }) {
+export default function ModulosCliente({ modulosIniciais, capaDefault, niveisDisponiveis = [] }: { modulosIniciais: Modulo[]; capaDefault?: string | null; niveisDisponiveis?: string[] }) {
  const router = useRouter()
  const [modulos, setModulos] = useState<Modulo[]>(modulosIniciais)
  const [criando, setCriando] = useState(false)
  const [salvando, setSalvando] = useState(false)
- const [form, setForm] = useState({ titulo: '', descricao: '', perfis_permitidos: ['consultor', 'gestor'] as PerfilId[] })
+ const [form, setForm] = useState({ titulo: '', descricao: '', nivel: '', perfis_permitidos: ['consultor', 'gestor'] as PerfilId[] })
  const [capaPreview, setCapaPreview] = useState<string | null>(null)
  const [capaBase64, setCapaBase64] = useState<string | null>(null)
  const [uploadando, setUploadando] = useState(false)
@@ -57,7 +58,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
 
  // Edição
  const [editandoId, setEditandoId] = useState<string | null>(null)
- const [editForm, setEditForm] = useState<EditForm>({ titulo: '', descricao: '', capaPreview: null, capaBase64: null, perfis_permitidos: ['consultor', 'gestor'] })
+ const [editForm, setEditForm] = useState<EditForm>({ titulo: '', descricao: '', capaPreview: null, capaBase64: null, perfis_permitidos: ['consultor', 'gestor'], nivel: '' })
  const [salvandoEdit, setSalvandoEdit] = useState(false)
  const editFileRef = useRef<HTMLInputElement>(null)
 
@@ -103,7 +104,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  const res = await fetch('/api/admin/modulos', {
  method: 'POST',
  headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({ titulo: form.titulo, descricao: form.descricao || null, capa_url: capaBase64 || null, perfis_permitidos: form.perfis_permitidos }),
+ body: JSON.stringify({ titulo: form.titulo, descricao: form.descricao || null, capa_url: capaBase64 || null, nivel: form.nivel || null, perfis_permitidos: form.perfis_permitidos }),
  })
  const data = await res.json()
  if (data.modulo) {
@@ -117,7 +118,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  function abrirEdicao(m: Modulo) {
  setEditandoId(m.id)
  const temCapa = m.capa_url?.startsWith('data:') || m.capa_url?.startsWith('blob:')
- setEditForm({ titulo: m.titulo, descricao: m.descricao ?? '', capaPreview: temCapa ? m.capa_url : null, capaBase64: temCapa ? m.capa_url : null, perfis_permitidos: m.perfis_permitidos ?? ['consultor', 'gestor'] })
+ setEditForm({ titulo: m.titulo, descricao: m.descricao ?? '', capaPreview: temCapa ? m.capa_url : null, capaBase64: temCapa ? m.capa_url : null, perfis_permitidos: m.perfis_permitidos ?? ['consultor', 'gestor'], nivel: m.nivel ?? '' })
  }
 
  async function salvarEdicao(id: string) {
@@ -125,7 +126,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  const res = await fetch('/api/admin/modulos', {
  method: 'PUT',
  headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({ id, titulo: editForm.titulo, descricao: editForm.descricao || null, capa_url: editForm.capaBase64 || null, perfis_permitidos: editForm.perfis_permitidos }),
+ body: JSON.stringify({ id, titulo: editForm.titulo, descricao: editForm.descricao || null, capa_url: editForm.capaBase64 || null, nivel: editForm.nivel || null, perfis_permitidos: editForm.perfis_permitidos }),
  })
  const data = await res.json()
  if (data.modulo) {
@@ -177,6 +178,15 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  <h3 style={{ fontWeight: 700, fontSize: 16 }}>Novo Módulo</h3>
  <div><label style={lbl}>Título *</label><input style={inp} value={form.titulo} onChange={e => setForm(p => ({ ...p, titulo: e.target.value }))} required placeholder="Nome do módulo" /></div>
  <div><label style={lbl}>Descrição</label><input style={inp} value={form.descricao} onChange={e => setForm(p => ({ ...p, descricao: e.target.value }))} placeholder="Descrição opcional" /></div>
+ {niveisDisponiveis.length > 0 && (
+ <div>
+ <label style={lbl}>Nível de Treinamento</label>
+ <select style={{ ...inp }} value={form.nivel} onChange={e => setForm(p => ({ ...p, nivel: e.target.value }))}>
+ <option value="">Sem nível (formação geral)</option>
+ {niveisDisponiveis.map(n => <option key={n} value={n}>{n}</option>)}
+ </select>
+ </div>
+ )}
  <div>
  <label style={{ ...lbl, marginBottom: 8 }}>Capa <span style={{ color: 'var(--avp-green)', fontSize: 11, fontWeight: 700 }}>1380×1080px</span></label>
  <CapaUpload preview={capaPreview} onSelect={f => selecionarCapa(f, false)} fileRef={fileRef} />
@@ -218,6 +228,15 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  </div>
  <div><label style={lbl}>Título *</label><input style={inp} value={editForm.titulo} onChange={e => setEditForm(p => ({ ...p, titulo: e.target.value }))} /></div>
  <div><label style={lbl}>Descrição</label><input style={inp} value={editForm.descricao} onChange={e => setEditForm(p => ({ ...p, descricao: e.target.value }))} /></div>
+ {niveisDisponiveis.length > 0 && (
+ <div>
+ <label style={lbl}>Nível de Treinamento</label>
+ <select style={{ ...inp }} value={editForm.nivel} onChange={e => setEditForm(p => ({ ...p, nivel: e.target.value }))}>
+ <option value="">Sem nível (formação geral)</option>
+ {niveisDisponiveis.map(n => <option key={n} value={n}>{n}</option>)}
+ </select>
+ </div>
+ )}
  <div>
  <label style={{ ...lbl, marginBottom: 8 }}>Capa <span style={{ color: 'var(--avp-green)', fontSize: 11, fontWeight: 700 }}>1380×1080px</span></label>
  <CapaUpload preview={editForm.capaPreview} onSelect={f => selecionarCapa(f, true)} fileRef={editFileRef} />
@@ -273,6 +292,7 @@ export default function ModulosCliente({ modulosIniciais, capaDefault }: { modul
  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
  <h3 style={{ fontWeight: 800, fontSize: 17, color: 'var(--avp-text)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.titulo}</h3>
  {!m.publicado && <span style={{ background: '#6366f120', color: '#6366f1', borderRadius: 4, padding: '2px 8px', fontSize: 11, fontWeight: 700, flexShrink: 0 }}>Rascunho</span>}
+ {m.nivel && <span style={{ background: '#1d4ed815', color: '#1d4ed8', border: '1px solid #1d4ed840', borderRadius: 4, padding: '2px 8px', fontSize: 11, fontWeight: 700, flexShrink: 0 }}>{m.nivel}</span>}
  </div>
  {m.descricao && <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: '0 0 8px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.descricao}</p>}
  {/* Badges de perfis permitidos */}
