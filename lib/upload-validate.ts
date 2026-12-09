@@ -1,7 +1,9 @@
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024 // 5 MB
+
 // Valida tipo real de imagem pelos magic bytes (primeiros 8 bytes do buffer)
 // Aceita JPEG e PNG; rejeita qualquer outro conteúdo mesmo que file.type diga imagem
 export function validateImageMagicBytes(buffer: Buffer): boolean {
-  if (buffer.length < 8) return false
+  if (buffer.length < 8 || buffer.length > MAX_IMAGE_BYTES) return false
   // JPEG: FF D8 FF
   if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return true
   // PNG: 89 50 4E 47 0D 0A 1A 0A

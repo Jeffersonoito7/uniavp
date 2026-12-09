@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { autenticarGestor } from '@/lib/gestor-context'
+import { validateImageMagicBytes } from '@/lib/upload-validate'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,11 +13,16 @@ export async function POST(req: NextRequest) {
   const foto = formData.get('foto') as File | null
   if (!foto) return NextResponse.json({ error: 'Arquivo não enviado' }, { status: 400 })
 
+  const buffer = Buffer.from(await foto.arrayBuffer())
+  if (!validateImageMagicBytes(buffer)) {
+    return NextResponse.json({ error: 'Arquivo inválido. Envie uma imagem JPEG ou PNG.' }, { status: 400 })
+  }
+
   const ext = foto.name.split('.').pop() ?? 'jpg'
   const path = `gestores/${gestor.id}/${Date.now()}.${ext}`
 
   const { error: uploadError } = await adminClient.storage
-    .from('avatares').upload(path, foto, { upsert: true, contentType: foto.type })
+    .from('avatares').upload(path, buffer, { upsert: true, contentType: foto.type })
 
   if (uploadError) return NextResponse.json({ error: uploadError.message }, { status: 400 })
 

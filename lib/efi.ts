@@ -1,5 +1,7 @@
 import https from 'https'
 import { URL } from 'url'
+import { createLogger } from '@/lib/logger'
+const logger = createLogger('efi')
 
 // ── Tipos das respostas da API Efí ────────────────────────────────────────
 type EfiTokenResponse   = { access_token: string; token_type: string; expires_in: number }
@@ -141,7 +143,7 @@ export async function consultarPagamento(txid: string): Promise<{ status: string
   })
   // EFI retorna { status: 404 } (número) quando a cobv não existe — só aceita string
   const cobvStatus = (dataCobv as any)?.status
-  console.log(`[efi] cobv/${txid} http=${httpCobv} status=${JSON.stringify(cobvStatus)}`)
+  logger.info(`[efi] cobv/${txid} http=${httpCobv} status=${JSON.stringify(cobvStatus)}`)
   if (cobvStatus && typeof cobvStatus === 'string') {
     return { status: cobvStatus, pago: cobvStatus === 'CONCLUIDA' }
   }
@@ -151,7 +153,7 @@ export async function consultarPagamento(txid: string): Promise<{ status: string
   })
   const cobStatus = (dataCob as any)?.status
   const statusStr = typeof cobStatus === 'string' ? cobStatus : 'DESCONHECIDO'
-  console.log(`[efi] cob/${txid} http=${httpCob} status=${JSON.stringify(cobStatus)} => ${statusStr}`)
+  logger.info(`[efi] cob/${txid} http=${httpCob} status=${JSON.stringify(cobStatus)} => ${statusStr}`)
   return { status: statusStr, pago: statusStr === 'CONCLUIDA' }
 }
 
