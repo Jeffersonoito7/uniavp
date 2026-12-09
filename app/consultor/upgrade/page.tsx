@@ -16,7 +16,7 @@ export default async function UpgradePage() {
  if (!aluno) redirect('/entrar?p=free')
 
  // Se já é PRO ativo, redireciona direto
- if ((aluno as any).plano === 'pro') redirect('/gestor')
+ if (aluno.plano === 'pro') redirect('/gestor')
 
  const host = (await headers()).get('host') ?? ''
  const config = await getSiteConfig(host)

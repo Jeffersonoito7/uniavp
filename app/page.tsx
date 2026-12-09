@@ -30,7 +30,7 @@ export default async function HomePage() {
 
  const { data: aluno } = await adminClient.from('alunos')
  .select('whatsapp, plano').eq('user_id', user.id).maybeSingle()
- if ((aluno as any)?.plano === 'pro') redirect('/pro')
+ if (aluno?.plano === 'pro') redirect('/pro')
  if (aluno?.whatsapp) redirect(`/aluno/${aluno.whatsapp}`)
 
  redirect('/entrar?p=free')

@@ -35,7 +35,7 @@ export default async function AulaPage({ params }: { params: { whatsapp: string;
  if (trilhaStatus?.status === 'bloqueada') redirect(`/aluno/${params.whatsapp}`)
 
  // ── Verifica se o aluno é PRO — via alunos.plano (fonte migrada) ──
- const isPro = (aluno as any).plano === 'pro'
+ const isPro = aluno.plano === 'pro'
 
  // ── Verificação de permissão do módulo (PRO exclusivo) ──
  const { data: moduloPerm } = await adminClient.from('modulos')
@@ -112,7 +112,7 @@ export default async function AulaPage({ params }: { params: { whatsapp: string;
  const regras: Record<string, string> = {}
  for (const r of regrasRaw ?? []) regras[r.chave] = String(r.valor)
 
- const isEspecialista = !!(aluno as any).especialista
+ const isEspecialista = !!aluno.especialista
 
  const quizObrigatorioGlobal = isPro
  ? regras['pro_quiz_obrigatorio'] !== 'false'
