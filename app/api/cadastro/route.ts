@@ -127,11 +127,15 @@ export async function POST(req: NextRequest) {
   if (alunoWpp) return NextResponse.json({ erro: 'Este WhatsApp já está cadastrado. Faça login ou use outro número.' }, { status: 400 })
   if (alunoEmail) return NextResponse.json({ erro: 'Este e-mail já está cadastrado. Faça login ou use outro e-mail.' }, { status: 400 })
 
+  // URL base para redirect pós-confirmação de e-mail
+  const baseUrl = `https://${host.startsWith('adm.') ? host.replace(/^adm\./, 'free.') : host}`
+
   // Tenta criar o usuário no auth
   let { data: authUser, error: authErr } = await adminClient.auth.admin.createUser({
     email: emailLimpo,
     password: senha,
-    email_confirm: true,
+    email_confirm: isAdminRoute, // admin cria já confirmado; auto-cadastro exige confirmação por e-mail
+    ...(isAdminRoute ? {} : { options: { emailRedirectTo: `${baseUrl}/entrar` } }),
   })
 
   // Se o e-mail já existe no auth, verifica se é órfão (aluno foi deletado)
@@ -161,7 +165,8 @@ export async function POST(req: NextRequest) {
     const retentativa = await adminClient.auth.admin.createUser({
       email: emailLimpo,
       password: senha,
-      email_confirm: true,
+      email_confirm: isAdminRoute,
+      ...(isAdminRoute ? {} : { options: { emailRedirectTo: `${baseUrl}/entrar` } }),
     })
     authUser = retentativa.data
     authErr = retentativa.error

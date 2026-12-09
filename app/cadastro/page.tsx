@@ -75,18 +75,7 @@ export default function CadastroPage() {
  })
  const data = await res.json()
  if (data.aluno) {
- setSucesso('Conta criada! Entrando...')
- // Faz login automatico para nao precisar digitar tudo de novo
- const supabase = createBrowserClient(
-   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
- )
- const { error: loginErr } = await supabase.auth.signInWithPassword({
-   email: form.email,
-   password: form.senha,
- })
- const destino = loginErr ? '/login' : `/aluno/${data.aluno.whatsapp}`
- router.push(destino)
+ setSucesso(`Conta criada! Enviamos um e-mail de confirmação para ${form.email}. Clique no link e depois faça login.`)
  } else {
  setErro(data.erro ?? data.error ?? 'Erro ao criar conta.')
  }
