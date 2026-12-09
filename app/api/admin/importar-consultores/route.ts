@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import * as XLSX from 'xlsx'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { getAdminContext } from '@/lib/admin-context'
+import { getLimiteTenant, contarAlunosTenant } from '@/lib/plan-limits'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,6 +35,18 @@ export async function POST(req: NextRequest) {
   const ws = wb.Sheets[wb.SheetNames[0]]
   const rows = XLSX.utils.sheet_to_json<{ nome: string; whatsapp: string; email: string; senha: string; gestor_nome?: string; gestor_whatsapp?: string }>(ws)
 
+  // Verifica capacidade do plano antes de importar
+  let limiteConsultores = 9999
+  let totalAtual = 0
+  if (ctx.tenantId) {
+    const [limites, total] = await Promise.all([
+      getLimiteTenant(ctx.tenantId, adminClient),
+      contarAlunosTenant(ctx.tenantId, adminClient),
+    ])
+    limiteConsultores = limites.limiteConsultores
+    totalAtual = total
+  }
+
   let importados = 0
   const erros: { linha: number; motivo: string }[] = []
 
@@ -43,6 +56,11 @@ export async function POST(req: NextRequest) {
 
     if (!row.nome || !row.whatsapp || !row.email || !row.senha) {
       erros.push({ linha, motivo: 'Campos obrigatórios ausentes (nome, whatsapp, email, senha)' })
+      continue
+    }
+
+    if (ctx.tenantId && totalAtual + importados >= limiteConsultores) {
+      erros.push({ linha, motivo: `Limite do plano atingido (${limiteConsultores} consultores)` })
       continue
     }
 

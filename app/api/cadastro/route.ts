@@ -7,6 +7,7 @@ import { rateLimit, LIMITS } from '@/lib/rate-limit'
 import { audit, getIp } from '@/lib/audit'
 import { captureException } from '@/lib/monitor'
 import { getMensagem } from '@/lib/mensagem'
+import { getLimiteTenant, contarAlunosTenant } from '@/lib/plan-limits'
 import { z } from 'zod'
 
 export const dynamic = 'force-dynamic'
@@ -103,6 +104,20 @@ export async function POST(req: NextRequest) {
   // Resolve tenant antes de criar o aluno
   const host = req.headers.get('host') || ''
   const tenantId = await getTenantId(host)
+
+  // Verifica limite de consultores do plano antes de criar
+  if (tenantId) {
+    const [limites, total] = await Promise.all([
+      getLimiteTenant(tenantId, adminClient),
+      contarAlunosTenant(tenantId, adminClient),
+    ])
+    if (total >= limites.limiteConsultores) {
+      return NextResponse.json(
+        { erro: 'Limite de consultores do plano atingido. Entre em contato com o suporte.' },
+        { status: 403 }
+      )
+    }
+  }
 
   // Idempotência: verifica existência antes de criar auth user (evita órfãos por duplo envio)
   const [{ data: alunoWpp }, { data: alunoEmail }] = await Promise.all([

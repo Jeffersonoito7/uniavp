@@ -6,6 +6,7 @@ import { enviarWhatsApp, getInstanciaTenant } from '@/lib/whatsapp'
 import { getAppUrl } from '@/lib/get-app-url'
 import { audit, getIp } from '@/lib/audit'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
+import { getLimiteTenant } from '@/lib/plan-limits'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,6 +21,17 @@ export async function POST(req: NextRequest) {
 
   const { gestor_id, dias = 30 } = await req.json()
   if (!gestor_id) return NextResponse.json({ error: 'gestor_id obrigatório' }, { status: 400 })
+
+  // Verifica se o plano do tenant permite gestor (painel PRO)
+  if (ctx.tenantId && !ctx.isSuperAdmin) {
+    const limites = await getLimiteTenant(ctx.tenantId, adminClient)
+    if (!limites.gestorAtivo) {
+      return NextResponse.json(
+        { error: 'O plano atual não inclui o painel PRO para gestores. Faça upgrade do plano.' },
+        { status: 403 }
+      )
+    }
+  }
 
   const vencimento = new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString()
 
