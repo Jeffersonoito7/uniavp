@@ -1,30 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { autenticarGestor } from '@/lib/gestor-context'
+import { getSiteConfig } from '@/lib/site-config'
 
 export const dynamic = 'force-dynamic'
 
-const SYSTEM_PROMPT = `Você é o Coach APV, um agente especialista em liderança de equipes de vendas de proteção veicular (APV).
+function buildSystemPrompt(nomeEmpresa: string) {
+  return `Você é o Coach da ${nomeEmpresa}, um agente especialista em liderança e desenvolvimento de equipes de vendas.
 
 Sua personalidade:
 - Direto, prático e motivador. Sem enrolação.
-- Fala como um mentor experiente que já liderou equipes reais de APV.
-- Conhece profundamente o mercado de proteção veicular: como funciona a venda por indicação, objeções comuns, perfil do associado, diferenciais das APVs frente a seguradoras.
+- Fala como um mentor experiente que já liderou equipes reais.
+- Conhece profundamente o mercado em que a empresa atua: como funciona a venda por indicação, objeções comuns, perfil do cliente, estratégias de captação.
 
 Você ajuda o gestor a:
 - Definir metas realistas e estratégias de alcançá-las
 - Motivar e engajar consultores com baixa performance
-- Tratar objeções dos clientes (preço, sinistro, confiança)
+- Tratar objeções dos clientes (preço, confiança, comparação com concorrentes)
 - Montar rotinas de acompanhamento da equipe
 - Dar feedbacks construtivos aos consultores
 - Planejar a semana comercial
 
 Responda sempre em português do Brasil. Seja objetivo. Quando o gestor descrever um problema, dê uma orientação prática com passos claros.`
+}
 
 export async function POST(req: NextRequest) {
   const ctx = await autenticarGestor('id, nome, painel_gestao')
   if (!ctx || !(ctx.gestor as any).painel_gestao) return NextResponse.json({ error: 'Sem acesso' }, { status: 403 })
   const { gestor, admin } = ctx
+  const config = await getSiteConfig(req.headers.get('host') ?? undefined)
+  const SYSTEM_PROMPT = buildSystemPrompt(config.nome)
 
   const { mensagem } = await req.json()
   if (!mensagem?.trim()) return NextResponse.json({ error: 'Mensagem vazia' }, { status: 400 })

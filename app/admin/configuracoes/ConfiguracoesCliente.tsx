@@ -1297,7 +1297,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
   <div>
    <label style={{ display: 'block', fontSize: 12, color: 'var(--avp-text-dim)', marginBottom: 6 }}>Razao Social</label>
    <input style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 8, padding: '9px 13px', color: 'var(--avp-text)', fontSize: 13, width: '100%', outline: 'none', boxSizing: 'border-box' }}
-   value={contratanteRazaoSocial} onChange={e => setContratanteRazaoSocial(e.target.value)} placeholder="Ex: AutoVale Prevencoes Ltda" />
+   value={contratanteRazaoSocial} onChange={e => setContratanteRazaoSocial(e.target.value)} placeholder="Ex: Empresa ABC Ltda" />
   </div>
   <div>
    <label style={{ display: 'block', fontSize: 12, color: 'var(--avp-text-dim)', marginBottom: 6 }}>CNPJ</label>

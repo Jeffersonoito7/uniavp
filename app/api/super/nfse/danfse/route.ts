@@ -107,7 +107,7 @@ function gerarHtml(xml: string, numero: string, codigoVerificacao: string): stri
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>NFS-e Nº ${numero_n} — Universidade APV</title>
+<title>NFS-e Nº ${numero_n} — ${esc(prest_fantasia || prest_nome)}</title>
 <style>
   @page {
     size: A4 portrait;
@@ -266,7 +266,7 @@ function gerarHtml(xml: string, numero: string, codigoVerificacao: string): stri
   <!-- CABECALHO -->
   <div class="cab">
     <div class="cab-esq">
-      <div class="cab-logo">UNIVERSIDADE APV</div>
+      <div class="cab-logo">${esc(prest_fantasia || prest_nome).toUpperCase()}</div>
       <div class="cab-sub">Nota Fiscal de Serviços Eletrônica — ABRASF 2.04 — Sistema e&amp;L</div>
       <div class="cab-emp">${esc(prest_nome)}</div>
       ${prest_fantasia ? `<div class="cab-info">Nome Fantasia: ${esc(prest_fantasia)}</div>` : ''}

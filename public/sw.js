@@ -1,4 +1,4 @@
-const CACHE = 'uniavp-v5'
+const CACHE = 'app-v5'
 const OFFLINE_URLS = ['/entrar', '/captacao', '/logo.png', '/api/pwa/manifest']
 
 self.addEventListener('install', (e) => {

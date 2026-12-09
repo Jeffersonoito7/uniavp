@@ -269,7 +269,7 @@ function EntrarForm() {
                 <span className="ep-feature-text">{f}</span>
               </div>
             ))}
-            <div className="ep-footer">uniavp.autovaleprevencoes.org.br</div>
+            <div className="ep-footer">{typeof window !== 'undefined' ? window.location.hostname : ''}</div>
           </div>
         </div>
 

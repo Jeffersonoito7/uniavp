@@ -97,7 +97,7 @@ export default function DetalheContratoPage() {
           {/* AVP pre-assinada */}
           <div style={{ background: 'var(--avp-black)', border: '1px solid #02A15340', borderRadius: 10, padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
             <div>
-              <p style={{ fontWeight: 700, fontSize: 14, margin: '0 0 2px' }}>AutoVale Prevencoes (Contratante)</p>
+              <p style={{ fontWeight: 700, fontSize: 14, margin: '0 0 2px' }}>Contratante</p>
               <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: 0 }}>Pre-assinada pelo presidente</p>
             </div>
             <span style={{ background: '#02A15320', color: '#02A153', border: '1px solid #02A15340', borderRadius: 20, padding: '3px 10px', fontSize: 12, fontWeight: 600 }}>Assinado</span>

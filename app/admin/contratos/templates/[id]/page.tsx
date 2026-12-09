@@ -147,9 +147,9 @@ export default function EditarTemplatePage() {
     const variaveis = form.variaveis.split(',').map(v => v.trim()).filter(Boolean)
     const exemplos: Record<string, string> = {
       nome: 'João da Silva', cpf: '000.000.000-00', data: new Date().toLocaleDateString('pt-BR'),
-      cargo: 'Consultor', empresa: 'AutoVale Prevencoes', cnpj: '00.000.000/0001-00',
+      cargo: 'Consultor', empresa: 'Empresa Exemplo', cnpj: '00.000.000/0001-00',
       email: 'joao@email.com', whatsapp: '(11) 99999-9999', endereco: 'Rua Exemplo, 123',
-      contratante_razao_social: 'AutoVale Prevencoes Ltda', contratante_cnpj: '00.000.000/0001-00',
+      contratante_razao_social: 'Empresa Exemplo Ltda', contratante_cnpj: '00.000.000/0001-00',
       contratante_endereco: 'Rua Exemplo, 123, Cidade — UF', contratante_representante: 'Nome Representante',
     }
     let html = form.corpo_html

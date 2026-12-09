@@ -600,7 +600,7 @@ export async function gerarPDFContrato(dados: DadosContratoAVP): Promise<Uint8Ar
   doc.setAuthor(dados.contratanteNome)
   doc.setSubject('Contrato de Licenciamento de Representação e Prestação de Serviços')
   doc.setCreationDate(new Date(dados.assinado_em))
-  doc.setCreator('plataforma.uniavp.com.br')
+  doc.setCreator(dados.contratanteNome || 'plataforma')
 
   return doc.save()
 }

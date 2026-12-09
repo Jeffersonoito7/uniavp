@@ -40,7 +40,10 @@ export async function GET(req: Request) {
 
   // Se está no domínio admin mas é aluno/PRO → redireciona pro domínio correto
   if (isDominioAdmin) {
-    const dominioFree = host.replace(/^adm\./, 'uniavp.')
+    // Usa dominio_customizado do tenant (configurável por cliente); fallback: remove prefixo adm.
+    const { getSiteConfig } = await import('@/lib/site-config')
+    const cfg = await getSiteConfig(host)
+    const dominioFree = cfg.dominioCustomizado || host.replace(/^adm\./, '')
     if (alunoRecord?.plano === 'pro') return NextResponse.json({ tipo: 'gestor', redirect: `https://${dominioFree}/pro` })
     if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `https://${dominioFree}/aluno/${alunoRecord.whatsapp}` })
     return NextResponse.json({ tipo: 'acesso_negado' })

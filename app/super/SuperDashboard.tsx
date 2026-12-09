@@ -687,7 +687,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  {Icons.chevronLeft} Voltar
  </button>
  )}
- <div><label style={lbl}>Nome da empresa *</label><input style={inp} value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} placeholder="Auto Vale Prevenções - Uni AVP" /></div>
+ <div><label style={lbl}>Nome da empresa *</label><input style={inp} value={form.nome} onChange={e => setForm(p => ({ ...p, nome: e.target.value }))} placeholder="Ex: Empresa ABC - Universidade Corporativa" /></div>
  <div><label style={lbl}>Domínio personalizado</label><input style={inp} value={form.dominio} onChange={e => setForm(p => ({ ...p, dominio: e.target.value }))} placeholder="uni.empresa.com.br" /></div>
  <div style={{ background: darkMode ? '#080810' : '#f8fafc', borderRadius: 8, padding: '14px 16px' }}>
  <p style={{ fontSize: 11, color: C.dim, fontWeight: 700, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Recursos contratados</p>

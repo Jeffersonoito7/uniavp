@@ -43,6 +43,10 @@ export default function PainelEquipePage() {
   const [input, setInput] = useState('')
   const [enviando, setEnviando] = useState(false)
   const chatRef = useRef<HTMLDivElement>(null)
+  const [nomeEmpresa, setNomeEmpresa] = useState('Coach')
+  useEffect(() => {
+    fetch('/api/site-config').then(r => r.json()).then(d => { if (d.nome) setNomeEmpresa(d.nome) }).catch(() => {})
+  }, [])
 
   const inp: React.CSSProperties = {
     background: 'rgba(8,9,13,0.8)', border: '1px solid var(--avp-border)',
@@ -164,7 +168,7 @@ export default function PainelEquipePage() {
   return (
     <div style={{ padding: '24px 16px', maxWidth: 820, margin: '0 auto', fontFamily: 'Inter, sans-serif' }}>
       <h1 style={{ fontSize: 22, fontWeight: 800, color: '#fff', marginBottom: 4 }}>Painel de Equipe</h1>
-      <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginBottom: erroForm ? 8 : 24 }}>Gerencie sua equipe e consulte o Coach APV</p>
+      <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginBottom: erroForm ? 8 : 24 }}>Gerencie sua equipe e consulte o Coach {nomeEmpresa}</p>
       {erroForm && (
         <div style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid #ef4444', borderRadius: 8, padding: '10px 16px', marginBottom: 16, color: '#ef4444', fontSize: 13, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span>{erroForm}</span>
@@ -179,7 +183,7 @@ export default function PainelEquipePage() {
             style={{ padding: '8px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: 14,
               background: aba === a ? 'var(--avp-green)' : 'rgba(255,255,255,0.07)',
               color: aba === a ? '#000' : 'var(--avp-text-dim)' }}>
-            {a === 'equipe' ? 'Equipe & Metas' : 'Coach APV'}
+            {a === 'equipe' ? 'Equipe & Metas' : `Coach ${nomeEmpresa}`}
           </button>
         ))}
       </div>
@@ -341,15 +345,15 @@ export default function PainelEquipePage() {
       {aba === 'coach' && (
         <div style={{ ...card, display: 'flex', flexDirection: 'column', height: 520 }}>
           <div style={{ marginBottom: 12 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 700, color: '#fff', margin: 0 }}>Coach APV</h2>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: '#fff', margin: 0 }}>Coach {nomeEmpresa}</h2>
             <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: '4px 0 0' }}>
-              Especialista em liderança e vendas de proteção veicular. Tire suas duvidas.
+              Especialista em liderança e desenvolvimento de equipes de vendas. Tire suas duvidas.
             </p>
           </div>
           <div ref={chatRef} style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12, paddingRight: 4 }}>
             {msgs.length === 0 && (
               <div style={{ textAlign: 'center', padding: 32, color: 'var(--avp-text-dim)' }}>
-                <p style={{ fontSize: 15, marginBottom: 8 }}>Ola! Sou o Coach APV.</p>
+                <p style={{ fontSize: 15, marginBottom: 8 }}>Ola! Sou o Coach {nomeEmpresa}.</p>
                 <p style={{ fontSize: 13 }}>Pergunte sobre gestao de equipe, metas, motivacao, objecoes de clientes ou estrategias de venda.</p>
               </div>
             )}

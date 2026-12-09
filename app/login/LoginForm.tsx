@@ -357,7 +357,7 @@ export default function LoginForm({
                 <span className="lp-feature-text">{f}</span>
               </div>
             ))}
-            <div className="lp-footer" style={{ marginTop: 32 }}>uniavp.autovaleprevencoes.org.br</div>
+            <div className="lp-footer" style={{ marginTop: 32 }}>{typeof window !== 'undefined' ? window.location.hostname : ''}</div>
           </div>
         </div>
 
