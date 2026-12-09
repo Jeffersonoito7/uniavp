@@ -62,7 +62,15 @@ export default function LoginForm({
       email: form.email,
       password: form.password,
     })
-    if (error) { setErro('E-mail ou senha incorretos.'); setLoading(false); return }
+    if (error) {
+      const msg = error.message ?? ''
+      if (msg.toLowerCase().includes('email not confirmed') || msg.toLowerCase().includes('not confirmed')) {
+        setErro('Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada (e o spam).')
+      } else {
+        setErro('E-mail ou senha incorretos.')
+      }
+      setLoading(false); return
+    }
 
     const qs = fromCtx ? `?from=${fromCtx}` : ''
     const res = await fetch(`/api/auth/perfil${qs}`)
@@ -449,7 +457,7 @@ export default function LoginForm({
                           )}
                         </button>
                       </div>
-                      <a href="/recuperar-senha/questionario" className="lp-forgot" style={{ display: 'inline-block', textDecoration: 'none' }}>
+                      <a href="/recuperar-senha" className="lp-forgot" style={{ display: 'inline-block', textDecoration: 'none' }}>
                         Esqueci minha senha
                       </a>
                     </div>

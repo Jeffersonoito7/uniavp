@@ -1,14 +1,8 @@
-import { getSiteConfig } from '@/lib/site-config'
-import { headers } from 'next/headers'
-import QuestionarioForm from './QuestionarioForm'
+import { redirect } from 'next/navigation'
 
-export default async function RecuperarQuestionarioPage() {
-  const host = (await headers()).get('host') ?? ''
-  const config = await getSiteConfig(host)
-  return (
-    <QuestionarioForm
-      logoUrl={config.logoPaginaUrl || config.logoUrl}
-      siteNome={config.isDominioMaster ? '' : config.nome}
-    />
-  )
+// Rota removida: recuperação por WhatsApp desativada por segurança.
+// Qualquer pessoa com o número do WhatsApp de outro usuário podia redefinir a senha.
+// Recuperação agora é exclusivamente por e-mail confirmado.
+export default function RecuperarQuestionarioPage() {
+  redirect('/recuperar-senha')
 }
