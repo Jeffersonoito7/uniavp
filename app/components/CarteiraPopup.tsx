@@ -5,9 +5,10 @@ type Props = {
  numRegistro: string
  whatsapp: string
  onClose: () => void
+ cargo?: string
 }
 
-export default function CarteiraPopup({ nomeAluno, numRegistro, whatsapp, onClose }: Props) {
+export default function CarteiraPopup({ nomeAluno, numRegistro, whatsapp, onClose, cargo }: Props) {
  return (
  <div
  style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: 20 }}
@@ -52,7 +53,7 @@ export default function CarteiraPopup({ nomeAluno, numRegistro, whatsapp, onClos
  </div>
  <div>
  <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 9, margin: '0 0 2px', letterSpacing: 1, fontWeight: 700, textTransform: 'uppercase' as const }}>Formação</p>
- <p style={{ color: '#fff', fontSize: 11, fontWeight: 600, margin: 0 }}>Consultor AVP</p>
+ <p style={{ color: '#fff', fontSize: 11, fontWeight: 600, margin: 0 }}>{cargo ?? 'Consultor'}</p>
  </div>
  </div>
  <div style={{ background: '#0A7A42', borderRadius: 6, padding: '6px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { registrarDominiosTenant } from '@/lib/tenant'
+import { SERVIDOR_IP } from '@/lib/constants'
 
 export const dynamic = 'force-dynamic'
 
@@ -91,7 +92,7 @@ export async function POST(req: NextRequest) {
         const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/dns_records`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'A', name: sub, content: '46.225.235.54', proxied: false, ttl: 1 }),
+          body: JSON.stringify({ type: 'A', name: sub, content: SERVIDOR_IP, proxied: false, ttl: 1 }),
         })
         const data = await res.json()
         resultados.push(data.success ? `✅ DNS Cloudflare: ${sub}` : `⚠️ DNS ${sub}: ${data.errors?.[0]?.message}`)
@@ -101,7 +102,7 @@ export async function POST(req: NextRequest) {
     // Instruções manuais para o cliente configurar o DNS próprio
     resultados.push('⏭️ DNS: configure no painel do domínio do cliente:')
     for (const sub of subdominios) {
-      resultados.push(`   A  ${sub}  →  46.225.235.54`)
+      resultados.push(`   A  ${sub}  →  ${SERVIDOR_IP}`)
     }
   }
 

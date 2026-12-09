@@ -2,14 +2,14 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarWhatsApp, getInstanciaGestorPorNome } from '@/lib/whatsapp'
 import { getAppUrl } from '@/lib/get-app-url'
-import { EMAIL_FROM } from '@/lib/constants'
+import { EMAIL_FROM, DOMINIO_MASTER } from '@/lib/constants'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 async function enviarEmailRelatorio(para: string, nomeGestor: string, stats: {
   total: number; ativos: number; concluidos: number; parados: string[]
-}, appUrl: string) {
+}, appUrl: string, siteNome = DOMINIO_MASTER) {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) return
 
@@ -50,7 +50,7 @@ async function enviarEmailRelatorio(para: string, nomeGestor: string, stats: {
     ${parados.length > 0 ? `
     <!-- Parados -->
     <div style="margin:0 32px 24px;background:#fff3f4;border:1px solid #fecdd3;border-radius:12px;padding:20px">
-      <p style="font-weight:700;color:#e63946;font-size:14px;margin:0 0 12px">⚠️ UNIAVP FREE parados há +7 dias</p>
+      <p style="font-weight:700;color:#e63946;font-size:14px;margin:0 0 12px">⚠️ Plano FREE parados há +7 dias</p>
       ${parados.map(n => `<p style="font-size:13px;color:#666;margin:4px 0">• ${n}</p>`).join('')}
       <p style="font-size:12px;color:#999;margin:12px 0 0">Entre em contato e incentive-os a continuar!</p>
     </div>
@@ -70,7 +70,7 @@ async function enviarEmailRelatorio(para: string, nomeGestor: string, stats: {
 
     <!-- Footer -->
     <div style="background:#f8f8fc;padding:16px 32px;text-align:center">
-      <p style="font-size:12px;color:#aaa;margin:0">Universidade AVP · Relatório automático toda segunda-feira</p>
+      <p style="font-size:12px;color:#aaa;margin:0">${siteNome} · Relatório automático toda segunda-feira</p>
     </div>
   </div>
 </body>
@@ -138,7 +138,10 @@ export async function GET(req: NextRequest) {
     await enviarWhatsApp(g.whatsapp, msg, instancia)
 
     // E-mail
-    if (g.email) await enviarEmailRelatorio(g.email, g.nome, stats, appUrlGestor)
+    if (g.email) {
+      const { data: cfg } = await (admin as any).from('site_configs').select('nome').eq('tenant_id', g.tenant_id).maybeSingle()
+      await enviarEmailRelatorio(g.email, g.nome, stats, appUrlGestor, cfg?.nome)
+    }
 
     relatorios++
   }

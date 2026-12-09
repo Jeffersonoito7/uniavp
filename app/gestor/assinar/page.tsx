@@ -88,8 +88,8 @@ export default function AssinarPage() {
  <div style={{ width: '100%', maxWidth: 480 }}>
 
  <div style={{ textAlign: 'center', marginBottom: 32 }}>
- <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>UNIAVP PRO</h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 15 }}>Gerencie sua equipe UNIAVP FREE</p>
+ <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>Plano PRO</h1>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 15 }}>Gerencie sua equipe Plano FREE</p>
  </div>
 
  {/* Trial ativo */}
@@ -130,7 +130,7 @@ export default function AssinarPage() {
  {info?.status === 'free' ? 'Plano PRO encerrado' : info?.status === 'suspenso' ? 'Acesso suspenso' : 'Trial encerrado'}
  </p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: 0 }}>
- {info?.status === 'free' ? 'Seu plano voltou ao gratuito. Assine o PRO para retomar o painel de gestão.' : 'Assine para continuar usando o UNIAVP PRO'}
+ {info?.status === 'free' ? 'Seu plano voltou ao gratuito. Assine o PRO para retomar o painel de gestão.' : 'Assine para continuar usando o Plano PRO'}
  </p>
  </div>
 
@@ -138,7 +138,7 @@ export default function AssinarPage() {
  <div className="card" style={{ marginBottom: 20 }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
  <div>
- <p style={{ fontWeight: 800, fontSize: 20, margin: 0 }}>Plano UNIAVP PRO</p>
+ <p style={{ fontWeight: 800, fontSize: 20, margin: 0 }}>Plano PRO</p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, marginTop: 4 }}>Acesso completo ao painel</p>
  </div>
  <div style={{ textAlign: 'right' }}>
@@ -146,7 +146,7 @@ export default function AssinarPage() {
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, margin: 0 }}>/mês</p>
  </div>
  </div>
- {['Painel completo de gestão', 'Cadastro UNIAVP FREE ilimitado', 'Acompanhamento de progresso', 'Geração de artes', 'Relatórios e eventos'].map(item => (
+ {['Painel completo de gestão', 'Cadastro Plano FREE ilimitado', 'Acompanhamento de progresso', 'Geração de artes', 'Relatórios e eventos'].map(item => (
  <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
  <Check size={14} style={{ color: 'var(--avp-green)', flexShrink: 0 }} />
  <span style={{ fontSize: 14 }}>{item}</span>

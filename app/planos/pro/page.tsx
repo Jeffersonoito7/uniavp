@@ -76,7 +76,7 @@ export default async function PlanoProPage() {
  {/* Badge */}
  <div style={{ textAlign: 'center', marginBottom: 24 }}>
  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.35)', borderRadius: 100, padding: '6px 20px', fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: 1 }}>
- UNIAVP PRO
+ Plano PRO
  </span>
  </div>
 
@@ -87,7 +87,7 @@ export default async function PlanoProPage() {
  <span style={{ color: '#818cf8' }}>Cresça com método.</span>
  </h1>
  <p style={{ color: 'rgba(241,245,249,0.6)', fontSize: 'clamp(15px, 2.5vw, 18px)', lineHeight: 1.8, maxWidth: 580, margin: '0 auto 36px' }}>
- O <strong style={{ color: '#c4b5fd' }}>UNIAVP PRO</strong> é o painel de gestão para quem lidera uma equipe de FREEs.
+ O <strong style={{ color: '#c4b5fd' }}>Plano PRO</strong> é o painel de gestão para quem lidera uma equipe de FREEs.
  </p>
 
  {/* Stats */}
@@ -207,7 +207,7 @@ export default async function PlanoProPage() {
 
  {/* CTA final */}
  <div style={{ textAlign: 'center', background: 'rgba(79,70,229,0.06)', border: '1px solid rgba(79,70,229,0.2)', borderRadius: 24, padding: 'clamp(36px, 6vw, 64px) 24px' }}>
- <p style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: 700, marginBottom: 12 }}>Assine o UNIAVP PRO</p>
+ <p style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: 700, marginBottom: 12 }}>Assine o Plano PRO</p>
  <p style={{ color: 'rgba(241,245,249,0.55)', fontSize: 15, marginBottom: 32, maxWidth: 440, margin: '0 auto 32px' }}>
  Gerencie sua equipe de FREEs com painel, relatórios e ferramentas de engajamento.
  </p>

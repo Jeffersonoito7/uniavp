@@ -436,7 +436,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  {mostrarCarteira && (
  <div style={{ background: 'rgba(34,197,94,0.07)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: 16, padding: '24px 28px', marginBottom: 28, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
  <div style={{ flex: 1 }}>
- <p style={{ fontWeight: 800, fontSize: 18, color: 'var(--avp-text)', margin: '0 0 4px' }}>Parabéns, {aluno.nome.split(' ')[0]}! Você concluiu a formação UNIAVP FREE!</p>
+ <p style={{ fontWeight: 800, fontSize: 18, color: 'var(--avp-text)', margin: '0 0 4px' }}>Parabéns, {aluno.nome.split(' ')[0]}! Você concluiu a formação Plano FREE!</p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, margin: 0 }}>Você concluiu 100% da formação. Acesse seus documentos abaixo.</p>
  </div>
  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

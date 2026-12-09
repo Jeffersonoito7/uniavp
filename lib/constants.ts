@@ -16,3 +16,8 @@ export const VAPID_SUBJECT =
 // Use DEMO_PASSWORD no .env para trocar sem recompilação.
 export const DEMO_PASSWORD =
   process.env.DEMO_PASSWORD ?? 'Demo@2025'
+
+// IP do servidor de hospedagem. Usado nas instruções e verificação de DNS.
+// Defina SERVIDOR_IP no .env para trocar sem recompilação.
+export const SERVIDOR_IP =
+  process.env.SERVIDOR_IP ?? '46.225.235.54'

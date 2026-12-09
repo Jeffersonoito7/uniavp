@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useState, useEffect } from 'react'
+import { SERVIDOR_IP } from '@/lib/constants'
 import {
   Image as ImageIcon, Building2, Palette, Globe, Settings2, CreditCard, Banknote,
   Award, LayoutGrid, Video, ListOrdered, ListChecks, BookOpen, Smartphone,
@@ -517,7 +518,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ fontFamily: 'monospace', display: 'flex', flexDirection: 'column', gap: 4 }}>
  <span><span style={{ color: 'var(--avp-text-dim)' }}>Tipo:</span> <strong style={{ color: 'var(--avp-green)' }}>A</strong></span>
  <span><span style={{ color: 'var(--avp-text-dim)' }}>Nome:</span> <strong>{dominio.split('.')[0]}</strong></span>
- <span><span style={{ color: 'var(--avp-text-dim)' }}>Destino:</span> <strong>46.225.235.54</strong></span>
+ <span><span style={{ color: 'var(--avp-text-dim)' }}>Destino:</span> <strong>{SERVIDOR_IP}</strong></span>
  </div>
  </div>
  )}
@@ -531,7 +532,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
 
  {/* VALOR PLANO PRO — só no painel Oito7Digital */}
  {isMaster && <div style={{ ...card, border: '2px solid rgba(99,102,241,0.3)', background: 'rgba(99,102,241,0.05)' }}>
- <p style={{ fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}><CreditCard size={15} style={{ opacity: 0.6 }} />Valor do Plano UNIAVP PRO</p>
+ <p style={{ fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}><CreditCard size={15} style={{ opacity: 0.6 }} />Valor do Plano PRO</p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginTop: -8 }}>
  Valor cobrado mensalmente dos usuários que assinam o plano PRO via PIX. Gerado automaticamente ao assinar.
  </p>
@@ -734,7 +735,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  </div>
 
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
- <LogoCard label="Logo esquerda (ex: UNIAVP)" campo="carteiraLogoEsquerda" value={carteiraLogoEsquerda} desc="Logo da universidade/escola" rec="PNG transparente · 200×200px" fileRef={carteiraLogoEsquerdaRef} uploading={uploading} onUpload={uploadImagem} onDelete={deletarImagem} />
+ <LogoCard label="Logo esquerda (ex: sua universidade)" campo="carteiraLogoEsquerda" value={carteiraLogoEsquerda} desc="Logo da universidade/escola" rec="PNG transparente · 200×200px" fileRef={carteiraLogoEsquerdaRef} uploading={uploading} onUpload={uploadImagem} onDelete={deletarImagem} />
  <LogoCard label="Logo direita (ex: AUTOVALE)" campo="carteiraLogoDireita" value={carteiraLogoDireita} desc="Logo da empresa parceira" rec="PNG transparente · 300×150px" fileRef={carteiraLogoDireitaRef} uploading={uploading} onUpload={uploadImagem} onDelete={deletarImagem} />
  </div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 4 }}>
@@ -830,7 +831,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ ...card }}>
  <p style={{ fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}><Video size={15} style={{ opacity: 0.6 }} />Vídeo de Captação (funil de cadastro)</p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginTop: -8, lineHeight: 1.6 }}>
- Este vídeo aparece no funil de cadastro UNIAVP FREE (<strong>/g/seu-whatsapp</strong>). O candidato precisa assistir até o fim antes de se cadastrar. Cole o ID do YouTube (ex: <code style={{ background: 'var(--avp-black)', padding: '2px 6px', borderRadius: 4 }}>dQw4w9WgXcQ</code>) ou a URL completa.
+ Este vídeo aparece no funil de cadastro Plano FREE (<strong>/g/seu-whatsapp</strong>). O candidato precisa assistir até o fim antes de se cadastrar. Cole o ID do YouTube (ex: <code style={{ background: 'var(--avp-black)', padding: '2px 6px', borderRadius: 4 }}>dQw4w9WgXcQ</code>) ou a URL completa.
  </p>
  <div>
  <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--avp-text-dim)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 1 }}>ID ou URL do YouTube *</label>

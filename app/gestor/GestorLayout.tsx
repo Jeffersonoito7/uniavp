@@ -172,7 +172,7 @@ export default function GestorLayout({
  </div>
  <div style={{ minWidth: 0 }}>
  <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--avp-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }}>{nomeGestor}</p>
- <p style={{ fontSize: 11, color: '#818cf8', margin: 0, fontWeight: 600, letterSpacing: '0.04em' }}>UNIAVP PRO</p>
+ <p style={{ fontSize: 11, color: '#818cf8', margin: 0, fontWeight: 600, letterSpacing: '0.04em' }}>Plano PRO</p>
  </div>
  </div>
  </button>

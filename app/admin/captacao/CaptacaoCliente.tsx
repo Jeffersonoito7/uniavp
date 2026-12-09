@@ -107,7 +107,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  {/* Link genérico de consultor — Funil completo */}
  <LinkCard
  icon={<Users size={22} style={{ opacity: 0.8 }} />}
- titulo="UNIAVP FREE - Funil Completo"
+ titulo="Plano FREE - Funil Completo"
  desc="Para quem não conhece o negócio. Passa por perguntas + vídeo obrigatório antes de se cadastrar."
  link={`${baseUrl}/captacao`}
  cor="#333687"
@@ -116,7 +116,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  {/* Link genérico direto */}
  <LinkCard
  icon={<Link2 size={22} style={{ opacity: 0.8 }} />}
- titulo="UNIAVP FREE - Acesso Direto"
+ titulo="Plano FREE - Acesso Direto"
  desc="Para quem já conhece. Pula o funil e vai direto ao formulário de cadastro."
  link={`${baseUrl}/captacao?direto=1`}
  cor="#f59e0b"
@@ -129,7 +129,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  <div>
  <p style={{ fontWeight: 800, fontSize: 16, marginBottom: 4 }}>Link por PRO Específico</p>
  <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, lineHeight: 1.5 }}>
- O UNIAVP FREE já é vinculado automaticamente ao PRO correto, sem precisar digitar nada.
+ O Plano FREE já é vinculado automaticamente ao PRO correto, sem precisar digitar nada.
  </p>
  </div>
  </div>
@@ -182,7 +182,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
 
  {/* Divisor PRO */}
  <div style={{ borderTop: '1px solid var(--avp-border)', paddingTop: 8 }}>
- <p style={{ fontWeight: 800, fontSize: 16, color: '#818cf8', marginBottom: 4 }}>Links UNIAVP PRO - Cadastro Direto</p>
+ <p style={{ fontWeight: 800, fontSize: 16, color: '#818cf8', marginBottom: 4 }}>Links Plano PRO - Cadastro Direto</p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginBottom: 16 }}>
  Para quem já conhece o negócio e quer ir direto para o plano PRO. O cadastro cria a conta FREE automaticamente e redireciona para o pagamento.
  </p>
@@ -191,7 +191,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  {/* Link PRO genérico direto */}
  <LinkCard
  icon={<Star size={22} style={{ opacity: 0.8 }} />}
- titulo="UNIAVP PRO - Cadastro + Pagamento Direto"
+ titulo="Plano PRO - Cadastro + Pagamento Direto"
  desc="Pula o funil. Cria a conta e redireciona direto para o pagamento via PIX. Para quem já conhece e quer ser PRO."
  link={`${baseUrl}/captacao?direto=1&plano=pro`}
  cor="#6366f1"
@@ -202,7 +202,7 @@ export default function CaptacaoCliente({ gestores, baseUrl }: { gestores: Gesto
  <span style={{ fontSize: 22, flexShrink: 0, display: 'flex', alignItems: 'center' }}><Zap size={22} style={{ opacity: 0.8 }} /></span>
  <div style={{ fontSize: 13, color: 'var(--avp-text-dim)', lineHeight: 1.7 }}>
  <strong style={{ color: 'var(--avp-text)' }}>Dica:</strong> Use o <strong style={{ color: 'var(--avp-text)' }}>Link por PRO Específico</strong> sempre que possível.
- O UNIAVP FREE chega direto na apresentação do PRO e já fica vinculado automaticamente —
+ O Plano FREE chega direto na apresentação do PRO e já fica vinculado automaticamente —
  sem erros de digitação no cadastro.
  </div>
  </div>

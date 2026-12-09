@@ -74,7 +74,7 @@ export default function ConviteGestorForm({ siteNome, logoUrl }: { siteNome: str
               {siteNome}
             </h1>
           )}
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 15, margin: 0 }}>Cadastro UNIAVP PRO</p>
+          <p style={{ color: 'var(--avp-text-dim)', fontSize: 15, margin: 0 }}>Cadastro Plano PRO</p>
           <div className="alert alert-warning" style={{ marginTop: 12 }}>
             Após o cadastro, aguarde a ativação pela empresa.
           </div>

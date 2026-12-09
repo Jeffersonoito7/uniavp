@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { SERVIDOR_IP } from '@/lib/constants'
 import dns from 'dns/promises'
 
 export const dynamic = 'force-dynamic'
@@ -9,7 +10,6 @@ async function getSuperAdmin(userId: string, sb: ReturnType<typeof createService
   return !!data
 }
 
-const SERVIDOR_IP = '46.225.235.54'
 
 type DnsStatus = { host: string; ip: string | null; ok: boolean; erro?: string }
 

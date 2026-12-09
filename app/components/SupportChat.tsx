@@ -3,10 +3,10 @@ import { useState, useRef, useEffect } from 'react'
 
 type Msg = { role: 'user' | 'assistant'; content: string }
 
-export default function SupportChat({ painel, bottomOffset = 24 }: { painel?: string; bottomOffset?: number }) {
+export default function SupportChat({ painel, siteNome = 'Suporte', bottomOffset = 24 }: { painel?: string; siteNome?: string; bottomOffset?: number }) {
  const [aberto, setAberto] = useState(false)
  const [msgs, setMsgs] = useState<Msg[]>([
- { role: 'assistant', content: 'Olá! Sou o suporte da Universidade AVP. Como posso te ajudar?' }
+ { role: 'assistant', content: `Olá! Sou o suporte da ${siteNome}. Como posso te ajudar?` }
  ])
  const [input, setInput] = useState('')
  const [loading, setLoading] = useState(false)
@@ -100,7 +100,7 @@ export default function SupportChat({ painel, bottomOffset = 24 }: { painel?: st
  <svg width="18" height="18" fill="none" stroke="#fff" strokeWidth="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V3"/><circle cx="12" cy="3" r="1"/><path d="M8 11V7"/><path d="M16 11V7"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
  </div>
  <div>
- <p style={{ fontWeight: 700, fontSize: 14, color: '#fff', margin: 0 }}>Suporte AVP</p>
+ <p style={{ fontWeight: 700, fontSize: 14, color: '#fff', margin: 0 }}>Suporte {siteNome}</p>
  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.75)', margin: 0 }}>Agente de IA • Resposta imediata</p>
  </div>
  <button onClick={() => setMsgs([{ role: 'assistant', content: 'Olá! Como posso te ajudar?' }])}

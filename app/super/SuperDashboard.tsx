@@ -1,5 +1,6 @@
 'use client'
 import React, { useState, useEffect } from 'react'
+import { SERVIDOR_IP } from '@/lib/constants'
 import { createBrowserClient } from '@supabase/ssr'
 import ConfiguracoesCliente from '@/app/admin/configuracoes/ConfiguracoesCliente'
 import { TogglePill } from '@/app/components/TogglePill'
@@ -1413,9 +1414,9 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  'O cliente acessa o painel DNS e cria registros A apontando para o servidor:',
  ],
  tabela: [
- { nome: 'adm.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
- { nome: 'free.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
- { nome: 'pro.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
+ { nome: 'adm.dominio.com.br', tipo: 'A', destino: SERVIDOR_IP },
+ { nome: 'free.dominio.com.br', tipo: 'A', destino: SERVIDOR_IP },
+ { nome: 'pro.dominio.com.br', tipo: 'A', destino: SERVIDOR_IP },
  ],
  stepsPos: [
  'Se o domínio está no Cloudflare com token configurado no servidor → DNS já foi criado automaticamente no passo 5',
@@ -1746,7 +1747,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  ))}
  <div style={{ background: darkMode ? '#080810' : '#f8fafc', borderRadius: 8, padding: '10px 12px', fontSize: 11, color: C.dim, lineHeight: 1.7 }}>
  <p style={{ color: C.muted, fontWeight: 600, marginBottom: 4 }}>Instância WhatsApp</p>
- <p>Crie a instância em <span style={{ color: '#7cb3f8' }}>evolution.oito7digital.com.br</span>, conecte pelo QR Code e informe o nome aqui. As notificações do cliente sairão pelo número dele.</p>
+ <p>Crie a instância em <span style={{ color: '#7cb3f8' }}>universidade.oito7digital.com.br/evo</span>, conecte pelo QR Code e informe o nome aqui. As notificações do cliente sairão pelo número dele.</p>
  </div>
  </div>
  {onboardingMsg.length> 0 && (

@@ -209,7 +209,7 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  setConsultores(c => [{ ...data.aluno, indicador: null }, ...c])
  setForm(formVazio)
  setShowCadastro(false)
- setMsg({ tipo: 'ok', texto: 'UNIAVP FREE cadastrado com sucesso!' })
+ setMsg({ tipo: 'ok', texto: 'Plano FREE cadastrado com sucesso!' })
  } else {
  setMsg({ tipo: 'err', texto: data.error ?? data.erro ?? 'Erro ao cadastrar.' })
  }
@@ -315,7 +315,7 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 16, padding: 32, width: 520, maxWidth: '95vw' }}
  onMouseDown={e => e.stopPropagation()}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
- <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--avp-text)' }}>Cadastrar UNIAVP FREE</h2>
+ <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--avp-text)' }}>Cadastrar Plano FREE</h2>
  <button onClick={() => setShowCadastro(false)} style={{ background: 'none', border: 'none', color: 'var(--avp-text-dim)', cursor: 'pointer', fontSize: 22 }}>×</button>
  </div>
  <form onSubmit={cadastrar} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -382,7 +382,7 @@ export default function ConsultoresCliente({ consultoresIniciais }: { consultore
  onClick={() => setShowCadastro(true)}
  style={{ background: 'var(--avp-green)', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 20px', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}
 >
- + Cadastrar UNIAVP FREE
+ + Cadastrar Plano FREE
  </button>
  <button
  onClick={() => setShowImport(true)}

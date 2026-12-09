@@ -98,7 +98,7 @@ function PerfilGestor({ gestor, onNomeAtualizado, onFotoAtualizada, podeCfgLink 
  </div>
  <div>
  <p style={{ fontWeight: 700, fontSize: 16, margin: '0 0 4px' }}>{gestor.nome}</p>
- <p style={{ color: '#818cf8', fontSize: 12, margin: '0 0 10px', fontWeight: 600, letterSpacing: '0.04em' }}>UNIAVP PRO</p>
+ <p style={{ color: '#818cf8', fontSize: 12, margin: '0 0 10px', fontWeight: 600, letterSpacing: '0.04em' }}>Plano PRO</p>
  <button onClick={() => fotoRef.current?.click()} className="btn btn-ghost btn-sm">
  Trocar foto
  </button>
@@ -500,7 +500,7 @@ export default function GestorDashboard({
  <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 20, width: '100%', maxWidth: 540, maxHeight: '90vh', overflow: 'auto' }}
  onMouseDown={e => e.stopPropagation()}>
  <div style={{ padding: '24px 28px', borderBottom: '1px solid var(--avp-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
- <h2 style={{ fontSize: 18, fontWeight: 700 }}>Novo UNIAVP FREE</h2>
+ <h2 style={{ fontSize: 18, fontWeight: 700 }}>Novo Plano FREE</h2>
  <button onClick={() => setShowNovoConsultor(false)} style={{ background: 'none', border: 'none', color: 'var(--avp-text-dim)', cursor: 'pointer', fontSize: 24 }}>×</button>
  </div>
  <div style={{ padding: 28 }}>
@@ -827,7 +827,7 @@ export default function GestorDashboard({
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
  <div>
  <h1 style={{ fontSize: 22, fontWeight: 800 }}>Minha Equipe</h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Membros UNIAVP FREE do seu painel PRO</p>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Membros Plano FREE do seu painel PRO</p>
  </div>
  <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
  <MuralNoticias />

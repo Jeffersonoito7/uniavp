@@ -74,7 +74,7 @@ export default function UsuariosCliente({ consultoresIniciais, gestoresIniciais 
  const data = await res.json()
  if (data.aluno) {
  setConsultores(prev => prev.map(c => c.id === editando.dado.id ? { ...c, ...data.aluno } : c))
- setEditando(null); flash('ok', 'UNIAVP FREE atualizado!')
+ setEditando(null); flash('ok', 'Plano FREE atualizado!')
  } else flash('err', data.error ?? 'Erro ao salvar.')
  } else {
  const res = await fetch('/api/admin/gestores', {
@@ -255,7 +255,7 @@ export default function UsuariosCliente({ consultoresIniciais, gestoresIniciais 
  onMouseDown={e => e.stopPropagation()}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
  <h2 style={{ fontSize: 18, fontWeight: 700 }}>
- Editar {editando.tipo === 'consultor' ? 'UNIAVP FREE' : 'UNIAVP PRO'}
+ Editar {editando.tipo === 'consultor' ? 'Plano FREE' : 'Plano PRO'}
  </h2>
  <button onClick={() => setEditando(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--avp-text-dim)', fontSize: 22 }}>×</button>
  </div>
