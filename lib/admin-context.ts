@@ -28,7 +28,14 @@ export async function getAdminContext(
   ])
 
   if (adminRecord) {
-    return { adminId: adminRecord.id, tenantId: adminRecord.tenant_id ?? null, isSuperAdmin: !!superRecord }
+    const tenantId = adminRecord.tenant_id ?? null
+    // Bloqueia admins de tenants suspensos (ativo = false). Super admin passa sempre.
+    if (tenantId && !superRecord) {
+      const { data: cliente } = await adminClient.from('clientes')
+        .select('ativo').eq('id', tenantId).maybeSingle()
+      if (cliente && cliente.ativo === false) return null
+    }
+    return { adminId: adminRecord.id, tenantId, isSuperAdmin: !!superRecord }
   }
   // Super admin sem registro em `admins`: acesso global, sem filtro de tenant.
   if (superRecord) {

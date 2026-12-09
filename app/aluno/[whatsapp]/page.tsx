@@ -66,6 +66,12 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  }
 
  const tid = aluno?.tenant_id as string | null
+
+ // Bloqueia aluno se o tenant estiver suspenso por inadimplência
+ if (!isAdminPreview && tid) {
+   const { data: clienteTenant } = await adminClient.from('clientes').select('ativo').eq('id', tid).maybeSingle()
+   if (clienteTenant && clienteTenant.ativo === false) redirect('/acesso-bloqueado')
+ }
  const tq = (q: any) => tid ? q.eq('tenant_id', tid) : q
 
  const { data: certConfigs } = await tq(adminClient.from('configuracoes')
