@@ -52,39 +52,57 @@ export async function POST(req: NextRequest) {
     resultados.push(`✅ Domínios registrados: ${dominios.join(', ')}`)
   }
 
+  // Subdomínios que serão configurados no Vercel e no DNS
+  const subdominios = dominio ? [`free.${dominio}`, `pro.${dominio}`, `adm.${dominio}`] : []
+
   // ── 3. Configurar domínio na Vercel ───────────────────────────
   if (dominio && process.env.VERCEL_TOKEN && process.env.VERCEL_PROJECT_ID) {
-    for (const sub of [`free.${dominio}`, `pro.${dominio}`, `adm.${dominio}`]) {
-      try {
-        const res = await fetch(`https://api.vercel.com/v10/projects/${process.env.VERCEL_PROJECT_ID}/domains`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: sub }),
-        })
-        const data = await res.json()
-        resultados.push(res.ok ? `✅ Vercel: ${sub}` : `⚠️ Vercel ${sub}: ${data.error?.message}`)
-      } catch (e: any) { resultados.push(`⚠️ Vercel erro: ${e.message}`) }
+    // Valida token antes de fazer as chamadas (evita 4+ falhas silenciosas)
+    const tokenCheck = await fetch('https://api.vercel.com/v2/user', {
+      headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` },
+    }).then(r => r.ok).catch(() => false)
+
+    if (!tokenCheck) {
+      resultados.push('❌ Vercel: VERCEL_TOKEN inválido ou expirado — renove em vercel.com/account/tokens')
+    } else {
+      for (const sub of subdominios) {
+        try {
+          const res = await fetch(`https://api.vercel.com/v10/projects/${process.env.VERCEL_PROJECT_ID}/domains`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: sub }),
+          })
+          const data = await res.json()
+          resultados.push(res.ok ? `✅ Vercel: ${sub}` : `⚠️ Vercel ${sub}: ${data.error?.message ?? res.status}`)
+        } catch (e: any) { resultados.push(`⚠️ Vercel erro: ${e.message}`) }
+      }
     }
-  } else {
-    resultados.push('⏭️ Vercel: VERCEL_TOKEN não configurado — adicione manualmente')
+  } else if (dominio) {
+    resultados.push('⏭️ Vercel: VERCEL_TOKEN não configurado — adicione os domínios manualmente no painel')
   }
 
   // ── 4. Configurar DNS no Cloudflare ──────────────────────────
+  // Usado quando o cliente usa subdomínio da Oito7 (zona controlada).
+  // Para domínio próprio do cliente, o cliente configura o CNAME manualmente (ver instruções abaixo).
   if (dominio && process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ZONE_ID) {
-    for (const prefix of ['free', 'pro', 'adm']) {
-      const name = `${prefix}.${dominio.split('.').slice(1).join('.')}`
+    // O registro CNAME aponta o subdomínio diretamente para cname.vercel-dns.com
+    for (const sub of subdominios) {
       try {
         const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/dns_records`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'CNAME', name, content: dominio, proxied: true, ttl: 1 }),
+          body: JSON.stringify({ type: 'CNAME', name: sub, content: 'cname.vercel-dns.com', proxied: false, ttl: 1 }),
         })
         const data = await res.json()
-        resultados.push(data.success ? `✅ DNS: ${name}` : `⚠️ DNS ${name}: ${data.errors?.[0]?.message}`)
+        resultados.push(data.success ? `✅ DNS Cloudflare: ${sub}` : `⚠️ DNS ${sub}: ${data.errors?.[0]?.message}`)
       } catch (e: any) { resultados.push(`⚠️ Cloudflare erro: ${e.message}`) }
     }
-  } else {
-    resultados.push('⏭️ Cloudflare: CLOUDFLARE_API_TOKEN não configurado — adicione manualmente')
+  } else if (dominio) {
+    // Instruções manuais para o cliente configurar o DNS próprio
+    resultados.push('⏭️ DNS: configure no painel do domínio do cliente:')
+    for (const sub of subdominios) {
+      resultados.push(`   CNAME  ${sub}  →  cname.vercel-dns.com`)
+    }
   }
 
   // ── 5. Gerar magic link e enviar por WhatsApp ────────────────
