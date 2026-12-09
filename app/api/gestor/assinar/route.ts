@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { autenticarGestor } from '@/lib/gestor-context'
-import { criarCobrancaPixMP } from '@/lib/mercadopago'
+import { criarCobrancaPixMP, getMpAccessTokenTenant } from '@/lib/mercadopago'
 import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indicados'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
 import { captureException } from '@/lib/monitor'
@@ -85,12 +85,14 @@ export async function POST() {
 
   try {
     const emailDevedor = user.email ?? `${gestor.id}@universidade.placeholder`
+    const mpToken = await getMpAccessTokenTenant(gestor.tenant_id, adminClient)
     const { paymentId, pixCopiaECola, qrcodeBase64 } = await criarCobrancaPixMP({
       valor: valorPlano,
       descricao: 'Mensalidade Plataforma PRO',
       nomeDevedor: gestor.nome,
       emailDevedor,
       vencimentoDias: 3,
+      accessToken: mpToken,
     })
 
     const { data: pagamento } = await adminClient.from('gestor_pagamentos')

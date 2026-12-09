@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { criarLinkCartaoAnual } from '@/lib/efi'
-import { criarCobrancaPixMP } from '@/lib/mercadopago'
+import { criarCobrancaPixMP, getMpAccessTokenTenant } from '@/lib/mercadopago'
 import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indicados'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
 import { captureException } from '@/lib/monitor'
@@ -228,12 +228,14 @@ export async function POST(req: Request) {
     const vencimento = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
 
     const emailDevedor = (aluno as any).email || user.email || `${gestorId}@universidade.placeholder`
+    const mpToken = await getMpAccessTokenTenant(tenantId, adminClient)
     const { paymentId, pixCopiaECola, qrcodeBase64 } = await criarCobrancaPixMP({
       valor: valorPlano,
       descricao: 'Assinatura Plataforma PRO',
       nomeDevedor: aluno.nome,
       emailDevedor,
       vencimentoDias: 3,
+      accessToken: mpToken,
     })
 
     const { data: pagamento } = await (adminClient.from('gestor_pagamentos') as any)

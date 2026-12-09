@@ -7,7 +7,7 @@ import { createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarWhatsAppComFila, getInstanciaTenant, variacoesWhatsapp } from '@/lib/whatsapp'
 import { getAppUrl } from '@/lib/get-app-url'
 import { consultarPagamento } from '@/lib/efi'
-import { consultarPagamentoMP, isMpPaymentId } from '@/lib/mercadopago'
+import { consultarPagamentoMP, getMpAccessTokenTenant, isMpPaymentId } from '@/lib/mercadopago'
 import { audit } from '@/lib/audit'
 import { getMensagem } from '@/lib/mensagem'
 import { createLogger } from '@/lib/logger'
@@ -121,8 +121,19 @@ export async function processarPixTxid(
   txid: string,
   adminClient: ReturnType<typeof createServiceRoleClient>
 ): Promise<{ processado: boolean; motivo?: string }> {
+  // Para pagamentos MP, resolve o token do tenant via gestor_pagamentos
+  let mpToken: string | undefined
+  if (isMpPaymentId(txid)) {
+    const { data: pagMP } = await adminClient.from('gestor_pagamentos')
+      .select('gestor_id, gestores(tenant_id)')
+      .eq('txid', txid)
+      .maybeSingle()
+    const tenantId = (pagMP?.gestores as any)?.tenant_id ?? null
+    if (tenantId) mpToken = await getMpAccessTokenTenant(tenantId, adminClient)
+  }
+
   const { pago } = isMpPaymentId(txid)
-    ? await consultarPagamentoMP(txid)
+    ? await consultarPagamentoMP(txid, mpToken)
     : await consultarPagamento(txid)
   // Lança para que o webhook_event fique como 'erro' e seja reprocessado pelo cron.
   // O cron verificar-pagamentos também tem sua própria varredura, mas manter

@@ -4,12 +4,30 @@
  * A Efi continua sendo usada para boletos e cartão.
  */
 
+import type { createServiceRoleClient } from '@/lib/supabase-server'
+
 const MP_BASE = 'https://api.mercadopago.com'
 
-function getAccessToken(): string {
-  const token = process.env.MP_ACCESS_TOKEN
+function getAccessToken(override?: string): string {
+  const token = override || process.env.MP_ACCESS_TOKEN
   if (!token) throw new Error('MP_ACCESS_TOKEN não configurado')
   return token
+}
+
+/** Lê o MP_ACCESS_TOKEN do tenant (configuracoes). Fallback: variável de ambiente global. */
+export async function getMpAccessTokenTenant(
+  tenantId: string | null | undefined,
+  adminClient: ReturnType<typeof createServiceRoleClient>
+): Promise<string | undefined> {
+  if (!tenantId) return undefined
+  const { data } = await adminClient.from('configuracoes')
+    .select('valor')
+    .eq('tenant_id', tenantId)
+    .eq('chave', 'mp_access_token')
+    .maybeSingle()
+  const val = data?.valor
+  if (val && typeof val === 'string' && val.trim()) return val.trim()
+  return undefined
 }
 
 export function isMpPaymentId(txid: string): boolean {
@@ -24,8 +42,9 @@ export async function criarCobrancaPixMP(params: {
   nomeDevedor: string
   emailDevedor: string
   vencimentoDias?: number
+  accessToken?: string
 }): Promise<{ paymentId: string; pixCopiaECola: string; qrcodeBase64: string }> {
-  const { valor, descricao, nomeDevedor, emailDevedor, vencimentoDias = 3 } = params
+  const { valor, descricao, nomeDevedor, emailDevedor, vencimentoDias = 3, accessToken } = params
 
   const dataExpiracao = new Date(Date.now() + vencimentoDias * 24 * 60 * 60 * 1000)
   // MP exige fuso horário explícito: -03:00 (Brasília)
@@ -34,7 +53,7 @@ export async function criarCobrancaPixMP(params: {
   const res = await fetch(`${MP_BASE}/v1/payments`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${getAccessToken()}`,
+      Authorization: `Bearer ${getAccessToken(accessToken)}`,
       'Content-Type': 'application/json',
       'X-Idempotency-Key': crypto.randomUUID(),
     },
@@ -68,9 +87,9 @@ export async function criarCobrancaPixMP(params: {
   }
 }
 
-export async function consultarPagamentoMP(paymentId: string): Promise<{ status: string; pago: boolean }> {
+export async function consultarPagamentoMP(paymentId: string, accessToken?: string): Promise<{ status: string; pago: boolean }> {
   const res = await fetch(`${MP_BASE}/v1/payments/${paymentId}`, {
-    headers: { Authorization: `Bearer ${getAccessToken()}` },
+    headers: { Authorization: `Bearer ${getAccessToken(accessToken)}` },
   })
   if (!res.ok) {
     const body = await res.text()
