@@ -163,6 +163,11 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  let freeMaxModulos = 0
  try { freeMaxModulos = parseInt(JSON.parse(String(limiteRow?.valor ?? '0'))) || 0 } catch { freeMaxModulos = 0 }
 
+ const { data: limiteIndicRow } = await adminClient.from('configuracoes')
+ .select('valor').eq('chave', 'pros_gratuito_limite').maybeSingle()
+ let limiteIndicacoes = 20
+ try { limiteIndicacoes = parseInt(JSON.parse(String(limiteIndicRow?.valor ?? '20'))) || 20 } catch { limiteIndicacoes = 20 }
+
  const { data: trilhaRaw } = await adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id })
  const trilhaBase: TrilhaItem[] = (trilhaRaw ?? []) as TrilhaItem[]
 
@@ -522,6 +527,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  totalIndicados={totalIndicadosReal ?? 0}
  ultimosIndicados={ultimosIndicados}
  bloqueado={!isAdminPreview && !modulo1Concluido}
+ limite={limiteIndicacoes}
  />
  )}
 

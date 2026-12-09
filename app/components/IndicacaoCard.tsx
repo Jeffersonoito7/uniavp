@@ -1,8 +1,6 @@
 'use client'
 import { useState } from 'react'
 
-const LIMITE = 20
-
 function tempoRelativo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime()
   const min = Math.floor(diff / 60000)
@@ -20,15 +18,17 @@ export default function IndicacaoCard({
   totalIndicados,
   ultimosIndicados = [],
   bloqueado = false,
+  limite = 20,
 }: {
   link: string
   totalIndicados: number
   ultimosIndicados?: { nome: string; criado_em: string }[]
   bloqueado?: boolean
+  limite?: number
 }) {
   const [copiado, setCopiado] = useState(false)
-  const limiteBatido = totalIndicados >= LIMITE
-  const pct = Math.min(100, Math.round((totalIndicados / LIMITE) * 100))
+  const limiteBatido = totalIndicados >= limite
+  const pct = Math.min(100, Math.round((totalIndicados / limite) * 100))
 
   function copiar() {
     navigator.clipboard.writeText(link)
@@ -116,7 +116,7 @@ export default function IndicacaoCard({
           minWidth: 72,
         }}>
           <p style={{ fontSize: 20, fontWeight: 900, color: limiteBatido ? '#818cf8' : '#22c55e', margin: 0, lineHeight: 1 }}>
-            {totalIndicados}<span style={{ fontSize: 13, fontWeight: 600, color: 'var(--avp-text-dim)' }}>/{LIMITE}</span>
+            {totalIndicados}<span style={{ fontSize: 13, fontWeight: 600, color: 'var(--avp-text-dim)' }}>/{limite}</span>
           </p>
           <p style={{ fontSize: 10, color: 'var(--avp-text-dim)', margin: '2px 0 0', fontWeight: 600, textTransform: 'uppercase' }}>
             indicados
@@ -159,7 +159,7 @@ export default function IndicacaoCard({
           <span style={{ fontSize: 18, flexShrink: 0, color: '#f87171' }}>!</span>
           <div>
             <p style={{ fontWeight: 800, fontSize: 13, color: '#f87171', margin: 0 }}>
-              Apenas {LIMITE - totalIndicados} {LIMITE - totalIndicados === 1 ? 'vaga restante' : 'vagas restantes'}!
+              Apenas {limite - totalIndicados} {limite - totalIndicados === 1 ? 'vaga restante' : 'vagas restantes'}!
             </p>
             <p style={{ fontSize: 12, color: 'var(--avp-text-dim)', margin: '2px 0 0', lineHeight: 1.4 }}>
               Ao atingir 20, suas próximas indicações serão bloqueadas. Faça upgrade para indicar sem limites.
@@ -182,7 +182,7 @@ export default function IndicacaoCard({
         <p style={{ fontSize: 11, color: pct >= 75 && !limiteBatido ? '#f87171' : 'var(--avp-text-dim)', marginTop: 4, fontWeight: pct >= 75 ? 700 : 400 }}>
           {limiteBatido
             ? 'Limite atingido. Torne-se Plano PRO para indicar mais.'
-            : `${LIMITE - totalIndicados} vagas restantes no plano gratuito`}
+            : `${limite - totalIndicados} vagas restantes no plano gratuito`}
         </p>
       </div>
 

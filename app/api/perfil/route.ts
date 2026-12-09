@@ -62,11 +62,17 @@ export async function PUT(req: NextRequest) {
       indicadorId = indNovo.id
     }
 
-    // Verifica limite de 20 indicações para free
+    // Verifica limite de indicações configurado pelo tenant (padrão 20)
+    let limiteIndicacoes = 20
+    if (aluno.tenant_id) {
+      const { data: cfgLimite } = await adminClient.from('configuracoes')
+        .select('valor').eq('chave', 'pros_gratuito_limite').eq('tenant_id', aluno.tenant_id).maybeSingle()
+      try { limiteIndicacoes = parseInt(JSON.parse(String(cfgLimite?.valor ?? '20'))) || 20 } catch { /* usa 20 */ }
+    }
     const { count: jaIndicou } = await adminClient.from('alunos')
       .select('id', { count: 'exact', head: true })
       .eq('indicador_id', indicadorId)
-    if ((jaIndicou ?? 0) >= 20) {
+    if ((jaIndicou ?? 0) >= limiteIndicacoes) {
       return NextResponse.json({ error: 'Este membro já atingiu o limite de indicações.' }, { status: 400 })
     }
 
