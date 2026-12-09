@@ -6,6 +6,9 @@ export type AdminContext = {
   isSuperAdmin: boolean
 }
 
+const ctxCache = new Map<string, { ctx: AdminContext | null; ts: number }>()
+const CTX_TTL = 60_000 // 60 segundos
+
 // Retorna contexto do admin autenticado com tenant_id.
 // Reconhece tanto admins (com tenant) quanto super_admins (sem tenant, acesso global),
 // alinhando a autorização das rotas de API com a das páginas do painel admin,
@@ -14,6 +17,9 @@ export async function getAdminContext(
   userId: string,
   adminClient: ReturnType<typeof createServiceRoleClient>
 ): Promise<AdminContext | null> {
+  const cached = ctxCache.get(userId)
+  if (cached && Date.now() - cached.ts < CTX_TTL) return cached.ctx
+
   const [{ data: adminRecord }, { data: superRecord }] = await Promise.all([
     adminClient.from('admins')
       .select('id, tenant_id')
@@ -35,13 +41,22 @@ export async function getAdminContext(
         .select('ativo').eq('id', tenantId).maybeSingle()
       if (cliente && cliente.ativo === false) return null
     }
-    return { adminId: adminRecord.id, tenantId, isSuperAdmin: !!superRecord }
+    const ctx = { adminId: adminRecord.id, tenantId, isSuperAdmin: !!superRecord }
+    ctxCache.set(userId, { ctx, ts: Date.now() })
+    return ctx
   }
   // Super admin sem registro em `admins`: acesso global, sem filtro de tenant.
   if (superRecord) {
-    return { adminId: superRecord.id, tenantId: null, isSuperAdmin: true }
+    const ctx = { adminId: superRecord.id, tenantId: null, isSuperAdmin: true }
+    ctxCache.set(userId, { ctx, ts: Date.now() })
+    return ctx
   }
+  ctxCache.set(userId, { ctx: null, ts: Date.now() })
   return null
+}
+
+export function invalidateAdminContext(userId: string) {
+  ctxCache.delete(userId)
 }
 
 // Aplica filtro de tenant numa query se tenantId existir
