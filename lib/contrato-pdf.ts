@@ -1,7 +1,7 @@
 import { PDFDocument, rgb, StandardFonts, PDFFont, PDFPage } from 'pdf-lib'
 import QRCode from 'qrcode'
 
-export type DadosContratoAVP = {
+export type DadosContrato = {
   // Contratado (consultor)
   nome: string
   cpf: string | null
@@ -98,10 +98,10 @@ class PageWriter {
   cinzaE: ReturnType<typeof rgb>
   cinzaL: ReturnType<typeof rgb>
   branco: ReturnType<typeof rgb>
-  dados: DadosContratoAVP
+  dados: DadosContrato
   pageNum: number
 
-  constructor(doc: PDFDocument, bold: PDFFont, regular: PDFFont, oblique: PDFFont, dados: DadosContratoAVP) {
+  constructor(doc: PDFDocument, bold: PDFFont, regular: PDFFont, oblique: PDFFont, dados: DadosContrato) {
     this.doc = doc; this.bold = bold; this.regular = regular; this.oblique = oblique; this.dados = dados
     this.width = 595.28; this.height = 841.89; this.M = 48
     this.verde = rgb(0.008, 0.631, 0.325)
@@ -237,7 +237,7 @@ function renderizarClausulasCustom(pw: PageWriter, texto: string) {
   }
 }
 
-export async function gerarPDFContrato(dados: DadosContratoAVP): Promise<Uint8Array> {
+export async function gerarPDFContrato(dados: DadosContrato): Promise<Uint8Array> {
   const doc = await PDFDocument.create()
   const bold = await doc.embedFont(StandardFonts.HelveticaBold)
   const regular = await doc.embedFont(StandardFonts.Helvetica)
@@ -596,7 +596,7 @@ export async function gerarPDFContrato(dados: DadosContratoAVP): Promise<Uint8Ar
     certPage.drawText(safe(`Contratante: ${dados.contratanteNome} · CNPJ: ${dados.contratanteCnpj}`), { x: 20, y: 18, size: 6.5, font: regular, color: cinzaE })
   }
 
-  doc.setTitle(`Contrato AVP — ${dados.numero_registro} — ${dados.nome}`)
+  doc.setTitle(`Contrato — ${dados.numero_registro} — ${dados.nome}`)
   doc.setAuthor(dados.contratanteNome)
   doc.setSubject('Contrato de Licenciamento de Representação e Prestação de Serviços')
   doc.setCreationDate(new Date(dados.assinado_em))

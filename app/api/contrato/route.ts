@@ -2,7 +2,7 @@ import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarWhatsApp, getInstanciaTenant } from '@/lib/whatsapp'
-import { gerarPDFContrato, DadosContratoAVP } from '@/lib/contrato-pdf'
+import { gerarPDFContrato, DadosContrato } from '@/lib/contrato-pdf'
 import { getSiteConfig } from '@/lib/site-config'
 import { getTenantId } from '@/lib/tenant'
 import { rateLimit, LIMITS } from '@/lib/rate-limit'
@@ -39,7 +39,7 @@ async function enviarPDFWhatsApp(numero: string, pdfBytes: Uint8Array, nomeArqui
   } catch { return false }
 }
 
-async function gerarEEnviar(dados: DadosContratoAVP, registro: string, adminClient: ReturnType<typeof createServiceRoleClient>) {
+async function gerarEEnviar(dados: DadosContrato, registro: string, adminClient: ReturnType<typeof createServiceRoleClient>) {
   try {
     const pdfBytes = await gerarPDFContrato(dados)
     const pdfUrl = await salvarPDF(adminClient, pdfBytes, registro)
@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
     } catch { /* segue sem a imagem */ }
   }
 
-  const dadosGeracao: DadosContratoAVP = {
+  const dadosGeracao: DadosContrato = {
     nome: nome.trim(), cpf: cpf?.replace(/\D/g,'') || null,
     cnpjMei: sem_cnpj ? '' : cnpj_mei?.replace(/\D/g,'') || '',
     sedeMei: sem_cnpj ? 'Pendente — CNPJ sera informado apos abertura' : sede_mei || '',

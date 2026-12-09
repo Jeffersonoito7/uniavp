@@ -4,7 +4,7 @@
  */
 
 import { createServiceRoleClient } from '@/lib/supabase-server'
-import { gerarPDFContrato, DadosContratoAVP } from '@/lib/contrato-pdf'
+import { gerarPDFContrato, DadosContrato } from '@/lib/contrato-pdf'
 import { getSiteConfig } from '@/lib/site-config'
 import { captureException } from '@/lib/monitor'
 
@@ -43,7 +43,7 @@ export async function gerarPDFParaContrato(
   const regraBonificacao = (clausulasAceitas?.regra_bonificacao as string | null) ?? null
   const dadosPessoais = clausulasAceitas?.dados_pessoais as Record<string, string | null> | null
 
-  const dados: DadosContratoAVP = {
+  const dados: DadosContrato = {
     nome: contrato.nome,
     cpf: contrato.cpf ?? null,
     cnpjMei: contrato.cnpj_mei ?? '',
@@ -62,7 +62,7 @@ export async function gerarPDFParaContrato(
     logoUrl: undefined,
     contratoLogoUrl: cfgMap['contrato_logo_url'] || null,
     clausulasPersonalizadas: cfgMap['contrato_corpo'] || undefined,
-    nfDados: (clausulasAceitas?.nf as DadosContratoAVP['nfDados']) ?? undefined,
+    nfDados: (clausulasAceitas?.nf as DadosContrato['nfDados']) ?? undefined,
     assinaturaBase64,
     assinaturaContratanteUrl: cfgMap['contrato_assinatura_contratante_url'] || undefined,
     regraBonificacao,
