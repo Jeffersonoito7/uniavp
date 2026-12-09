@@ -1410,12 +1410,12 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  num: '6', titulo: 'Configurar DNS (se Cloudflare não for automático)', cor: '#06b6d4',
  steps: [
  'Se o cliente tem o domínio em outro provedor (Registro.br, GoDaddy, etc.):',
- 'O cliente acessa o painel DNS e cria 3 registros CNAME:',
+ 'O cliente acessa o painel DNS e cria registros A apontando para o servidor:',
  ],
  tabela: [
- { nome: 'adm.dominio.com.br', tipo: 'CNAME', destino: 'cname.vercel-dns.com' },
- { nome: 'free.dominio.com.br', tipo: 'CNAME', destino: 'cname.vercel-dns.com' },
- { nome: 'pro.dominio.com.br', tipo: 'CNAME', destino: 'cname.vercel-dns.com' },
+ { nome: 'adm.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
+ { nome: 'free.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
+ { nome: 'pro.dominio.com.br', tipo: 'A', destino: '46.225.235.54' },
  ],
  stepsPos: [
  'Se o domínio está no Cloudflare com token configurado no servidor → DNS já foi criado automaticamente no passo 5',

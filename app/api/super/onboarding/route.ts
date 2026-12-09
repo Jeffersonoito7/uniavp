@@ -85,13 +85,13 @@ export async function POST(req: NextRequest) {
   // Usado quando o cliente usa subdomínio da Oito7 (zona controlada).
   // Para domínio próprio do cliente, o cliente configura o CNAME manualmente (ver instruções abaixo).
   if (dominio && process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ZONE_ID) {
-    // O registro CNAME aponta o subdomínio diretamente para cname.vercel-dns.com
+    // O registro A aponta o subdomínio diretamente para o servidor Hetzner
     for (const sub of subdominios) {
       try {
         const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/dns_records`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'CNAME', name: sub, content: 'cname.vercel-dns.com', proxied: false, ttl: 1 }),
+          body: JSON.stringify({ type: 'A', name: sub, content: '46.225.235.54', proxied: false, ttl: 1 }),
         })
         const data = await res.json()
         resultados.push(data.success ? `✅ DNS Cloudflare: ${sub}` : `⚠️ DNS ${sub}: ${data.errors?.[0]?.message}`)
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
     // Instruções manuais para o cliente configurar o DNS próprio
     resultados.push('⏭️ DNS: configure no painel do domínio do cliente:')
     for (const sub of subdominios) {
-      resultados.push(`   CNAME  ${sub}  →  cname.vercel-dns.com`)
+      resultados.push(`   A  ${sub}  →  46.225.235.54`)
     }
   }
 

@@ -9,16 +9,18 @@ async function getSuperAdmin(userId: string, sb: ReturnType<typeof createService
   return !!data
 }
 
-type DnsStatus = { host: string; cname: string | null; ok: boolean; erro?: string }
+const SERVIDOR_IP = '46.225.235.54'
 
-async function verificarCname(host: string): Promise<DnsStatus> {
+type DnsStatus = { host: string; ip: string | null; ok: boolean; erro?: string }
+
+async function verificarRegistroA(host: string): Promise<DnsStatus> {
   try {
-    const registros = await dns.resolveCname(host)
-    const cname = registros[0] ?? null
-    const ok = !!(cname && (cname.includes('vercel') || cname.includes('cname.vercel-dns')))
-    return { host, cname, ok }
+    const ips = await dns.resolve4(host)
+    const ip = ips[0] ?? null
+    const ok = ips.includes(SERVIDOR_IP)
+    return { host, ip, ok }
   } catch (e: any) {
-    return { host, cname: null, ok: false, erro: e.code ?? e.message }
+    return { host, ip: null, ok: false, erro: e.code ?? e.message }
   }
 }
 
@@ -33,28 +35,19 @@ export async function GET(req: NextRequest) {
   const dominio = req.nextUrl.searchParams.get('dominio')
   if (!dominio) return NextResponse.json({ error: 'Parâmetro dominio obrigatório' }, { status: 400 })
 
-  const subdominios = [`free.${dominio}`, `pro.${dominio}`, `adm.${dominio}`]
-  const resultados = await Promise.all(subdominios.map(verificarCname))
-
-  // Verifica também o domínio raiz (pode ser A record apontando para o servidor)
-  let dominioRaiz: DnsStatus
-  try {
-    const ips = await dns.resolve4(dominio)
-    dominioRaiz = { host: dominio, cname: null, ok: ips.length > 0 }
-  } catch {
-    dominioRaiz = { host: dominio, cname: null, ok: false, erro: 'Sem registro A' }
-  }
+  const hosts = [dominio, `free.${dominio}`, `pro.${dominio}`, `adm.${dominio}`]
+  const resultados = await Promise.all(hosts.map(verificarRegistroA))
 
   const tudo_ok = resultados.every(r => r.ok)
 
   return NextResponse.json({
     dominio,
     tudo_ok,
-    subdominios: resultados,
-    raiz: dominioRaiz,
+    hosts: resultados,
     instrucoes: tudo_ok ? null : {
-      cname_destino: 'cname.vercel-dns.com',
-      subdominios_necessarios: resultados.filter(r => !r.ok).map(r => r.host),
+      tipo: 'A',
+      destino: SERVIDOR_IP,
+      hosts_pendentes: resultados.filter(r => !r.ok).map(r => r.host),
     },
   })
 }

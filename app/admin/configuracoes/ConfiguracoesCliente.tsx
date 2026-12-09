@@ -515,9 +515,9 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  <div style={{ background: 'var(--avp-black)', borderRadius: 10, padding: '14px 16px', fontSize: 13 }}>
  <p style={{ fontWeight: 700, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}><Server size={13} style={{ opacity: 0.6 }} />Configure no DNS:</p>
  <div style={{ fontFamily: 'monospace', display: 'flex', flexDirection: 'column', gap: 4 }}>
- <span><span style={{ color: 'var(--avp-text-dim)' }}>Tipo:</span> <strong style={{ color: 'var(--avp-green)' }}>CNAME</strong></span>
+ <span><span style={{ color: 'var(--avp-text-dim)' }}>Tipo:</span> <strong style={{ color: 'var(--avp-green)' }}>A</strong></span>
  <span><span style={{ color: 'var(--avp-text-dim)' }}>Nome:</span> <strong>{dominio.split('.')[0]}</strong></span>
- <span><span style={{ color: 'var(--avp-text-dim)' }}>Destino:</span> <strong>cname.vercel-dns.com</strong></span>
+ <span><span style={{ color: 'var(--avp-text-dim)' }}>Destino:</span> <strong>46.225.235.54</strong></span>
  </div>
  </div>
  )}
