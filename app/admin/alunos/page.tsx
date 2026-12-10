@@ -19,12 +19,20 @@ export default async function AlunosPage({ searchParams }: { searchParams: Promi
   const tid = (adminRecord?.tenant_id ?? null) as string | null
   const tq = (q: ReturnType<typeof adminClient.from>) => tid ? (q as any).eq('tenant_id', tid) : q
 
-  const { data: alunosRaw } = await tq(
-    adminClient.from('alunos')
-      .select('id, nome, whatsapp, email, cpf, status, user_id, created_at, gestor_nome')
-      .order('nome', { ascending: true })
-      .range(0, 9999) as any
-  )
+  // Pagina de 1000 em 1000 para contornar o max_rows do PostgREST
+  const alunosRaw: any[] = []
+  const PAGE = 1000
+  for (let page = 0; ; page++) {
+    const { data } = await tq(
+      adminClient.from('alunos')
+        .select('id, nome, whatsapp, email, cpf, status, user_id, created_at, gestor_nome')
+        .order('nome', { ascending: true })
+        .range(page * PAGE, page * PAGE + PAGE - 1) as any
+    )
+    if (!data?.length) break
+    alunosRaw.push(...data)
+    if (data.length < PAGE) break
+  }
 
   // PROs por email para enriquecer a lista de alunos
   let prosQ = (adminClient.from('alunos') as any)

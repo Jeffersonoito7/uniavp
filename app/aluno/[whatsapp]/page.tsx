@@ -401,6 +401,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  aulasConcluidas={aulasConcluidas}
  totalAulas={totalAulas}
  aulaAtual={aulaAtual ?? null}
+ isPreview={isAdminPreview}
  />
 
  {/* ── STATS ── */}

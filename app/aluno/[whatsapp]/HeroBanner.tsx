@@ -20,12 +20,14 @@ type Props = {
   aulasConcluidas: number
   totalAulas: number
   aulaAtual: AulaAtual | null
+  isPreview?: boolean
 }
 
 export default function HeroBanner({
   whatsapp, nomeAluno, siteNome, corPrimaria, corSecundaria,
-  progressoGeral, aulasConcluidas, totalAulas, aulaAtual,
+  progressoGeral, aulasConcluidas, totalAulas, aulaAtual, isPreview,
 }: Props) {
+  const pv = isPreview ? '?preview=1' : ''
   const firstName = nomeAluno.split(' ')[0]
   // Cor com transparência para background e glow
   const hex = corPrimaria.replace('#', '')
@@ -80,7 +82,7 @@ export default function HeroBanner({
         {/* Card thumbnail da próxima aula */}
         {aulaAtual && thumb && (
           <Link
-            href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}`}
+            href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}${pv}`}
             style={{ textDecoration: 'none', flexShrink: 0 }}
           >
             <div style={{ position: 'relative', width: 'clamp(100px, 30vw, 160px)', height: 'clamp(56px, 17vw, 90px)', borderRadius: 12, overflow: 'hidden', border: `1px solid ${rgba(0.4)}`, boxShadow: `0 4px 20px ${rgba(0.3)}` }}>
@@ -125,7 +127,7 @@ export default function HeroBanner({
               </p>
             </div>
             <Link
-              href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}`}
+              href={`/aluno/${whatsapp}/aula/${aulaAtual.aula_id}${pv}`}
               className="btn"
               style={{
                 textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap',

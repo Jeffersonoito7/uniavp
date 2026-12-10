@@ -22,13 +22,21 @@ export default async function SemAcessoPage() {
   const tq = (q: any) => tid ? q.eq('tenant_id', tid) : q
 
   // Busca todos os alunos
-  const { data: todosAlunos } = await tq(
-    adminClient.from('alunos')
-      .select('id, nome, whatsapp, email, created_at, gestor_nome, gestor_whatsapp, status')
-      .order('created_at', { ascending: false })
-      .range(0, 9999)
-  )
-  const todos = todosAlunos ?? []
+  // Pagina de 1000 em 1000 para contornar o max_rows do PostgREST
+  const todosAlunos: any[] = []
+  const SA_PAGE = 1000
+  for (let page = 0; ; page++) {
+    const { data } = await tq(
+      adminClient.from('alunos')
+        .select('id, nome, whatsapp, email, created_at, gestor_nome, gestor_whatsapp, status')
+        .order('created_at', { ascending: false })
+        .range(page * SA_PAGE, page * SA_PAGE + SA_PAGE - 1)
+    )
+    if (!data?.length) break
+    todosAlunos.push(...(data as any[]))
+    if (data.length < SA_PAGE) break
+  }
+  const todos = todosAlunos
   const idsAlunos = todos.map((a: any) => a.id as string)
 
   if (idsAlunos.length === 0) {
