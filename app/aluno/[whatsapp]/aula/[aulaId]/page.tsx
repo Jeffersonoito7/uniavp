@@ -9,17 +9,21 @@ import ReacaoAula from './ReacaoAula'
 import AvaliacaoAula from './AvaliacaoAula'
 import AulaInterativa from './AulaInterativa'
 
-export default async function AulaPage({ params }: { params: { whatsapp: string; aulaId: string } }) {
+export default async function AulaPage({ params, searchParams }: { params: { whatsapp: string; aulaId: string }; searchParams?: { preview?: string } }) {
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
  if (!user) redirect('/entrar?p=free')
 
- const adminClient = createServiceRoleClient()
- const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp, especialista, plano').eq('user_id', user.id).maybeSingle()
+ const { resolveAlunoPreview } = await import('@/lib/aluno-preview')
+ const isPreview = searchParams?.preview === '1'
+ const { aluno, isAdminPreview } = await resolveAlunoPreview<{ id: string; nome: string; whatsapp: string; especialista: boolean | null; plano: string | null }>({
+   user, whatsapp: params.whatsapp, isPreview,
+   select: 'id, nome, whatsapp, especialista, plano',
+ })
  if (!aluno) redirect('/entrar?p=free')
- if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}`)
+ if (!isAdminPreview && aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}`)
 
+ const adminClient = createServiceRoleClient()
  const { data: aula } = await adminClient.from('aulas')
  .select('*, modulo:modulos(titulo)').eq('id', params.aulaId).maybeSingle()
  if (!aula || !aula.publicado) redirect(`/aluno/${params.whatsapp}`)

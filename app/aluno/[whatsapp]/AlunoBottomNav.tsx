@@ -8,11 +8,13 @@ type Props = {
   whatsapp: string
   corPrimaria: string
   ehPro?: boolean
+  isPreview?: boolean
 }
 
-export default function AlunoBottomNav({ whatsapp, corPrimaria, ehPro }: Props) {
+export default function AlunoBottomNav({ whatsapp, corPrimaria, ehPro, isPreview }: Props) {
   const pathname = usePathname()
   const base = `/aluno/${whatsapp}`
+  const pv = isPreview ? '?preview=1' : ''
 
   const hex = corPrimaria.replace('#', '')
   const r = parseInt(hex.slice(0, 2), 16)
@@ -21,10 +23,10 @@ export default function AlunoBottomNav({ whatsapp, corPrimaria, ehPro }: Props) 
   const rgba = (a: number) => `rgba(${r},${g},${b},${a})`
 
   const tabs = [
-    { href: base, label: 'Início', Icon: Home },
-    { href: `${base}#modulos`, label: 'Cursos', Icon: BookOpen },
+    { href: `${base}${pv}`, label: 'Início', Icon: Home },
+    { href: `${base}${pv}#modulos`, label: 'Cursos', Icon: BookOpen },
     { href: '/upgrade', label: ehPro ? 'PRO' : 'Seja PRO', Icon: Star },
-    { href: `${base}/perfil`, label: 'Perfil', Icon: UserCircle },
+    { href: `${base}/perfil${pv}`, label: 'Perfil', Icon: UserCircle },
   ]
 
   const css = `

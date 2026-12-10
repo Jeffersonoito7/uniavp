@@ -6,22 +6,24 @@ import { getSiteConfig } from '@/lib/site-config'
 import { getTenantId } from '@/lib/tenant'
 import CarteiraDisplay from './CarteiraDisplay'
 
-export default async function CarteiraPage({ params }: { params: { whatsapp: string } }) {
+export default async function CarteiraPage({ params, searchParams }: { params: { whatsapp: string }; searchParams?: { preview?: string } }) {
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
  if (!user) redirect('/entrar?p=free')
 
- const adminClient = createServiceRoleClient()
- const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp, cpf, status, numero_registro, foto_perfil, data_formacao')
- .eq('user_id', user.id)
- .maybeSingle()
+ const { resolveAlunoPreview } = await import('@/lib/aluno-preview')
+ const isPreview = searchParams?.preview === '1'
+ const { aluno, isAdminPreview } = await resolveAlunoPreview<{ id: string; nome: string; whatsapp: string; cpf?: string | null; status: string; numero_registro?: number | null; foto_perfil?: string | null; data_formacao?: string | null }>({
+   user, whatsapp: params.whatsapp, isPreview,
+   select: 'id, nome, whatsapp, cpf, status, numero_registro, foto_perfil, data_formacao',
+ })
 
  if (!aluno) redirect('/entrar?p=free')
- if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/carteira`)
+ if (!isAdminPreview && aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/carteira`)
  if (!aluno.cpf) redirect(`/aluno/${aluno.whatsapp}/perfil?aviso=cpf`)
 
  // Carga horária total dos cursos publicados
+ const adminClient = createServiceRoleClient()
  const { data: aulas } = await adminClient.from('aulas')
  .select('duracao_minutos').eq('publicado', true)
  const totalMin = (aulas ?? []).reduce((s: number, a: { duracao_minutos: number | null }) => s + (a.duracao_minutos ?? 0), 0)

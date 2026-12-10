@@ -10,11 +10,13 @@ type Props = {
   logoUrl?: string | null
   corPrimaria: string
   mostrarCarteira: boolean
+  isPreview?: boolean
 }
 
-export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria, mostrarCarteira }: Props) {
+export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria, mostrarCarteira, isPreview }: Props) {
   const pathname = usePathname()
   const base = `/aluno/${whatsapp}`
+  const pv = isPreview ? '?preview=1' : ''
 
   const hex = corPrimaria.replace('#', '')
   const r = parseInt(hex.slice(0, 2), 16)
@@ -23,13 +25,13 @@ export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria,
   const rgba = (a: number) => `rgba(${r},${g},${b},${a})`
 
   const links = [
-    { href: base, label: 'Início', Icon: Home },
-    { href: `${base}#modulos`, label: 'Meus Cursos', Icon: BookOpen },
-    { href: `${base}/ranking`, label: 'Ranking', Icon: Trophy },
-    { href: `${base}/forum`, label: 'Fórum', Icon: MessageSquare },
-    { href: `${base}/loja`, label: 'Loja', Icon: ShoppingBag },
-    ...(mostrarCarteira ? [{ href: `${base}/carteira`, label: 'Carteira', Icon: CreditCard }] : []),
-    { href: `${base}/perfil`, label: 'Perfil', Icon: UserCircle },
+    { href: `${base}${pv}`, label: 'Início', Icon: Home },
+    { href: `${base}${pv}#modulos`, label: 'Meus Cursos', Icon: BookOpen },
+    { href: `${base}/ranking${pv}`, label: 'Ranking', Icon: Trophy },
+    { href: `${base}/forum${pv}`, label: 'Fórum', Icon: MessageSquare },
+    { href: `${base}/loja${pv}`, label: 'Loja', Icon: ShoppingBag },
+    ...(mostrarCarteira ? [{ href: `${base}/carteira${pv}`, label: 'Carteira', Icon: CreditCard }] : []),
+    { href: `${base}/perfil${pv}`, label: 'Perfil', Icon: UserCircle },
   ]
 
   const sidebarStyle = `

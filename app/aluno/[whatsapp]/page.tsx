@@ -384,6 +384,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
      logoUrl={siteConfig.logoUrl ?? null}
      corPrimaria={siteConfig.corPrimaria}
      mostrarCarteira={mostrarCarteira}
+     isPreview={isAdminPreview}
    />
 
    {/* Conteudo principal */}
@@ -656,6 +657,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
    whatsapp={params.whatsapp}
    corPrimaria={siteConfig.corPrimaria}
    ehPro={ehPrAtivo}
+   isPreview={isAdminPreview}
  />
 
  <RankingWidget meuId={aluno.id} />

@@ -4,16 +4,20 @@ import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import Link from 'next/link'
 import LojaCliente from './LojaCliente'
 
-export default async function LojaPage({ params }: { params: { whatsapp: string } }) {
+export default async function LojaPage({ params, searchParams }: { params: { whatsapp: string }; searchParams?: { preview?: string } }) {
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
  if (!user) redirect('/entrar?p=free')
 
- const adminClient = createServiceRoleClient()
- const { data: aluno } = await adminClient.from('alunos').select('id, nome, whatsapp').eq('user_id', user.id).maybeSingle()
+ const { resolveAlunoPreview } = await import('@/lib/aluno-preview')
+ const isPreview = searchParams?.preview === '1'
+ const { aluno, isAdminPreview } = await resolveAlunoPreview<{ id: string; nome: string; whatsapp: string }>({
+   user, whatsapp: params.whatsapp, isPreview, select: 'id, nome, whatsapp',
+ })
  if (!aluno) redirect('/entrar?p=free')
- if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/loja`)
+ if (!isAdminPreview && aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/loja`)
 
+ const adminClient = createServiceRoleClient()
  const { data: pontosRows } = await adminClient.from('aluno_pontos').select('quantidade').eq('aluno_id', aluno.id)
  const saldo = (pontosRows ?? []).reduce((s: number, r: { quantidade: number }) => s + r.quantidade, 0)
 

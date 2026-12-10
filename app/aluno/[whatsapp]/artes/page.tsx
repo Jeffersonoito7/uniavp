@@ -7,18 +7,22 @@ import Link from 'next/link'
 import ArtesCliente from './ArtesCliente'
 import EventosWidget from '@/app/components/EventosWidget'
 
-export default async function ArtesPage({ params }: { params: { whatsapp: string } }) {
+export default async function ArtesPage({ params, searchParams }: { params: { whatsapp: string }; searchParams?: { preview?: string } }) {
  const supabase = await createClient()
  const { data: { user } } = await supabase.auth.getUser()
  if (!user) redirect('/entrar?p=free')
 
  const host = (await headers()).get('host') ?? ''
- const [adminClient, siteConfig] = [createServiceRoleClient(), await getSiteConfig(host)]
- const { data: aluno } = await adminClient.from('alunos')
- .select('id, nome, whatsapp').eq('user_id', user.id).maybeSingle()
+ const { resolveAlunoPreview } = await import('@/lib/aluno-preview')
+ const isPreview = searchParams?.preview === '1'
+ const [siteConfig, { aluno, isAdminPreview }] = await Promise.all([
+   getSiteConfig(host),
+   resolveAlunoPreview<{ id: string; nome: string; whatsapp: string }>({ user, whatsapp: params.whatsapp, isPreview, select: 'id, nome, whatsapp' }),
+ ])
  if (!aluno) redirect('/entrar?p=free')
- if (aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/artes`)
+ if (!isAdminPreview && aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/artes`)
 
+ const adminClient = createServiceRoleClient()
  const { data: templates } = await adminClient.from('artes_templates')
  .select('*').eq('ativo', true).neq('arte_url', '').order('created_at')
 
