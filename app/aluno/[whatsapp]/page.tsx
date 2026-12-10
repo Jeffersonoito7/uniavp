@@ -178,7 +178,10 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  const { data: niveisRow } = await (tq(adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao')) as any).maybeSingle()
  let niveisGraduacao: string[] = []
- try { niveisGraduacao = JSON.parse(niveisRow?.valor ?? '[]') } catch { niveisGraduacao = [] }
+ try {
+   const v = niveisRow?.valor
+   niveisGraduacao = Array.isArray(v) ? v : JSON.parse(typeof v === 'string' ? v : '[]')
+ } catch { niveisGraduacao = [] }
 
  const { data: trilhaRaw } = await adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id })
  const trilhaBase: TrilhaItem[] = (trilhaRaw ?? []) as TrilhaItem[]
