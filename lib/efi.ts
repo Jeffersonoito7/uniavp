@@ -383,7 +383,7 @@ export async function registrarWebhook(webhookUrl: string): Promise<void> {
   const { status, data } = await httpsRequest(`${BASE}/v2/webhook/${chave}?x-skip-mtls-checking=true`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ webhookUrl, 'x-skip-mtls-checking': true }),
+    body: JSON.stringify({ webhookUrl }),
   })
   if (status !== 200 && status !== 204) throw new Error(JSON.stringify(data))
 }
