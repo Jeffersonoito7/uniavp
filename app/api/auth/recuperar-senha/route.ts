@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarEmailRecuperacaoSenha } from '@/lib/email'
 import { rateLimit, LIMITS } from '@/lib/rate-limit'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
   if (tenantId) {
     const { data: cfg } = await adminClient.from('configuracoes')
       .select('valor').eq('chave', 'site_nome').eq('tenant_id', tenantId).maybeSingle()
-    try { siteNome = JSON.parse(String(cfg?.valor ?? '')) || siteNome } catch { /* */ }
+    siteNome = parseJsonbValue<string>(cfg?.valor, '') || siteNome
   }
 
   const enviadoEmail = await enviarEmailRecuperacaoSenha({ email, link, siteNome })

@@ -3,6 +3,7 @@ import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { criarLinkCartaoAnual } from '@/lib/efi'
 import { criarCobrancaPixMP, getMpAccessTokenTenant } from '@/lib/mercadopago'
 import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indicados'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
 import { captureException } from '@/lib/monitor'
 import { vencimentoMeses } from '@/lib/date-utils'
@@ -84,7 +85,7 @@ export async function GET() {
   const { data: siteNomeCfg } = await adminClient.from('configuracoes')
     .select('valor').eq('chave', 'site_nome').maybeSingle()
   let nomeSite = 'Universidade'
-  try { nomeSite = JSON.parse(String(siteNomeCfg?.valor ?? '')) || nomeSite } catch { /* */ }
+  nomeSite = parseJsonbValue<string>(siteNomeCfg?.valor, '') || nomeSite
 
   return NextResponse.json({ jaEhPro: false, valorPlano, valorAnual, ultimoPagamento: ultimoPag, whatsapp: aluno.whatsapp, nomeSite })
 }

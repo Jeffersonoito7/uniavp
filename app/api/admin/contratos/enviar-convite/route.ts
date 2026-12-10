@@ -3,6 +3,7 @@ import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { getAdminContext } from '@/lib/admin-context'
 import { enviarWhatsApp, getInstanciaTenant } from '@/lib/whatsapp'
 import { getAppUrl } from '@/lib/get-app-url'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
   const { data: nomeCfg } = await adminClient.from('configuracoes')
     .select('valor').eq('chave', 'site_nome').eq('tenant_id', ctx.tenantId ?? '').maybeSingle()
   let nomePlataforma = 'Plataforma'
-  try { nomePlataforma = JSON.parse(String(nomeCfg?.valor ?? '')) || nomePlataforma } catch { /**/ }
+  nomePlataforma = parseJsonbValue<string>(nomeCfg?.valor, '') || nomePlataforma
 
   const instancia = await getInstanciaTenant(ctx.tenantId, adminClient)
   let enviados = 0

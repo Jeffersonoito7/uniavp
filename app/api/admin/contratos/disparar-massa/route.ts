@@ -3,6 +3,7 @@ import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { getAdminContext } from '@/lib/admin-context'
 import { renderizarTemplate, gerarNumeroContrato, gerarTokenAssinante } from '@/lib/contrato-digital'
 import { enfileirarWhatsApp, getInstanciaTenant } from '@/lib/whatsapp'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { getAppUrl } from '@/lib/get-app-url'
 import { enviarEmailContrato } from '@/lib/email'
 
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
   if (ctx.tenantId) {
     const { data: cfg } = await adminClient.from('configuracoes')
       .select('valor').eq('chave', 'site_nome').eq('tenant_id', ctx.tenantId).maybeSingle()
-    try { siteNome = JSON.parse(String(cfg?.valor ?? '')) || siteNome } catch { /* */ }
+    siteNome = parseJsonbValue<string>(cfg?.valor, '') || siteNome
   }
 
   const erros: string[] = []

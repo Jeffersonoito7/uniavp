@@ -1,4 +1,5 @@
 import { traduzirErro } from '@/lib/erros'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { getAdminContext } from '@/lib/admin-context'
@@ -81,7 +82,7 @@ export async function POST(req: NextRequest) {
     if (ctx.tenantId) {
       const { data: cfg } = await adminClient.from('configuracoes')
         .select('valor').eq('chave', 'site_nome').eq('tenant_id', ctx.tenantId).maybeSingle()
-      try { nomePlataforma = JSON.parse(String(cfg?.valor ?? '')) || nomePlataforma } catch { /**/ }
+      nomePlataforma = parseJsonbValue<string>(cfg?.valor, '') || nomePlataforma
     }
     const instancia = await getInstanciaTenant(ctx.tenantId, adminClient)
     enviarWhatsApp(gestor.whatsapp,

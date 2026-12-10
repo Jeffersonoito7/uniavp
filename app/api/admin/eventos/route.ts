@@ -1,4 +1,5 @@
 import { traduzirErro } from '@/lib/erros'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarWhatsApp, getInstanciaTenant } from '@/lib/whatsapp'
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     let configQ = adminClient.from('configuracoes').select('valor').eq('chave', 'site_nome')
     if (ctx.tenantId) configQ = configQ.eq('tenant_id', ctx.tenantId)
     const { data: configNome } = await configQ.maybeSingle()
-    const nomeEvento = configNome?.valor ? JSON.parse(String(configNome.valor)) : 'Novo Evento'
+    const nomeEvento = parseJsonbValue<string>(configNome?.valor, '') || 'Novo Evento'
     const msg = `🗓️ *${nomeEvento} — Novo Evento!*\n\n*${titulo}*\n📍 ${cidade || 'A definir'}\n📅 ${dataFormatada}${descricao ? `\n\n${descricao}` : ''}`
 
     const instancia = await getInstanciaTenant(ctx.tenantId, adminClient)
