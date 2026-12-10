@@ -40,15 +40,21 @@ export default async function CRMPage() {
 
  const alunoIds = (alunos ?? []).map((a: any) => a.id)
 
- // Progresso e pontos apenas para a tabela detalhada (primeiros 1000 alunos)
- const [{ data: progressoRows }, { data: pontosRows }] = await Promise.all([
- alunoIds.length > 0
-   ? adminClient.from('progresso').select('aluno_id, aula_id').eq('aprovado', true).in('aluno_id', alunoIds)
-   : Promise.resolve({ data: [] }),
- alunoIds.length > 0
-   ? adminClient.from('aluno_pontos').select('aluno_id, quantidade').in('aluno_id', alunoIds)
-   : Promise.resolve({ data: [] }),
- ])
+ // Progresso e pontos em chunks de 100 para evitar overflow de URL no .in()
+ const CHUNK = 100
+ const progressoAll: any[] = []
+ const pontosAll: any[] = []
+ for (let i = 0; i < alunoIds.length; i += CHUNK) {
+   const slice = alunoIds.slice(i, i + CHUNK)
+   const [{ data: prog }, { data: pts }] = await Promise.all([
+     adminClient.from('progresso').select('aluno_id, aula_id').eq('aprovado', true).in('aluno_id', slice),
+     adminClient.from('aluno_pontos').select('aluno_id, quantidade').in('aluno_id', slice),
+   ])
+   if (prog) progressoAll.push(...prog)
+   if (pts) pontosAll.push(...pts)
+ }
+ const progressoRows = progressoAll
+ const pontosRows = pontosAll
 
  const allAlunos = alunos ?? []
  const aulasFree = (aulasPublicadas ?? []).filter((a: any) => {
