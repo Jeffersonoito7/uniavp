@@ -70,10 +70,10 @@ export default async function DiagnosticoPage() {
       <div style={{ marginBottom: 32 }}>
         <a href="/admin" style={{ color: 'var(--avp-text-dim)', fontSize: 13, textDecoration: 'none' }}>Painel Admin</a>
         <span style={{ color: 'var(--avp-border)', margin: '0 8px' }}>/</span>
-        <span style={{ color: 'var(--avp-text)', fontSize: 13 }}>Diagnostico de Dados</span>
+        <span style={{ color: 'var(--avp-text)', fontSize: 13 }}>Diagnóstico de Dados</span>
       </div>
 
-      <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>Diagnostico de Dados</h1>
+      <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>Diagnóstico de Dados</h1>
       <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginBottom: 32 }}>
         Anomalias detectadas no banco. Os contadores incluem apenas registros do tenant atual.
       </p>

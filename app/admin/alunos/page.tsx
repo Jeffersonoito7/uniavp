@@ -22,7 +22,8 @@ export default async function AlunosPage({ searchParams }: { searchParams: Promi
   const { data: alunosRaw } = await tq(
     adminClient.from('alunos')
       .select('id, nome, whatsapp, email, cpf, status, user_id, created_at, gestor_nome')
-      .order('nome', { ascending: true }) as any
+      .order('nome', { ascending: true })
+      .range(0, 9999) as any
   )
 
   // PROs por email para enriquecer a lista de alunos

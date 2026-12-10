@@ -4,6 +4,7 @@ import type { ModuloComAulas, TrilhaItem } from './types'
 type Props = {
  moduloAtivo: ModuloComAulas
  whatsapp: string
+ isPreview?: boolean
 }
 
 function getStatusRecertificacao(item: TrilhaItem): boolean {
@@ -15,7 +16,8 @@ function getStatusRecertificacao(item: TrilhaItem): boolean {
  return new Date()> expira
 }
 
-export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
+export default function AulasDoModulo({ moduloAtivo, whatsapp, isPreview }: Props) {
+ const pv = isPreview ? '?preview=1' : ''
  const concluidas = moduloAtivo.aulas.filter(a => a.status === 'concluida').length
 
  return (
@@ -108,7 +110,7 @@ export default function AulasDoModulo({ moduloAtivo, whatsapp }: Props) {
  Desbloquear: Ser Pro
  </a>
  ) : (isDisponivel || isConcluida) ? (
- <Link href={`/aluno/${whatsapp}/aula/${aula.aula_id}`}
+ <Link href={`/aluno/${whatsapp}/aula/${aula.aula_id}${pv}`}
  className="btn btn-full"
  style={{ background: isConcluida && !recertNeeded ? 'var(--avp-border)' : 'var(--avp-pro)', color: isConcluida && !recertNeeded ? 'var(--avp-text-dim)' : '#fff', textDecoration: 'none' }}>
  {isConcluida && !recertNeeded ? 'Rever' : ' Acessar'}

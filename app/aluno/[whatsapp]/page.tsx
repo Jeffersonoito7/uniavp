@@ -646,7 +646,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  {/* ── AULAS DO MÓDULO ── */}
  {moduloAtivo && (
- <AulasDoModulo moduloAtivo={moduloAtivo} whatsapp={params.whatsapp} />
+ <AulasDoModulo moduloAtivo={moduloAtivo} whatsapp={params.whatsapp} isPreview={isAdminPreview} />
  )}
 
    </div>{/* fim conteudo principal */}

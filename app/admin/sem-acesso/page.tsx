@@ -26,6 +26,7 @@ export default async function SemAcessoPage() {
     adminClient.from('alunos')
       .select('id, nome, whatsapp, email, created_at, gestor_nome, gestor_whatsapp, status')
       .order('created_at', { ascending: false })
+      .range(0, 9999)
   )
   const todos = todosAlunos ?? []
   const idsAlunos = todos.map((a: any) => a.id as string)
@@ -97,7 +98,7 @@ export default async function SemAcessoPage() {
       {resumoGestores.length > 0 && (
         <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '18px 20px', marginBottom: 24 }}>
           <p style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--avp-text-dim)', marginBottom: 14 }}>
-            Por gestor responsavel
+            Por gestor responsável
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {resumoGestores.map(g => (

@@ -682,7 +682,7 @@ export default function GestorDashboard({
  <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 16, padding: '20px 20px 16px', marginBottom: 20 }}>
    <p style={{ fontWeight: 700, fontSize: 15, color: 'var(--avp-text)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6, flexShrink: 0 }}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-     Captacao via seu link
+     Captação via seu link
    </p>
    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
      <div style={{ background: 'var(--avp-bg)', borderRadius: 10, padding: '12px 14px' }}>
@@ -695,7 +695,7 @@ export default function GestorDashboard({
      </div>
    </div>
    <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--avp-text)', marginBottom: 8 }}>Meta Pixel ID (opcional)</p>
-   <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, marginBottom: 10 }}>Rastreia quem visita sua pagina de captacao. Configure em Gerenciador de Anuncios do Facebook.</p>
+   <p style={{ color: 'var(--avp-text-dim)', fontSize: 12, marginBottom: 10 }}>Rastreia quem visita sua página de captação. Configure em Gerenciador de Anúncios do Facebook.</p>
    <div style={{ display: 'flex', gap: 8 }}>
      <input
        type="text"

@@ -113,7 +113,7 @@ export default async function CRMPage() {
     <>
  <div style={{ marginBottom: 28, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>CRM: Visao Geral</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>CRM: Visão Geral</h1>
           <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Acompanhe o progresso e engajamento dos consultores</p>
         </div>
         <a

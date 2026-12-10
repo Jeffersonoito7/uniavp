@@ -74,7 +74,7 @@ export default function LinkParceiroCard({ alunoId, linkAtual, whatsapp, baseUrl
         </p>
         <p style={{ fontSize: 11, color: 'var(--avp-text-dim)', margin: '0 0 10px', lineHeight: 1.5 }}>
           {linkSalvo
-            ? 'Quem se cadastrar por este link vera seu link da plataforma parceira automaticamente.'
+            ? 'Quem se cadastrar por este link verá seu link da plataforma parceira automaticamente.'
             : 'Compartilhe este link para trazer novos membros. Configure o link parceiro acima para aparecer no cadastro deles.'}
         </p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' as const }}>

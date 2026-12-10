@@ -26,7 +26,7 @@ export default async function ForumPage({ params, searchParams }: { params: { wh
  return (
  <div style={{ minHeight: '100vh', background: 'var(--avp-black)', color: 'var(--avp-text)', fontFamily: 'Inter, sans-serif' }}>
  <header style={{ background: 'var(--avp-card)', borderBottom: '1px solid var(--avp-border)', padding: '0 24px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
- <Link href={`/aluno/${params.whatsapp}`} style={{ color: 'var(--avp-text-dim)', fontSize: 14, textDecoration: 'none' }}>← Início</Link>
+ <Link href={`/aluno/${params.whatsapp}${isAdminPreview ? '?preview=1' : ''}`} style={{ color: 'var(--avp-text-dim)', fontSize: 14, textDecoration: 'none' }}>← Início</Link>
  <span style={{ fontWeight: 800, fontSize: 16 }}>Fórum da Comunidade</span>
  <div />
  </header>

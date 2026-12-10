@@ -174,7 +174,7 @@ export default async function AulaPage({ params, searchParams }: { params: { wha
  <div style={{ minHeight: '100vh', background: 'var(--avp-black)', color: 'var(--avp-text)', fontFamily: 'Inter, sans-serif' }}>
  {/* Header */}
  <header style={{ background: 'var(--avp-card)', borderBottom: '1px solid var(--avp-border)', padding: '0 20px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100 }}>
- <Link href={`/aluno/${params.whatsapp}`} style={{ color: 'var(--avp-text-dim)', fontSize: 13, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}>
+ <Link href={`/aluno/${params.whatsapp}${isAdminPreview ? '?preview=1' : ''}`} style={{ color: 'var(--avp-text-dim)', fontSize: 13, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}>
  ← Módulos
  </Link>
  <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--avp-text)', maxWidth: 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{aula.titulo}</span>
@@ -292,7 +292,7 @@ export default async function AulaPage({ params, searchParams }: { params: { wha
  </div>
  )
  return isBloqueada ? <div key={a.aula_id}>{item}</div> : (
- <Link key={a.aula_id} href={`/aluno/${params.whatsapp}/aula/${a.aula_id}`} style={{ textDecoration: 'none' }}>
+ <Link key={a.aula_id} href={`/aluno/${params.whatsapp}/aula/${a.aula_id}${isAdminPreview ? '?preview=1' : ''}`} style={{ textDecoration: 'none' }}>
  {item}
  </Link>
  )
