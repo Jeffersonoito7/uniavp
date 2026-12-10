@@ -17,76 +17,64 @@ export default async function CRMPage() {
   const tid = (adminRecord?.tenant_id ?? null) as string | null
  const tq = (q: any) => tid ? q.eq('tenant_id', tid) : q
 
+ // RPC para estatísticas agregadas (evita limite de 1000 linhas do PostgREST)
  const [
+ { data: statsRaw },
  { data: alunos },
  { data: aulasPublicadas },
  { data: modulos },
  ] = await Promise.all([
- tq(adminClient.from('alunos').select('id, nome, whatsapp, status, created_at, gestor_nome')).order('created_at', { ascending: false }).limit(5000),
+ (adminClient as any).rpc('crm_stats', { p_tenant_id: tid }),
+ tq(adminClient.from('alunos').select('id, nome, whatsapp, status, created_at, gestor_nome')).order('created_at', { ascending: false }).limit(1000),
  adminClient.from('aulas').select('id, modulo_id, modulo:modulos!inner(perfis_permitidos)').eq('publicado', true).eq('modulos.publicado', true),
  adminClient.from('modulos').select('id, titulo, ordem').eq('publicado', true).order('ordem'),
  ])
 
+ const stats = (statsRaw as any) ?? {}
+ const totalGlobal: number = stats.total ?? 0
+ const nuncaIniciou: number = stats.nunca_iniciou ?? 0
+ const emAndamento: number = stats.em_andamento ?? 0
+ const formados: number = stats.formados ?? 0
+ const porStatus: Record<string, number> = stats.por_status ?? {}
+ const cadastrosMes: Array<{ mes: string; total: number }> = stats.cadastros_mes ?? []
+
  const alunoIds = (alunos ?? []).map((a: any) => a.id)
 
- const [
- { data: progressoRows },
- { data: pontosRows },
- ] = await Promise.all([
+ // Progresso e pontos apenas para a tabela detalhada (primeiros 1000 alunos)
+ const [{ data: progressoRows }, { data: pontosRows }] = await Promise.all([
  alunoIds.length > 0
-   ? adminClient.from('progresso').select('aluno_id, aula_id, aprovado').eq('aprovado', true).in('aluno_id', alunoIds).limit(50000)
+   ? adminClient.from('progresso').select('aluno_id, aula_id').eq('aprovado', true).in('aluno_id', alunoIds)
    : Promise.resolve({ data: [] }),
  alunoIds.length > 0
-   ? adminClient.from('aluno_pontos').select('aluno_id, quantidade').in('aluno_id', alunoIds).limit(50000)
+   ? adminClient.from('aluno_pontos').select('aluno_id, quantidade').in('aluno_id', alunoIds)
    : Promise.resolve({ data: [] }),
  ])
 
  const allAlunos = alunos ?? []
- // Conta apenas aulas de módulos acessíveis ao perfil consultor (free)
- // Módulos PRO-exclusivos (sem 'consultor' em perfis_permitidos) não entram no total
  const aulasFree = (aulasPublicadas ?? []).filter((a: any) => {
-   // Se perfis_permitidos for null/undefined, assume que é exclusivo (não inclui free)
-   // Isso evita contar aulas PRO no total de aulas free por engano
    const perfis: string[] | null = a.modulo?.perfis_permitidos ?? null
    if (!perfis) return false
    return perfis.includes('consultor')
  })
  const totalAulas = aulasFree.length
 
- // mapa aluno_id -> Set de aula_ids concluídas
  const progressoMap: Record<string, Set<string>> = {}
  for (const p of progressoRows ?? []) {
  if (!progressoMap[p.aluno_id]) progressoMap[p.aluno_id] = new Set()
  progressoMap[p.aluno_id].add(p.aula_id)
  }
 
- // mapa aula_id -> modulo_id
  const aulasModuloMap: Record<string, string> = {}
  for (const a of aulasPublicadas ?? []) aulasModuloMap[a.id] = a.modulo_id
 
- // mapa modulo_id -> {titulo, ordem}
  const moduloMap: Record<string, { titulo: string; ordem: number }> = {}
  for (const m of modulos ?? []) moduloMap[m.id] = { titulo: m.titulo, ordem: m.ordem }
 
- // mapa aluno_id -> pontos totais
  const pontosMap: Record<string, number> = {}
  for (const p of pontosRows ?? []) {
  pontosMap[p.aluno_id] = (pontosMap[p.aluno_id] || 0) + p.quantidade
  }
 
- // Métricas por aluno
- // "Formados" usa status='concluido' — mesma fonte de verdade do dashboard principal
- // (o quiz/route.ts grava status='concluido' automaticamente ao completar todas as aulas)
- const nuncaIniciou = allAlunos.filter((a: any) => !progressoMap[a.id] || progressoMap[a.id].size === 0).length
- const formados = allAlunos.filter((a: any) => a.status === 'concluido').length
- const emAndamento = allAlunos.length - nuncaIniciou - formados
-
- // Por status
- const porStatus = allAlunos.reduce((acc: Record<string, number>, a: any) => {
- acc[a.status] = (acc[a.status] || 0) + 1; return acc
- }, {})
-
- // Módulo atual de cada aluno (último módulo com progresso)
  function moduloAtualAluno(alunoId: string): string {
  const aulasAluno = Array.from(progressoMap[alunoId] ?? [])
  if (aulasAluno.length === 0) return '—'
@@ -95,27 +83,15 @@ export default async function CRMPage() {
  return moduloMap[modulosAluno[0]]?.titulo || '—'
  }
 
- // Distribuição por módulo
  const distModulo: Record<string, number> = {}
  for (const a of allAlunos) {
  const m = moduloAtualAluno(a.id)
  if (m !== '—') distModulo[m] = (distModulo[m] || 0) + 1
  }
 
- // Cadastros por mês (últimos 6 meses)
+ // Cadastros por mês vem da RPC; converte para Record para o gráfico
  const meses: Record<string, number> = {}
- const hoje = new Date()
- for (let i = 5; i>= 0; i--) {
- const d = new Date(hoje); d.setMonth(d.getMonth() - i)
- const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
- meses[key] = 0
- }
- for (const a of allAlunos) {
- if (!a.created_at) continue
- const d = new Date(a.created_at)
- const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
- if (key in meses) meses[key]++
- }
+ for (const item of cadastrosMes) meses[item.mes] = item.total
 
  const card = (titulo: string, valor: number | string, cor: string) => (
  <div key={titulo} style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 12, padding: '20px 24px' }}>
@@ -160,7 +136,7 @@ export default async function CRMPage() {
 
  {/* Cards principais */}
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 28 }}>
- {card('Total Plano FREE', allAlunos.length, 'var(--avp-text)')}
+ {card('Total Plano FREE', totalGlobal, 'var(--avp-text)')}
  {card('Nunca Iniciaram', nuncaIniciou, 'var(--avp-text-dim)')}
  {card('Em Andamento', emAndamento, '#6366f1')}
  {card('Formados', formados, 'var(--avp-green)')}
@@ -173,7 +149,7 @@ export default async function CRMPage() {
  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
  {['ativo', 'concluido', 'pausado', 'desligado'].map(s => {
  const qty = porStatus[s] || 0
- const pct = allAlunos.length> 0 ? Math.round(qty / allAlunos.length * 100) : 0
+ const pct = totalGlobal > 0 ? Math.round(qty / totalGlobal * 100) : 0
  return (
  <div key={s}>
  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
@@ -197,7 +173,7 @@ export default async function CRMPage() {
  )}
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {Object.entries(distModulo).sort((a, b) => b[1] - a[1]).map(([mod, qty]) => {
- const pct = allAlunos.length> 0 ? Math.round(qty / allAlunos.length * 100) : 0
+ const pct = totalGlobal > 0 ? Math.round(qty / totalGlobal * 100) : 0
  return (
  <div key={mod}>
  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>

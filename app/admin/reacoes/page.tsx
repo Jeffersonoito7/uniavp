@@ -23,9 +23,9 @@ export default async function ReacoesPage() {
  { data: reacoes },
  { data: aulas },
  ] = await Promise.all([
- alunoIds.length > 0
-   ? adminClient.from('reacoes_aula').select('*').in('aluno_id', alunoIds).order('created_at', { ascending: false })
-   : Promise.resolve({ data: [] }),
+ tid
+   ? adminClient.from('reacoes_aula').select('*, aluno:alunos!inner(tenant_id)').eq('alunos.tenant_id', tid).order('created_at', { ascending: false })
+   : adminClient.from('reacoes_aula').select('*').order('created_at', { ascending: false }),
  tq(adminClient.from('aulas').select('id, titulo, modulo_id')),
  ])
 

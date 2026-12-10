@@ -18,9 +18,9 @@ export default async function RankingPage() {
  const { data: alunosTenant } = await tq(adminClient.from('alunos').select('id, nome'))
  const alunoIds = (alunosTenant ?? []).map((a: any) => a.id)
 
- const { data: pontos } = alunoIds.length > 0
-   ? await adminClient.from('aluno_pontos').select('aluno_id, quantidade').in('aluno_id', alunoIds)
-   : { data: [] }
+ const { data: pontos } = tid
+   ? await adminClient.from('aluno_pontos').select('aluno_id, quantidade, aluno:alunos!inner(tenant_id)').eq('alunos.tenant_id', tid)
+   : await adminClient.from('aluno_pontos').select('aluno_id, quantidade')
 
  const totais: Record<string, number> = {}
  for (const p of pontos ?? []) {
