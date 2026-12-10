@@ -1,6 +1,7 @@
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import Link from 'next/link'
 import type { PlanoSaaS } from '@/app/api/super/planos/route'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 
@@ -53,7 +54,7 @@ export default async function LandingPage() {
  ])
 
  let planos: PlanoSaaS[] = PLANOS_DEFAULT
- try { if (cfgPlanos.data?.valor) planos = JSON.parse(String(cfgPlanos.data.valor)) } catch { /* usa default */ }
+ planos = parseJsonbValue<PlanoSaaS[]>(cfgPlanos.data?.valor, PLANOS_DEFAULT)
  planos = planos.filter(p => p.ativo)
 
  const nomePlataforma = String(cfgNome.data?.valor || '') || 'Plataforma EAD'

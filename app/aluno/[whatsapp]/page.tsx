@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { getSiteConfig } from '@/lib/site-config'
 import Link from 'next/link'
 import CertificadoWrapper from '@/app/components/CertificadoWrapper'
@@ -169,19 +170,16 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  const { data: limiteRow } = await adminClient.from('configuracoes')
  .select('valor').eq('chave', 'free_max_modulos').maybeSingle()
  let freeMaxModulos = 0
- try { freeMaxModulos = parseInt(JSON.parse(String(limiteRow?.valor ?? '0'))) || 0 } catch { freeMaxModulos = 0 }
+ freeMaxModulos = parseInt(String(parseJsonbValue(limiteRow?.valor, 0))) || 0
 
  const { data: limiteIndicRow } = await adminClient.from('configuracoes')
  .select('valor').eq('chave', 'pros_gratuito_limite').maybeSingle()
  let limiteIndicacoes = 20
- try { limiteIndicacoes = parseInt(JSON.parse(String(limiteIndicRow?.valor ?? '20'))) || 20 } catch { limiteIndicacoes = 20 }
+ limiteIndicacoes = parseInt(String(parseJsonbValue(limiteIndicRow?.valor, 20))) || 20
 
  const { data: niveisRow } = await (tq(adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao')) as any).maybeSingle()
  let niveisGraduacao: string[] = []
- try {
-   const v = niveisRow?.valor
-   niveisGraduacao = Array.isArray(v) ? v : JSON.parse(typeof v === 'string' ? v : '[]')
- } catch { niveisGraduacao = [] }
+ niveisGraduacao = parseJsonbValue<string[]>(niveisRow?.valor, [])
 
  const { data: trilhaRaw } = await adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id })
  const trilhaBase: TrilhaItem[] = (trilhaRaw ?? []) as TrilhaItem[]

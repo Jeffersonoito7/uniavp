@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { criarCobrancaPix } from '@/lib/efi'
 import { randomUUID } from 'crypto'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
     .select('valor').eq('chave', 'planos_saas').maybeSingle()
 
   let planos: any[] = []
-  try { planos = JSON.parse(String(cfgPlanos?.valor ?? '[]')) } catch { planos = [] }
+  planos = parseJsonbValue<any[]>(cfgPlanos?.valor, [])
 
   const plano = planos.find((p: any) => p.id === plano_id)
   if (!plano) return NextResponse.json({ error: 'Plano não encontrado.' }, { status: 404 })

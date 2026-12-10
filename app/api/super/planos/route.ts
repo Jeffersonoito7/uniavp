@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,9 +44,7 @@ export async function GET() {
   const adminClient = createServiceRoleClient()
   const { data } = await adminClient.from('configuracoes')
     .select('valor').eq('chave', 'planos_saas').maybeSingle()
-  try {
-    if (data?.valor) return NextResponse.json(JSON.parse(String(data.valor)))
-  } catch { /* usa default */ }
+  if (data?.valor) return NextResponse.json(parseJsonbValue(data.valor, PLANOS_DEFAULT))
   return NextResponse.json(PLANOS_DEFAULT)
 }
 

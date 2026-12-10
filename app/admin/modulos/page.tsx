@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import ModulosCliente from './ModulosCliente'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export default async function ModulosPage() {
  const supabase = await createClient()
@@ -27,7 +28,7 @@ export default async function ModulosPage() {
  ])
  const capaDefault = capaCfg?.valor ? String(capaCfg.valor).replace(/"/g, '') : null
  let niveisDisponiveis: string[] = []
- try { niveisDisponiveis = JSON.parse(niveisCfg?.valor ?? '[]') } catch { niveisDisponiveis = [] }
+ niveisDisponiveis = parseJsonbValue<string[]>(niveisCfg?.valor, [])
 
  return (
     <>

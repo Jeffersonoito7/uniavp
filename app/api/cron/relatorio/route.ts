@@ -3,6 +3,7 @@ import { createServiceRoleClient } from '@/lib/supabase-server'
 import { enviarWhatsApp, getInstanciaGestorPorNome } from '@/lib/whatsapp'
 import { getAppUrl } from '@/lib/get-app-url'
 import { EMAIL_FROM, DOMINIO_MASTER } from '@/lib/constants'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -159,7 +160,7 @@ export async function GET(req: NextRequest) {
     const { data: configWpp } = await admin.from('configuracoes')
       .select('valor').eq('chave', 'whatsapp_admin').maybeSingle()
     if (configWpp?.valor) {
-      const wppAdmin = JSON.parse(String(configWpp.valor))
+      const wppAdmin = parseJsonbValue<string>(configWpp.valor, '')
       await enviarWhatsApp(wppAdmin,
         `📈 *Relatório Semanal — Plataforma*\n\n` +
         `🆕 Novos esta semana: *${novosEstaSemana ?? 0}*\n` +

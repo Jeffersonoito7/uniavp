@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import ConsultoresCliente from './ConsultoresCliente'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export default async function ConsultoresPage() {
  const supabase = await createClient()
@@ -27,7 +28,7 @@ export default async function ConsultoresPage() {
      : adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao').is('tenant_id', null).maybeSingle(),
  ])
  let niveisDisponiveis: string[] = []
- try { niveisDisponiveis = JSON.parse(String((niveisRow as any)?.data?.valor ?? '[]')) } catch { niveisDisponiveis = [] }
+ niveisDisponiveis = parseJsonbValue<string[]>((niveisRow as any)?.data?.valor, [])
 
  return (
     <>

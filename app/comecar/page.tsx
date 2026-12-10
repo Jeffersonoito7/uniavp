@@ -1,6 +1,7 @@
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import SignupForm from './SignupForm'
 import type { PlanoSaaS } from '@/app/api/super/planos/route'
+import { parseJsonbValue } from '@/lib/parse-jsonb'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,7 +29,7 @@ export default async function ComecarPage({ searchParams }: { searchParams?: { p
  .select('valor').eq('chave', 'planos_saas').maybeSingle()
 
  let planos: PlanoSaaS[] = PLANOS_DEFAULT
- try { if (cfgPlanos?.valor) planos = JSON.parse(String(cfgPlanos.valor)) } catch { /* usa default */ }
+ planos = parseJsonbValue<PlanoSaaS[]>(cfgPlanos?.valor, PLANOS_DEFAULT)
 
  // Filtra apenas planos ativos com preço definido (exclui "sob consulta")
  const planosAtivos = planos.filter(p => p.ativo && p.preco> 0)
