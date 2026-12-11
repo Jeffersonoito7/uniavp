@@ -10,9 +10,14 @@ type Props = {
  whatsapp: string
  aluno: { nome: string; status: string }
  siteConfig: { logoUrl?: string | null; nome: string }
+ corPrimaria?: string
+ progressoGeral?: number
 }
 
-export default function AlunoHeader({ whatsapp, aluno, siteConfig }: Props) {
+export default function AlunoHeader({ whatsapp, aluno, siteConfig, corPrimaria = '#22c55e', progressoGeral = 0 }: Props) {
+ const radius = 18
+ const circ = 2 * Math.PI * radius
+ const dash = (progressoGeral / 100) * circ
  return (
  <header style={{
  background: 'var(--avp-header-bg)',
@@ -47,8 +52,16 @@ export default function AlunoHeader({ whatsapp, aluno, siteConfig }: Props) {
 <MuralNoticias />
  <EventosWidget />
  <a href={`/aluno/${whatsapp}/perfil`} aria-label="Meu perfil" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', marginLeft: 4 }}>
- <div aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #22c55e, #16a34a)', border: '2px solid rgba(74,222,128,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, color: '#fff', flexShrink: 0, boxShadow: '0 0 14px rgba(34,197,94,0.4)' }}>
- {aluno.nome.charAt(0).toUpperCase()}
+ <div aria-hidden="true" style={{ position: 'relative', width: 42, height: 42, flexShrink: 0 }}>
+   <svg width="42" height="42" viewBox="0 0 42 42" style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
+     <circle cx="21" cy="21" r={radius} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
+     <circle cx="21" cy="21" r={radius} fill="none" stroke={corPrimaria} strokeWidth="3"
+       strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
+       style={{ transition: 'stroke-dasharray 0.6s ease' }} />
+   </svg>
+   <div style={{ position: 'absolute', inset: 3, borderRadius: '50%', background: corPrimaria, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, color: '#fff' }}>
+     {aluno.nome.charAt(0).toUpperCase()}
+   </div>
  </div>
  <span className="hide-mobile" style={{ fontSize: 13, fontWeight: 600, color: 'var(--avp-text)' }}>{aluno.nome.split(' ')[0]}</span>
  </a>
