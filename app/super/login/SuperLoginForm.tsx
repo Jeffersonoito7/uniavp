@@ -24,7 +24,7 @@ function LogoOito7() {
       src="/uniavp-logo.png"
       alt="Universidade PPM"
       onError={() => setErr(true)}
-      style={{ width: 300, height: 'auto', maxHeight: 110, objectFit: 'contain', marginBottom: 4 }}
+      style={{ width: 300, height: 'auto', maxHeight: 110, objectFit: 'contain', marginBottom: 4, mixBlendMode: 'screen' }}
     />
   )
 }
