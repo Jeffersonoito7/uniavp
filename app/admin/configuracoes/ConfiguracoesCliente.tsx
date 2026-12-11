@@ -568,8 +568,8 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  </div>
  </div>}
 
- {/* PERMISSÕES FREE — só no super admin */}
- {isMaster && <div style={{ ...card, border: '2px solid rgba(34,197,94,0.3)', background: 'rgba(34,197,94,0.03)' }}>
+ {/* PERMISSÕES FREE */}
+ <div style={{ ...card, border: '2px solid rgba(34,197,94,0.3)', background: 'rgba(34,197,94,0.03)' }}>
  <p style={{ fontWeight: 800, fontSize: 16 }}>🆓 Permissões do Painel FREE</p>
  <p style={{ fontSize: 13, color: 'var(--avp-text-dim)', marginTop: -8, marginBottom: 16 }}>
  Controle o que os usuários FREE podem configurar no próprio perfil.
@@ -680,7 +680,7 @@ export default function ConfiguracoesCliente({ configs, isMaster = false }: { co
  </div>
  </div>
  </div>
- </div>}
+ </div>
 
  {/* BOLETO — só no painel Oito7Digital */}
  {isMaster && <div style={{ ...card, border: '2px dashed var(--avp-border)' }}>
