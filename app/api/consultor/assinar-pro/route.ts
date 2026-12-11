@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
-import { criarLinkCartaoAnual } from '@/lib/efi'
-import { criarCobrancaPixMP, getMpAccessTokenTenant } from '@/lib/mercadopago'
+import { criarLinkCartaoAnual, criarCobrancaPix } from '@/lib/efi'
 import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indicados'
 import { parseJsonbValue } from '@/lib/parse-jsonb'
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
 import { captureException } from '@/lib/monitor'
 import { vencimentoMeses } from '@/lib/date-utils'
 import { getCfgNum, getCfg } from '@/lib/cfg'
+import { getSiteConfig } from '@/lib/site-config'
+import { headers } from 'next/headers'
 
 export const dynamic = 'force-dynamic'
 
@@ -87,7 +88,11 @@ export async function GET() {
   let nomeSite = 'Universidade'
   nomeSite = parseJsonbValue<string>(siteNomeCfg?.valor, '') || nomeSite
 
-  return NextResponse.json({ jaEhPro: false, valorPlano, valorAnual, ultimoPagamento: ultimoPag, whatsapp: aluno.whatsapp, nomeSite })
+  const host = (await headers()).get('host') ?? ''
+  const siteConfig = await getSiteConfig(host)
+  const corPrimaria = siteConfig.corPrimaria || '#6366f1'
+
+  return NextResponse.json({ jaEhPro: false, valorPlano, valorAnual, ultimoPagamento: ultimoPag, whatsapp: aluno.whatsapp, nomeSite, corPrimaria })
 }
 
 export async function POST(req: Request) {
@@ -227,23 +232,21 @@ export async function POST(req: Request) {
 
     // ── PIX MENSAL ───────────────────────────────────────────────────
     const vencimento = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-
-    const emailDevedor = (aluno as any).email || user.email || `${gestorId}@universidade.placeholder`
-    const mpToken = await getMpAccessTokenTenant(tenantId, adminClient)
-    const { paymentId, pixCopiaECola, qrcodeBase64 } = await criarCobrancaPixMP({
+    const txid = gestorId.replace(/-/g, '').slice(0, 35)
+    const { pixCopiaECola, qrcodeBase64 } = await criarCobrancaPix({
+      txid,
       valor: valorPlano,
-      descricao: 'Assinatura Plataforma PRO',
+      vencimento,
       nomeDevedor: aluno.nome,
-      emailDevedor,
-      vencimentoDias: 3,
-      accessToken: mpToken,
+      cpfCnpj: (aluno as any).cpf ?? undefined,
+      descricao: 'Assinatura Plataforma PRO',
     })
 
     const { data: pagamento } = await (adminClient.from('gestor_pagamentos') as any)
       .insert({
         gestor_id: gestorId,
         aluno_id: aluno.id,
-        txid: paymentId,
+        txid,
         valor: valorPlano,
         status: 'pendente',
         tipo: 'pix',
@@ -257,7 +260,7 @@ export async function POST(req: Request) {
       .single()
 
     await adminClient.from('gestores')
-      .update({ pix_txid: paymentId })
+      .update({ pix_txid: txid })
       .eq('id', gestorId)
 
     return NextResponse.json({ ok: true, tipo: 'pix', pagamento })

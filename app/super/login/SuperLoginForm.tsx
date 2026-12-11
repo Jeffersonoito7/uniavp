@@ -13,18 +13,18 @@ function LogoOito7() {
   const [err, setErr] = useState(false)
   if (err) {
     return (
-      <span style={{ fontWeight: 700, fontSize: 28, color: '#818cf8', marginBottom: 4 }}>
-        Oito7 Digital
+      <span style={{ fontWeight: 800, fontSize: 28, color: '#fff', marginBottom: 4, letterSpacing: 1 }}>
+        Universidade PPM
       </span>
     )
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/oito7-logo.png"
-      alt="Oito7 Digital"
+      src="/uniavp-logo.png"
+      alt="Universidade PPM"
       onError={() => setErr(true)}
-      style={{ width: 200, height: 'auto', maxHeight: 72, objectFit: 'contain', marginBottom: 4, filter: 'brightness(0) invert(1)' }}
+      style={{ width: 300, height: 'auto', maxHeight: 110, objectFit: 'contain', marginBottom: 4 }}
     />
   )
 }
@@ -128,7 +128,7 @@ export default function SuperLoginPage() {
       <div className="page-box">
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 32 }}>
           <LogoOito7 />
-          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Painel Master: Gestão de Clientes</p>
+          <p style={{ color: 'var(--avp-text-dim)', fontSize: 14 }}>Super Admin · Gestão de Clientes</p>
         </div>
 
         <div className="card" style={{ padding: 32 }}>

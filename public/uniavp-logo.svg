@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 130" fill="none">
+
+  <!-- Capelo em cima do U de UNIVERSIDADE -->
+  <!-- U fica em ~x=88 com texto centralizado em x=190, font-size=24 -->
+  <g transform="translate(60, 14)">
+    <!-- Base do capelo (losango) -->
+    <polygon points="28,6 54,18 28,30 2,18" fill="#ffffff"/>
+    <!-- Topo/botão -->
+    <rect x="23" y="0" width="10" height="6" rx="1.5" fill="#ffffff" opacity="0.75"/>
+    <!-- Cordão lateral -->
+    <line x1="54" y1="18" x2="54" y2="36" stroke="#ffffff" stroke-width="2.5" opacity="0.65"/>
+    <circle cx="54" cy="38" r="3.5" fill="#ffffff" opacity="0.65"/>
+    <!-- Aba inferior -->
+    <path d="M12 23 Q28 36 44 23" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.45"/>
+  </g>
+
+  <!-- UNIVERSIDADE — grande, centralizado -->
+  <text
+    x="190" y="86"
+    text-anchor="middle"
+    font-family="'Arial', 'Helvetica Neue', sans-serif"
+    font-size="24"
+    font-weight="800"
+    letter-spacing="5"
+    fill="#ffffff">UNIVERSIDADE</text>
+
+  <!-- PPM — maior ainda, centralizado -->
+  <text
+    x="190" y="124"
+    text-anchor="middle"
+    font-family="'Arial', 'Helvetica Neue', sans-serif"
+    font-size="50"
+    font-weight="900"
+    letter-spacing="-1"
+    fill="#ffffff">PPM</text>
+
+</svg>

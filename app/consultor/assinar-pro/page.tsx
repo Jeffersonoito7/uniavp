@@ -18,6 +18,7 @@ type Info = {
  valorPlano: number
  valorAnual: number
  nomeSite?: string
+ corPrimaria?: string
  ultimoPagamento: Pagamento | null
 }
 
@@ -84,7 +85,7 @@ export default function AssinarProPage() {
  const qrSrc = pag?.qrcode_base64
  ? `data:image/png;base64,${pag.qrcode_base64.replace('data:image/png;base64,', '')}`
  : pag?.pix_copia_cola
- ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pag.pix_copia_cola)}&color=6366f1&bgcolor=ffffff`
+ ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pag.pix_copia_cola)}&color=${(info?.corPrimaria || '#6366f1').replace('#', '')}&bgcolor=ffffff`
  : null
 
  const valorMensal = info?.valorPlano ?? 97
@@ -92,6 +93,12 @@ export default function AssinarProPage() {
  const valorCartaoMensal = Math.round((valorAnual / 12) * 100) / 100
  const nomeSite = info?.nomeSite || 'Universidade'
  const nomePro = `${nomeSite} PRO`
+ const cor = info?.corPrimaria || '#6366f1'
+ const corRgb = cor.replace('#', '')
+ const cr = parseInt(corRgb.slice(0, 2), 16)
+ const cg = parseInt(corRgb.slice(2, 4), 16)
+ const cb = parseInt(corRgb.slice(4, 6), 16)
+ const rgba = (a: number) => `rgba(${cr},${cg},${cb},${a})`
  const temPagamentoPendente = pag?.status === 'pendente'
  const tipoPendente = pag?.tipo || 'pix'
 
@@ -101,7 +108,7 @@ export default function AssinarProPage() {
 
  {/* Header */}
  <div style={{ textAlign: 'center', marginBottom: 32 }}>
- <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 100, padding: '6px 20px', fontSize: 13, fontWeight: 800, color: '#818cf8', marginBottom: 20 }}>
+ <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: rgba(0.15), border: `1px solid ${rgba(0.4)}`, borderRadius: 100, padding: '6px 20px', fontSize: 13, fontWeight: 800, color: cor, marginBottom: 20 }}>
  {nomePro}
  </div>
  <h1 style={{ fontSize: 28, fontWeight: 900, marginBottom: 8 }}>Faça o upgrade agora</h1>
@@ -129,12 +136,12 @@ export default function AssinarProPage() {
  <button
  onClick={() => setOpcao('pix')}
  style={{
- background: opcao === 'pix' ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.04)',
- border: `2px solid ${opcao === 'pix' ? '#6366f1' : 'rgba(255,255,255,0.1)'}`,
+ background: opcao === 'pix' ? rgba(0.15) : 'rgba(255,255,255,0.04)',
+ border: `2px solid ${opcao === 'pix' ? cor : 'rgba(255,255,255,0.1)'}`,
  borderRadius: 14, padding: '20px 16px', cursor: 'pointer', textAlign: 'center', transition: 'all 0.15s',
  }}>
- <Zap size={24} style={{ color: '#6366f1', marginBottom: 10, display: 'block', margin: '0 auto 10px' }} />
- <p style={{ color: '#818cf8', fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>PIX Mensal</p>
+ <Zap size={24} style={{ color: cor, marginBottom: 10, display: 'block', margin: '0 auto 10px' }} />
+ <p style={{ color: cor, fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>PIX Mensal</p>
  <p style={{ fontWeight: 900, fontSize: 26, color: '#fff', lineHeight: 1, marginBottom: 2 }}>
  R$ {valorMensal.toFixed(2).replace('.', ',')}
  </p>
@@ -164,11 +171,11 @@ export default function AssinarProPage() {
 
  {/* Card de benefícios */}
  {!temPagamentoPendente && (
- <div style={{ background: 'rgba(79,70,229,0.06)', border: '1px solid rgba(79,70,229,0.2)', borderRadius: 14, padding: '20px 24px', marginBottom: 20 }}>
+ <div style={{ background: rgba(0.06), border: `1px solid ${rgba(0.2)}`, borderRadius: 14, padding: '20px 24px', marginBottom: 20 }}>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
  {['Módulos ilimitados', 'Equipe ilimitada', 'Links de captação', 'Relatórios da equipe', 'WhatsApp direto', 'Templates de arte', 'Indicações ilimitadas', 'Certificados'].map(item => (
- <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#c4b5fd' }}>
- <span style={{ color: '#6366f1', fontSize: 14 }}>✓</span> {item}
+ <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: rgba(0.8) }}>
+ <span style={{ color: cor, fontSize: 14 }}>✓</span> {item}
  </div>
  ))}
  </div>
@@ -186,7 +193,7 @@ export default function AssinarProPage() {
  </p>
  {qrSrc && (
  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
- <div style={{ padding: 12, border: '3px solid #6366f1', borderRadius: 14, background: '#fff' }}>
+ <div style={{ padding: 12, border: `3px solid ${cor}`, borderRadius: 14, background: '#fff' }}>
  <img src={qrSrc} width={180} height={180} alt="QR Code PIX" style={{ display: 'block' }} />
  </div>
  </div>

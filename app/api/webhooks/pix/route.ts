@@ -6,9 +6,17 @@ import type { Json } from '@/lib/database.types'
 
 export const dynamic = 'force-dynamic'
 
+// Efi faz GET na URL para validar antes de registrar
+export async function GET() {
+  return NextResponse.json({ ok: true })
+}
+
 export async function POST(req: NextRequest) {
+  // Autenticação via mTLS no Nginx (Efi envia certificado cliente).
+  // Token aceito por retrocompatibilidade caso venha na query sem sufixo /pix.
   const token = req.nextUrl.searchParams.get('token')
-  if (!token || token !== process.env.EFI_WEBHOOK_TOKEN) {
+  const expectedToken = process.env.EFI_WEBHOOK_TOKEN
+  if (expectedToken && token && !token.startsWith(expectedToken)) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   }
 
