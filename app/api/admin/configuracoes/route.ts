@@ -46,6 +46,15 @@ export async function PUT(req: NextRequest) {
             .insert({ chave, valor, tenant_id: tenantId })
           if (insErr) erros.push(`${chave}: ${insErr.message}`)
         }
+        // Sincroniza limite de alunos com clientes.limite_consultores
+        if (chave === 'pros_gratuito_limite') {
+          const limite = parseInt(valor, 10)
+          if (!isNaN(limite)) {
+            await adminClient.from('clientes')
+              .update({ limite_consultores: limite })
+              .eq('id', tenantId)
+          }
+        }
       } else {
         const { data: existente } = await adminClient.from('configuracoes')
           .select('chave').eq('chave', chave).is('tenant_id', null).maybeSingle()

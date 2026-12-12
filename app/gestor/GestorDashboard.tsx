@@ -98,7 +98,7 @@ function PerfilGestor({ gestor, onNomeAtualizado, onFotoAtualizada, podeCfgLink 
  </div>
  <div>
  <p style={{ fontWeight: 700, fontSize: 16, margin: '0 0 4px' }}>{gestor.nome}</p>
- <p style={{ color: '#818cf8', fontSize: 12, margin: '0 0 10px', fontWeight: 600, letterSpacing: '0.04em' }}>Plano PRO</p>
+ <p style={{ color: 'var(--avp-pro)', fontSize: 12, margin: '0 0 10px', fontWeight: 600, letterSpacing: '0.04em' }}>Plano PRO</p>
  <button onClick={() => fotoRef.current?.click()} className="btn btn-ghost btn-sm">
  Trocar foto
  </button>
@@ -235,7 +235,7 @@ function CardProGratuito({ prosIndicados, limite }: { prosIndicados: number; lim
  </p>
  </div>
  <div style={{ textAlign: 'right' }}>
- <p style={{ fontSize: 28, fontWeight: 900, color: ehGratuito ? '#818cf8' : 'var(--avp-text)', margin: 0, lineHeight: 1 }}>
+ <p style={{ fontSize: 28, fontWeight: 900, color: ehGratuito ? 'var(--avp-blue-bright)' : 'var(--avp-text)', margin: 0, lineHeight: 1 }}>
  {prosIndicados}<span style={{ fontSize: 14, fontWeight: 600, color: 'var(--avp-text-dim)' }}>/{limite}</span>
  </p>
  <p style={{ fontSize: 10, color: 'var(--avp-text-dim)', margin: '2px 0 0', textTransform: 'uppercase' as const, letterSpacing: 1 }}>PROs ativos</p>
@@ -854,7 +854,7 @@ export default function GestorDashboard({
  <p style={{ fontSize: 10, color: '#6366f1', fontFamily: 'monospace', marginBottom: 8, wordBreak: 'break-all' as const }}>{baseUrl}/g/{gestor.whatsapp}</p>
  <div style={{ display: 'flex', gap: 6 }}>
  <button onClick={() => { navigator.clipboard.writeText(`${baseUrl}/g/${gestor.whatsapp}`); setLinkCopiado(true); setTimeout(() => setLinkCopiado(false), 2000) }}
- style={{ flex: 1, background: linkCopiado ? 'var(--avp-green)' : '#333687', color: '#fff', border: 'none', borderRadius: 6, padding: '7px 10px', cursor: 'pointer', fontWeight: 700, fontSize: 11 }}>
+ style={{ flex: 1, background: linkCopiado ? 'var(--avp-green)' : 'var(--avp-accent)', color: '#fff', border: 'none', borderRadius: 6, padding: '7px 10px', cursor: 'pointer', fontWeight: 700, fontSize: 11 }}>
  {linkCopiado ? 'Copiado!' : 'Copiar'}
  </button>
  <a href={`https://wa.me/?text=${encodeURIComponent(` Cadastre-se na plataforma:\n\n${baseUrl}/g/${gestor.whatsapp}`)}`} target="_blank" rel="noreferrer"

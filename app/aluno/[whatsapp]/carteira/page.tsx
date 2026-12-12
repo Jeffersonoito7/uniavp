@@ -32,12 +32,12 @@ export default async function CarteiraPage({ params, searchParams }: { params: {
  const cargaHoraria = totalMin === 0 ? '—' : horas> 0 ? `${horas}h${min> 0 ? ` ${min}min` : ''}` : `${min} min`
 
  // Datas
- const baseDate = aluno.data_formacao ? new Date(aluno.data_formacao + 'T12:00:00') : new Date()
- const dataFormacao = baseDate.toLocaleDateString('pt-BR')
- const validadeDate = new Date(baseDate)
- validadeDate.setFullYear(validadeDate.getFullYear() + 2)
- const validade = aluno.data_formacao ? validadeDate.toLocaleDateString('pt-BR') : '—'
- const turma = String(baseDate.getFullYear())
+ const baseDate = aluno.data_formacao ? new Date(aluno.data_formacao + 'T12:00:00') : null
+ const dataFormacao = baseDate ? baseDate.toLocaleDateString('pt-BR') : '—'
+ const validadeDate = baseDate ? new Date(baseDate) : null
+ if (validadeDate) validadeDate.setFullYear(validadeDate.getFullYear() + 2)
+ const validade = validadeDate ? validadeDate.toLocaleDateString('pt-BR') : '—'
+ const turma = baseDate ? String(baseDate.getFullYear()) : String(new Date().getFullYear())
 
  const numRegistro = String(aluno.numero_registro ?? 1001).padStart(6, '0')
  const cpfRaw = aluno.cpf?.replace(/\D/g, '') ?? ''

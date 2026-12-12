@@ -152,8 +152,9 @@ export default function ModulosGrid({ modulos, whatsapp, capaDefault, corPrimari
  </>
  )
 
- return eProExclusivo
- ? <div key={mod.modulo_id} className="modulo-card" style={cardStyle}>{conteudo}</div>
+ const verdadeiramenteBloqueado = !eProExclusivo && !temDisponivel && !todasConcluidas
+ return eProExclusivo || verdadeiramenteBloqueado
+ ? <div key={mod.modulo_id} className="modulo-card" style={{ ...cardStyle, cursor: verdadeiramenteBloqueado ? 'not-allowed' : 'default', opacity: verdadeiramenteBloqueado ? 0.6 : 1 }}>{conteudo}</div>
  : <Link key={mod.modulo_id} href={`/aluno/${whatsapp}?modulo=${mod.modulo_id}`} className="modulo-card" style={cardStyle}>{conteudo}</Link>
  })}
  </div>

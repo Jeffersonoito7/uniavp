@@ -81,10 +81,10 @@ export default function IndicadorPopup({ entityId, entityWhatsapp, tipo }: Props
           >x</button>
           <div style={{ fontSize: 36, marginBottom: 10 }}>🤝</div>
           <h2 style={{ color: '#fff', fontSize: 20, fontWeight: 900, margin: '0 0 6px', lineHeight: 1.2 }}>
-            Alguem te indicou?
+            Alguém te indicou?
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 14, margin: 0, lineHeight: 1.5 }}>
-            Informe o WhatsApp de quem te trouxe ate aqui. Essa pessoa merece o reconhecimento pela indicacao.
+            Informe o WhatsApp de quem te trouxe até aqui. Essa pessoa merece o reconhecimento pela indicação.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function IndicadorPopup({ entityId, entityWhatsapp, tipo }: Props
                 className="btn btn-primary btn-full"
                 style={{ fontSize: 15, opacity: salvando ? 0.7 : 1 }}
               >
-                {salvando ? 'Salvando...' : 'Registrar indicacao'}
+                {salvando ? 'Salvando...' : 'Registrar indicação'}
               </button>
 
               <button

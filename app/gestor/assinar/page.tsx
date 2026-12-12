@@ -84,12 +84,12 @@ export default function AssinarPage() {
  )
 
  return (
- <div className="page-wrap">
+ <div className="page-wrap" style={{ background: 'var(--avp-bg)', minHeight: '100vh' }}>
  <div style={{ width: '100%', maxWidth: 480 }}>
 
  <div style={{ textAlign: 'center', marginBottom: 32 }}>
  <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>Plano PRO</h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 15 }}>Gerencie sua equipe Plano FREE</p>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 15 }}>Gerencie sua equipe com painel, relatórios e ferramentas</p>
  </div>
 
  {/* Trial ativo */}

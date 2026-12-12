@@ -48,7 +48,7 @@ const STATUS_LABEL: Record<string, { label: string; color: string; bg: string }>
  desligado: { label: 'Desligado', color: '#ef4444', bg: '#ef444415' },
 }
 
-export default function PerfilCliente({ aluno, email, podeCfgLink, indicador, avisoCpf }: { aluno: Aluno; email: string; podeCfgLink?: boolean; indicador?: { nome: string; whatsapp: string } | null; avisoCpf?: boolean }) {
+export default function PerfilCliente({ aluno, email, podeCfgLink, indicador, avisoCpf, progressoGeral = 0, corPrimaria = '#22c55e' }: { aluno: Aluno; email: string; podeCfgLink?: boolean; indicador?: { nome: string; whatsapp: string } | null; avisoCpf?: boolean; progressoGeral?: number; corPrimaria?: string }) {
  const [siteNome, setSiteNome] = useState('')
  useEffect(() => {
  fetch('/api/site-config').then(r => r.json()).then(d => setSiteNome(d.nome)).catch(() => {})
@@ -189,33 +189,62 @@ export default function PerfilCliente({ aluno, email, podeCfgLink, indicador, av
  <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 20px 60px' }}>
 
  {/* Banner + avatar */}
- <div style={{ background: 'rgba(79,70,229,0.12)', border: '1px solid rgba(79,70,229,0.2)', borderRadius: '16px 16px 0 0', height: 120, position: 'relative', marginBottom: 60 }}>
- <div style={{ position: 'absolute', bottom: -52, left: 28, display: 'flex', alignItems: 'flex-end', gap: 16 }}>
- {/* Avatar com botão de edição */}
- <div style={{ position: 'relative' }}>
- <div style={{ width: 104, height: 104, borderRadius: '50%', border: '4px solid var(--avp-black)', overflow: 'hidden', background: 'rgba(79,70,229,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
- onClick={() => inputFotoRef.current?.click()} title="Clique para trocar foto">
- {fotoUrl
- ? <img src={fotoUrl} alt={nome} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
- : <span style={{ fontSize: 40, fontWeight: 800, color: '#fff' }}>{nome.charAt(0).toUpperCase()}</span>
- }
- {uploadando && (
- <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
- <SpinnerCircle />
+ {(() => {
+   const SIZE = 112
+   const STROKE = 5
+   const R = (SIZE - STROKE * 2) / 2
+   const circ = 2 * Math.PI * R
+   const dash = (progressoGeral / 100) * circ
+   const hex = corPrimaria.replace('#', '')
+   const r2 = parseInt(hex.slice(0, 2), 16)
+   const g2 = parseInt(hex.slice(2, 4), 16)
+   const b2 = parseInt(hex.slice(4, 6), 16)
+   return (
+ <div style={{ background: `linear-gradient(135deg, ${corPrimaria}40 0%, rgba(79,70,229,0.25) 100%)`, border: `1px solid ${corPrimaria}50`, borderRadius: '16px 16px 0 0', height: 130, position: 'relative', marginBottom: 72 }}>
+   {/* Orbs decorativos */}
+   <div style={{ position: 'absolute', top: -30, right: 60, width: 160, height: 160, borderRadius: '50%', background: `radial-gradient(circle, ${corPrimaria}18 0%, transparent 70%)`, pointerEvents: 'none' }} />
+   <div style={{ position: 'absolute', top: 10, right: -20, width: 90, height: 90, borderRadius: '50%', background: `radial-gradient(circle, rgba(79,70,229,0.12) 0%, transparent 70%)`, pointerEvents: 'none' }} />
+   {/* Texto de status no banner */}
+   <div style={{ position: 'absolute', top: 18, right: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
+     <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: corPrimaria, opacity: 0.8 }}>Progresso</span>
+     <span style={{ fontSize: 28, fontWeight: 900, color: '#fff', lineHeight: 1 }}>{progressoGeral}%</span>
+     <div style={{ width: 80, height: 4, background: 'rgba(255,255,255,0.1)', borderRadius: 100, overflow: 'hidden' }}>
+       <div style={{ width: `${progressoGeral}%`, height: '100%', background: corPrimaria, borderRadius: 100 }} />
+     </div>
+   </div>
+   <div style={{ position: 'absolute', bottom: -56, left: 24 }}>
+     {/* Avatar com anel SVG de progresso */}
+     <div style={{ position: 'relative', width: SIZE, height: SIZE }}>
+       <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
+         <circle cx={SIZE/2} cy={SIZE/2} r={R} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth={STROKE} />
+         <circle cx={SIZE/2} cy={SIZE/2} r={R} fill="none" stroke={corPrimaria} strokeWidth={STROKE}
+           strokeDasharray={`${dash} ${circ}`} strokeLinecap="round" />
+       </svg>
+       <div style={{ position: 'absolute', inset: STROKE + 2, borderRadius: '50%', border: `3px solid var(--avp-black)`, overflow: 'hidden', background: `${corPrimaria}33`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+         onClick={() => inputFotoRef.current?.click()} title="Clique para trocar foto">
+         {fotoUrl
+           ? <img src={fotoUrl} alt={nome} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+           : <span style={{ fontSize: 36, fontWeight: 800, color: '#fff' }}>{nome.charAt(0).toUpperCase()}</span>
+         }
+         {uploadando && (
+           <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+             <SpinnerCircle />
+           </div>
+         )}
+       </div>
+       <button
+         onClick={() => inputFotoRef.current?.click()}
+         style={{ position: 'absolute', bottom: 4, right: 4, width: 26, height: 26, borderRadius: '50%', background: corPrimaria, border: '2px solid var(--avp-black)', color: '#fff', cursor: 'pointer', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1 }}
+         title="Trocar foto"
+       >
+         <svg width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+       </button>
+       <input ref={inputFotoRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFotoChange} />
+     </div>
+   </div>
  </div>
- )}
- </div>
- <button
- onClick={() => inputFotoRef.current?.click()}
- style={{ position: 'absolute', bottom: 2, right: 2, width: 28, height: 28, borderRadius: '50%', background: 'var(--avp-green)', border: '2px solid var(--avp-black)', color: '#fff', cursor: 'pointer', fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}
- title="Trocar foto"
->
- <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
- </button>
- <input ref={inputFotoRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFotoChange} />
- </div>
- </div>
- </div>
+   )
+ })()}
 
  {/* Info rápida */}
  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, marginBottom: 24, flexWrap: 'wrap' }}>

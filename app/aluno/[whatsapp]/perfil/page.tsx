@@ -1,6 +1,8 @@
 export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getSiteConfig } from '@/lib/site-config'
 import PerfilCliente from './PerfilCliente'
 
 export default async function PerfilPage({ params, searchParams }: { params: { whatsapp: string }; searchParams?: { aviso?: string; preview?: string } }) {
@@ -20,10 +22,20 @@ export default async function PerfilPage({ params, searchParams }: { params: { w
  if (!isAdminPreview && aluno.whatsapp !== params.whatsapp) redirect(`/aluno/${aluno.whatsapp}/perfil`)
 
  const adminClient = createServiceRoleClient()
- const { data: cfg } = await adminClient.from('configuracoes')
- .select('valor').eq('chave', 'free_pode_configurar_link').maybeSingle()
+ const [{ data: cfg }, trilhaRaw, hdrs] = await Promise.all([
+   adminClient.from('configuracoes').select('valor').eq('chave', 'free_pode_configurar_link').maybeSingle(),
+   adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id }),
+   headers(),
+ ])
  const podeCfgLink = cfg?.valor !== 'false'
 
+ const trilha = (trilhaRaw.data ?? []) as { status: string }[]
+ const progressoGeral = trilha.length > 0 ? Math.round(trilha.filter(a => a.status === 'concluida').length / trilha.length * 100) : 0
+
+ const host = hdrs.get('host') || ''
+ const siteConfig = await getSiteConfig(host)
+ const corPrimaria = siteConfig.corPrimaria || '#22c55e'
+
  const avisoCpf = searchParams?.aviso === 'cpf'
- return <PerfilCliente aluno={aluno} email={user.email ?? ''} podeCfgLink={podeCfgLink} indicador={(aluno as { indicador?: { nome: string; whatsapp: string } | null }).indicador ?? null} avisoCpf={avisoCpf} />
+ return <PerfilCliente aluno={aluno} email={user.email ?? ''} podeCfgLink={podeCfgLink} indicador={(aluno as { indicador?: { nome: string; whatsapp: string } | null }).indicador ?? null} avisoCpf={avisoCpf} progressoGeral={progressoGeral} corPrimaria={corPrimaria} />
 }

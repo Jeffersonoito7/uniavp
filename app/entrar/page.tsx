@@ -64,7 +64,16 @@ function EntrarForm() {
       email: form.email.trim().toLowerCase(),
       password: form.password,
     })
-    if (error) { setErro('E-mail ou senha incorretos.'); setLoading(false); return }
+    if (error) {
+      const msg = error.message?.toLowerCase() ?? ''
+      if (msg.includes('email not confirmed') || msg.includes('not confirmed')) {
+        setErro('Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada (e o spam). Se não recebeu, use "Esqueci minha senha" para reenviar.')
+      } else {
+        setErro('E-mail ou senha incorretos.')
+      }
+      setLoading(false)
+      return
+    }
 
     const res = await fetch('/api/auth/perfil')
     const perfil = await res.json()

@@ -625,6 +625,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  <span style={{ background: '#071e40', border: `1px solid ${C.accent}40`, color: '#7cb3f8', borderRadius: 4, padding: '1px 8px', fontSize: 11, fontWeight: 600 }}>Associação</span>
  )}
  {c.gestor_ativo && <span style={{ background: '#052e16', border: '1px solid #166534', color: '#4ade80', borderRadius: 4, padding: '1px 8px', fontSize: 11, fontWeight: 600 }}>+ PRO</span>}
+ {!c.ativo && <span style={{ background: '#3f0f0f', border: '1px solid #7f1d1d', color: '#f87171', borderRadius: 4, padding: '1px 8px', fontSize: 11, fontWeight: 700 }}>SUSPENSO</span>}
  </div>
  <div style={{ display: 'flex', gap: 16, fontSize: 12, color: C.dim, flexWrap: 'wrap' }}>
  {c.dominio && <span>{c.dominio}</span>}

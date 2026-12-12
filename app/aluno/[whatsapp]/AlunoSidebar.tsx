@@ -27,7 +27,7 @@ export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria,
   const links = [
     { href: `${base}${pv}`, label: 'Início', Icon: Home },
     { href: `${base}${pv}#modulos`, label: 'Meus Cursos', Icon: BookOpen },
-    { href: `${base}/ranking${pv}`, label: 'Ranking', Icon: Trophy },
+    { href: `${base}${pv}#ranking`, label: 'Ranking', Icon: Trophy },
     { href: `${base}/forum${pv}`, label: 'Fórum', Icon: MessageSquare },
     { href: `${base}/loja${pv}`, label: 'Loja', Icon: ShoppingBag },
     ...(mostrarCarteira ? [{ href: `${base}/carteira${pv}`, label: 'Carteira', Icon: CreditCard }] : []),

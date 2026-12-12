@@ -389,11 +389,9 @@ export default function CarteiraDisplay({
 
  <div className="no-print" style={{ maxWidth: 700, margin: '24px auto 0', padding: '0 24px' }}>
  {status !== 'concluido' && (
- <div style={{ background: '#f59e0b15', border: '1px solid #f59e0b50', borderRadius: 10, padding: '14px 18px', marginBottom: 16, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
- <div>
- <p style={{ fontWeight: 700, color: '#f59e0b', margin: '0 0 4px', fontSize: 14 }}>Curso em andamento</p>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: 0 }}>Sua carteira ficará completa quando você concluir todos os módulos.</p>
- </div>
+ <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+ <span style={{ background: '#f59e0b20', border: '1px solid #f59e0b50', borderRadius: 20, padding: '4px 14px', fontSize: 12, fontWeight: 700, color: '#f59e0b' }}>Em andamento</span>
+ <span style={{ color: 'var(--avp-text-dim)', fontSize: 13 }}>Carteira provisória, válida durante o curso.</span>
  </div>
  )}
  <div style={{ background: 'var(--avp-card)', border: '1px solid var(--avp-border)', borderRadius: 10, padding: '12px 18px', marginBottom: 20 }}>

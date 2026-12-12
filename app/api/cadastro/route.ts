@@ -134,8 +134,7 @@ export async function POST(req: NextRequest) {
   let { data: authUser, error: authErr } = await adminClient.auth.admin.createUser({
     email: emailLimpo,
     password: senha,
-    email_confirm: isAdminRoute, // admin cria já confirmado; auto-cadastro exige confirmação por e-mail
-    ...(isAdminRoute ? {} : { options: { emailRedirectTo: `${baseUrl}/entrar` } }),
+    email_confirm: true, // confirma direto: link de confirmação quebrava em outro navegador (PKCE sem cookie)
   })
 
   // Se o e-mail já existe no auth, verifica se é órfão (aluno foi deletado)
