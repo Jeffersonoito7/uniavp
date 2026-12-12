@@ -26,6 +26,7 @@ import ModulosGrid from './ModulosGrid'
 import LinkParceiroCard from './LinkParceiroCard'
 import AulasDoModulo from './AulasDoModulo'
 import AlunoBottomNav from './AlunoBottomNav'
+import AlunoPerfilPanel from './AlunoPerfilPanel'
 import type { TrilhaItem, ModuloComAulas } from './types'
 
 function calcularNivel(pontos: number) {
@@ -651,7 +652,21 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  )}
 
    </div>{/* fim conteudo principal */}
-   </div>{/* fim flex container (sidebar + main) */}
+
+   {/* Painel de perfil direito (desktop >= 1100px) */}
+   <AlunoPerfilPanel
+     nome={aluno.nome}
+     whatsapp={params.whatsapp}
+     progressoGeral={progressoGeral}
+     aulasConcluidas={aulasConcluidas}
+     totalAulas={totalAulas}
+     streakAtual={aluno.streak_atual}
+     corPrimaria={siteConfig.corPrimaria}
+     ehPro={ehPrAtivo}
+     nivel={nivel.nome}
+   />
+
+   </div>{/* fim flex container (sidebar + main + perfil) */}
  </div>{/* fim wrapper minHeight */}
 
  <AlunoBottomNav
