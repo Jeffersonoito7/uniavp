@@ -376,7 +376,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  <AlunoHeader whatsapp={params.whatsapp} aluno={aluno} siteConfig={siteConfig} corPrimaria={siteConfig.corPrimaria} progressoGeral={progressoGeral} />
 
- <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 90px', display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+ <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 90px', display: 'flex', gap: 32, alignItems: 'flex-start', minWidth: 0, width: '100%', boxSizing: 'border-box' }}>
 
    {/* Sidebar esquerda (desktop) + hamburguer gaveta (mobile) */}
    <AlunoSidebar
