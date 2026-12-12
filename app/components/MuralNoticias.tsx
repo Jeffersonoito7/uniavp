@@ -32,9 +32,9 @@ export default function MuralNoticias() {
 
  {aberto && (
  <>
- <div onClick={() => setAberto(false)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
+ <div onClick={() => setAberto(false)} style={{ position: 'fixed', inset: 0, zIndex: 400 }} />
  <div style={{
- position: 'absolute', top: '100%', right: 0, marginTop: 8, zIndex: 50,
+ position: 'absolute', top: '100%', right: 0, marginTop: 8, zIndex: 500,
  background: 'var(--avp-card)', border: '1px solid var(--avp-border)',
  borderRadius: 12, padding: 16, width: 340,
  boxShadow: '0 8px 32px rgba(0,0,0,0.4)',

@@ -55,6 +55,7 @@ export default function AlunoPerfilPanel({
       position: sticky;
       top: 20px;
       align-self: flex-start;
+      z-index: 0;
     }
     @media (max-width: 1100px) {
       .perfil-panel { display: none; }
