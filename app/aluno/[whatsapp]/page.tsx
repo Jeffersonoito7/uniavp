@@ -99,6 +99,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  'captacao_link_externo', 'free_pode_configurar_link',
  'captacao_mostrar_app', 'captacao_bloquear_app',
  'app_ios_url', 'app_android_url',
+ 'free_max_modulos', 'pros_gratuito_limite', 'niveis_graduacao',
  ])
  const certMap: Record<string, string> = {}
  for (const r of certConfigs ?? []) { try { certMap[r.chave] = JSON.parse(r.valor) } catch { certMap[r.chave] = r.valor } }
@@ -168,19 +169,9 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  const ehPrAtivo = aluno?.plano === 'pro' && aluno?.status_assinatura === 'ativo'
  if (ehPrAtivo && !isAdminPreview) redirect('/gestor')
 
- const { data: limiteRow } = await adminClient.from('configuracoes')
- .select('valor').eq('chave', 'free_max_modulos').maybeSingle()
- let freeMaxModulos = 0
- freeMaxModulos = parseInt(String(parseJsonbValue(limiteRow?.valor, 0))) || 0
-
- const { data: limiteIndicRow } = await adminClient.from('configuracoes')
- .select('valor').eq('chave', 'pros_gratuito_limite').maybeSingle()
- let limiteIndicacoes = 20
- limiteIndicacoes = parseInt(String(parseJsonbValue(limiteIndicRow?.valor, 20))) || 20
-
- const { data: niveisRow } = await (tq(adminClient.from('configuracoes').select('valor').eq('chave', 'niveis_graduacao')) as any).maybeSingle()
- let niveisGraduacao: string[] = []
- niveisGraduacao = parseJsonbValue<string[]>(niveisRow?.valor, [])
+ const freeMaxModulos = parseInt(String(parseJsonbValue(certMap['free_max_modulos'], 0))) || 0
+ const limiteIndicacoes = parseInt(String(parseJsonbValue(certMap['pros_gratuito_limite'], 20))) || 20
+ const niveisGraduacao = parseJsonbValue<string[]>(certMap['niveis_graduacao'], [])
 
  const { data: trilhaRaw } = await adminClient.rpc('obter_trilha_aluno', { p_aluno_id: aluno.id })
  const trilhaBase: TrilhaItem[] = (trilhaRaw ?? []) as TrilhaItem[]

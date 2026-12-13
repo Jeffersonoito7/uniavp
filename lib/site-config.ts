@@ -36,7 +36,7 @@ const CONFIG_MASTER: SiteConfig = {
   logoMenuUrl: '',
   logoPaginaUrl: '',
   logoFaviconUrl: '',
-  corPrimaria: '#333687',
+  corPrimaria: '#10b981',
   corSecundaria: '#02A153',
   corFundo: '#08090d',
   corCard: '#181b24',
