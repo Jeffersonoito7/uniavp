@@ -19,6 +19,7 @@ import SetupInicial from '@/app/components/SetupInicial'
 import CpfAlertPopup from '@/app/components/CpfAlertPopup'
 import { verificarContratoObrigatorio } from '@/lib/contrato-obrigatorio'
 import AlunoHeader from './AlunoHeader'
+import PwaBanner from './PwaBanner'
 import AlunoSidebar from './AlunoSidebar'
 import AlunoStats from './AlunoStats'
 import HeroBanner from './HeroBanner'
@@ -366,6 +367,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  <div style={{ minHeight: '100vh', background: 'var(--avp-black)', color: 'var(--avp-text)', fontFamily: 'Inter, sans-serif' }}>
 
  <AlunoHeader whatsapp={params.whatsapp} aluno={aluno} siteConfig={siteConfig} corPrimaria={siteConfig.corPrimaria} progressoGeral={progressoGeral} />
+ <PwaBanner corPrimaria={siteConfig.corPrimaria} />
 
  <div style={{ maxWidth: 1200, margin: '0 auto', padding: 'clamp(16px, 4vw, 28px) clamp(12px, 4vw, 20px) 90px', display: 'flex', gap: 32, alignItems: 'flex-start', minWidth: 0, width: '100%', boxSizing: 'border-box' }}>
 
