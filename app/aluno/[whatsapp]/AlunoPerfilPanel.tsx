@@ -10,6 +10,7 @@ type Props = {
   corPrimaria: string
   ehPro: boolean
   nivel: string
+  isAdminPreview?: boolean
 }
 
 function saudacao() {
@@ -21,7 +22,7 @@ function saudacao() {
 
 export default function AlunoPerfilPanel({
   nome, whatsapp, progressoGeral, aulasConcluidas, totalAulas,
-  streakAtual, corPrimaria, ehPro, nivel,
+  streakAtual, corPrimaria, ehPro, nivel, isAdminPreview,
 }: Props) {
   const size = 112
   const stroke = 5
@@ -180,7 +181,7 @@ export default function AlunoPerfilPanel({
           </div>
 
           {/* Link perfil */}
-          <a href={`/aluno/${whatsapp}/perfil`} style={{ textAlign: 'center', fontSize: 12, color: corPrimaria, fontWeight: 600, textDecoration: 'none', padding: '8px 0', borderTop: '1px solid var(--avp-border)', display: 'block' }}>
+          <a href={`/aluno/${whatsapp}/perfil${isAdminPreview ? '?preview=1' : ''}`} style={{ textAlign: 'center', fontSize: 12, color: corPrimaria, fontWeight: 600, textDecoration: 'none', padding: '8px 0', borderTop: '1px solid var(--avp-border)', display: 'block' }}>
             Ver meu perfil completo
           </a>
         </div>

@@ -665,6 +665,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
      corPrimaria={siteConfig.corPrimaria}
      ehPro={ehPrAtivo}
      nivel={nivel.nome}
+     isAdminPreview={isAdminPreview}
    />
 
    </div>{/* fim flex container (sidebar + main + perfil) */}

@@ -633,12 +633,16 @@ export default function GestorDashboard({
  {aba === 'dashboard' && (
  <>
  <LiberacoesPendentes />
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
+ {/* Hero PRO */}
+ <div style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(217,119,6,0.06) 100%)', border: '1px solid rgba(245,158,11,0.25)', borderLeft: '4px solid #f59e0b', borderRadius: 16, padding: '20px 24px', marginBottom: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' as const }}>
  <div>
- <h1 style={{ fontSize: 24, fontWeight: 900, letterSpacing: '-0.4px', margin: 0 }}>
- <span style={{ background: 'linear-gradient(135deg, #4ade80 0%, #22c55e 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Dashboard</span>
+ <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+ <span style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)', color: '#000', fontSize: 10, fontWeight: 800, letterSpacing: '0.1em', padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase' as const }}>PRO</span>
+ <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0, letterSpacing: '-0.3px' }}>
+ Olá, <span style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{gestor.nome.split(' ')[0]}</span>!
  </h1>
- <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>Visão geral da sua equipe</p>
+ </div>
+ <p style={{ color: 'var(--avp-text-dim)', fontSize: 13, margin: 0 }}>Visão geral da sua equipe</p>
  </div>
  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
  <MuralNoticias />

@@ -51,7 +51,7 @@ export default function AlunoHeader({ whatsapp, aluno, siteConfig, corPrimaria =
  <PushButton />
 <MuralNoticias />
  <EventosWidget />
- <a href={`/aluno/${whatsapp}/perfil`} aria-label="Meu perfil" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', marginLeft: 4 }}>
+<a href={`/aluno/${whatsapp}/perfil`} aria-label="Meu perfil" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', marginLeft: 4 }}>
  <div aria-hidden="true" style={{ position: 'relative', width: 42, height: 42, flexShrink: 0 }}>
    <svg width="42" height="42" viewBox="0 0 42 42" style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
      <circle cx="21" cy="21" r={radius} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />

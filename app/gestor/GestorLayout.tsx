@@ -105,9 +105,9 @@ export default function GestorLayout({
 
  const sidebarW = colapsada ? 56 : 220
  const hoverCSS = `
- .pro-nav-item:hover { background: rgba(34,197,94,0.18) !important; color: #4ade80 !important; }
+ .pro-nav-item:hover { background: rgba(245,158,11,0.15) !important; color: #fbbf24 !important; }
  .pro-nav-item { transition: background 0.18s, color 0.18s !important; }
- .pro-nav-active { transition: background 0.18s, color 0.18s !important; }
+ .pro-nav-active { background: rgba(245,158,11,0.18) !important; color: #fbbf24 !important; transition: background 0.18s, color 0.18s !important; }
  `
 
  return (
@@ -137,7 +137,8 @@ export default function GestorLayout({
  width: isMobile ? 220 : sidebarW,
  flexShrink: 0,
  background: 'var(--avp-sidebar)',
- borderRight: '1px solid var(--avp-border)',
+ borderRight: '1px solid rgba(245,158,11,0.3)',
+ borderTop: '3px solid #f59e0b',
  display: 'flex', flexDirection: 'column',
  position: 'fixed', top: 0, bottom: 0, left: 0,
  zIndex: 350,
@@ -164,7 +165,7 @@ export default function GestorLayout({
  style={{ padding: '14px 20px', borderBottom: '1px solid var(--avp-border)', flexShrink: 0, background: 'none', border: 'none', width: '100%', cursor: 'pointer', textAlign: 'left' as const }}
 >
  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
- <div style={{ width: 40, height: 40, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, background: 'linear-gradient(135deg, #22c55e, #4f46e5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15, border: '2px solid rgba(74,222,128,0.45)', boxShadow: '0 0 14px rgba(34,197,94,0.35), 0 0 6px rgba(79,70,229,0.25)' }}>
+ <div style={{ width: 40, height: 40, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, background: 'linear-gradient(135deg, #f59e0b, #d97706)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15, border: '2px solid rgba(251,191,36,0.6)', boxShadow: '0 0 14px rgba(245,158,11,0.4), 0 0 6px rgba(217,119,6,0.3)' }}>
  {fotoPerfil
  ? <img src={fotoPerfil} alt={nomeGestor} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
  : <span style={{ color: '#fff' }}>{nomeGestor.charAt(0).toUpperCase()}</span>
@@ -172,7 +173,7 @@ export default function GestorLayout({
  </div>
  <div style={{ minWidth: 0 }}>
  <p style={{ fontWeight: 600, fontSize: 13, color: 'var(--avp-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }}>{nomeGestor}</p>
- <p style={{ fontSize: 11, color: 'var(--avp-pro)', margin: 0, fontWeight: 600, letterSpacing: '0.04em' }}>Plano PRO</p>
+ <p style={{ fontSize: 11, color: '#fbbf24', margin: 0, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Plano PRO</p>
  </div>
  </div>
  </button>

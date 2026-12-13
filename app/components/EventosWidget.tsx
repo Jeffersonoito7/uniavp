@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 type Evento = { id: string; titulo: string; descricao: string; cidade: string; data_hora: string; imagem_url?: string }
 
@@ -33,11 +34,8 @@ export default function EventosWidget() {
  setPopup(null)
  }
 
- return (
- <>
- {/* Popup automático de evento próximo */}
- {popup && (
- <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}
+ const popupNode = popup ? createPortal(
+ <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}
  onClick={fecharPopup}>
  <div style={{ background: 'var(--avp-card)', borderRadius: 16, overflow: 'hidden', maxWidth: 440, width: '100%', boxShadow: '0 16px 64px rgba(0,0,0,0.6)' }}
  onClick={e => e.stopPropagation()}>
@@ -63,8 +61,13 @@ export default function EventosWidget() {
  </button>
  </div>
  </div>
- </div>
- )}
+ </div>,
+ document.body
+ ) : null
+
+ return (
+ <>
+ {popupNode}
 
  {/* Botão do widget */}
  {eventos.length> 0 && (
