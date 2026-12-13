@@ -137,23 +137,23 @@ export async function criarCobrancaPix(params: {
 export async function consultarPagamento(txid: string): Promise<{ status: string; pago: boolean }> {
   const token = await getToken()
 
-  // Tenta cobv (com vencimento) primeiro; se não achar, tenta cob (simples, sem CPF/CNPJ)
-  const { status: httpCobv, data: dataCobv } = await httpsRequest(`${BASE}/v2/cobv/${txid}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  })
-  // EFI retorna { status: 404 } (número) quando a cobv não existe — só aceita string
-  const cobvStatus = (dataCobv as any)?.status
-  logger.info(`[efi] cobv/${txid} http=${httpCobv} status=${JSON.stringify(cobvStatus)}`)
-  if (cobvStatus && typeof cobvStatus === 'string') {
-    return { status: cobvStatus, pago: cobvStatus === 'CONCLUIDA' }
-  }
-
+  // Tenta cob (PIX imediato) primeiro — é o tipo usado pelo sistema.
+  // Fallback para cobv (PIX com vencimento) caso o txid não exista em cob.
   const { status: httpCob, data: dataCob } = await httpsRequest(`${BASE}/v2/cob/${txid}`, {
     headers: { Authorization: `Bearer ${token}` },
   })
   const cobStatus = (dataCob as any)?.status
-  const statusStr = typeof cobStatus === 'string' ? cobStatus : 'DESCONHECIDO'
-  logger.info(`[efi] cob/${txid} http=${httpCob} status=${JSON.stringify(cobStatus)} => ${statusStr}`)
+  logger.info(`[efi] cob/${txid} http=${httpCob} status=${JSON.stringify(cobStatus)}`)
+  if (cobStatus && typeof cobStatus === 'string') {
+    return { status: cobStatus, pago: cobStatus === 'CONCLUIDA' }
+  }
+
+  const { status: httpCobv, data: dataCobv } = await httpsRequest(`${BASE}/v2/cobv/${txid}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  const cobvStatus = (dataCobv as any)?.status
+  const statusStr = typeof cobvStatus === 'string' ? cobvStatus : 'DESCONHECIDO'
+  logger.info(`[efi] cobv/${txid} http=${httpCobv} status=${JSON.stringify(cobvStatus)} => ${statusStr}`)
   return { status: statusStr, pago: statusStr === 'CONCLUIDA' }
 }
 
