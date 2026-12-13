@@ -424,6 +424,11 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  {/* ── LINK PARCEIRO ── */}
  <LinkParceiroCard alunoId={aluno.id} linkAtual={aluno.link_externo ?? null} whatsapp={aluno.whatsapp} baseUrl={baseUrl} />
 
+ {/* ── PRO TEASER (logo após os cards de nível, visível para FREE) ── */}
+ {!moduloAtivo && !ehPrAtivo && (
+   <ProTeaser totalIndicados={totalIndicadosReal ?? 0} />
+ )}
+
  {/* ── AULAS AO VIVO ── */}
  {(aulasVivo ?? []).length> 0 && (
  <div style={{ marginBottom: 28 }}>
@@ -631,10 +636,6 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
  />
  )}
 
- {/* ── PRO TEASER ── */}
- {!moduloAtivo && (
- <ProTeaser totalIndicados={totalIndicadosReal ?? 0} />
- )}
 
  {/* ── MÓDULOS ── */}
  {!moduloAtivo && (
