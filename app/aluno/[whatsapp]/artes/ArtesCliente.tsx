@@ -5,7 +5,7 @@ import ImageCropModal from '@/app/components/ImageCropModal'
 type Template = {
  id: string; tipo: string; titulo: string; arte_url: string | null;
  foto_x: number | null; foto_y: number | null; foto_largura: number | null; foto_altura: number | null;
- foto_redondo: boolean | null; formato: string | null; ativo?: boolean | null;
+ foto_redondo: boolean | null; foto_sobre_template?: boolean | null; formato: string | null; ativo?: boolean | null;
  texto_ativo?: boolean | null; texto_template?: string | null;
  texto_x?: number | null; texto_y?: number | null; texto_tamanho?: number | null;
  texto_cor?: string | null; texto_negrito?: boolean | null; texto_alinhamento?: string | null; texto_sombra?: boolean | null;
@@ -175,9 +175,11 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  const fotoH = Math.round(h * (templateSelecionado.foto_altura ?? 0) / 100)
  const usaAreaEspecifica = fotoW> 0 && fotoH> 0 && (fotoW < w * 0.9 || fotoH < h * 0.9)
 
+ // Helper: recorta e posiciona a foto conforme config do template
+ function desenharFoto() {
  if (usaAreaEspecifica) {
  ctx.save()
- if (templateSelecionado.foto_redondo) {
+ if (templateSelecionado!.foto_redondo) {
  ctx.beginPath()
  ctx.arc(fotoX + fotoW / 2, fotoY + fotoH / 2, Math.min(fotoW, fotoH) / 2, 0, Math.PI * 2)
  } else {
@@ -185,7 +187,6 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  ctx.rect(fotoX, fotoY, fotoW, fotoH)
  }
  ctx.clip()
- // Reescala a foto para caber na área específica
  const areaScale = Math.max(fotoW / foto.width, fotoH / foto.height) * cropZoom
  const adw = foto.width * areaScale
  const adh = foto.height * areaScale
@@ -194,25 +195,33 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  ctx.drawImage(foto, ax, ay, adw, adh)
  ctx.restore()
  } else {
- // Foto preenche o canvas inteiro — template cria a moldura
  ctx.drawImage(foto, imgX, imgY, dw, dh)
  }
+ }
 
- // Template por cima — usa proxy para evitar CORS
+ // Carrega o template PNG via proxy
+ let art: HTMLImageElement
  const proxyUrl = `/api/proxy-image?url=${encodeURIComponent(templateSelecionado.arte_url)}`
  try {
- const art = await carregarImagem(proxyUrl, 'anonymous')
- ctx.drawImage(art, 0, 0, w, h)
+ art = await carregarImagem(proxyUrl, 'anonymous')
  } catch {
- // fallback direto
  try {
- const art = await carregarImagem(templateSelecionado.arte_url, 'anonymous')
- ctx.drawImage(art, 0, 0, w, h)
+ art = await carregarImagem(templateSelecionado.arte_url, 'anonymous')
  } catch {
  setErro('Não foi possível carregar a arte. Verifique se a URL é pública.')
  setGerando(false)
  return
  }
+ }
+
+ if (templateSelecionado.foto_sobre_template) {
+ // Arte com fundo sólido: template primeiro, foto recortada por cima
+ ctx.drawImage(art!, 0, 0, w, h)
+ desenharFoto()
+ } else {
+ // Padrão: foto primeiro, template com transparência por cima
+ desenharFoto()
+ ctx.drawImage(art!, 0, 0, w, h)
  }
 
  // Texto de sobreposição com o nome do consultor
@@ -400,7 +409,13 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  onPointerUp={endDrag}
  onPointerLeave={endDrag}
 >
- {/* FOTO — área específica ou canvas inteiro, igual ao canvas */}
+ {/* Arte com fundo sólido: template por baixo, foto por cima */}
+ {templateSelecionado?.foto_sobre_template && templateSelecionado.arte_url && (
+ <img src={templateSelecionado.arte_url} alt="Template" draggable={false}
+ style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'fill', pointerEvents: 'none' }} />
+ )}
+
+ {/* FOTO */}
  {fotoLocal && <FotoPreview
  fotoLocal={fotoLocal}
  template={templateSelecionado}
@@ -409,8 +424,8 @@ export default function ArtesCliente({ templates, nomeAluno, fotoInicial }: { te
  panBgY={panBgY}
  />}
 
- {/* TEMPLATE PNG — sobrepõe a foto, partes transparentes revelam a foto */}
- {templateSelecionado?.arte_url && (
+ {/* Template com transparência (modo padrão): por cima da foto */}
+ {templateSelecionado?.arte_url && !templateSelecionado.foto_sobre_template && (
  <img src={templateSelecionado.arte_url} alt="Template" draggable={false}
  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'fill', pointerEvents: 'none' }} />
  )}

@@ -67,17 +67,19 @@ export async function PUT(req: NextRequest) {
 
   for (const t of body) {
     if (!t.id) continue
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const payload: any = {
+      titulo: t.titulo, tipo: t.tipo, arte_url: t.arte_url,
+      foto_x: t.foto_x, foto_y: t.foto_y, foto_largura: t.foto_largura, foto_altura: t.foto_altura,
+      foto_redondo: t.foto_redondo, foto_sobre_template: t.foto_sobre_template ?? false, ativo: t.ativo,
+      texto_ativo: t.texto_ativo ?? false, texto_template: t.texto_template ?? null,
+      texto_fonte: t.texto_fonte ?? null,
+      texto_x: t.texto_x ?? null, texto_y: t.texto_y ?? null, texto_tamanho: t.texto_tamanho ?? null,
+      texto_cor: t.texto_cor ?? null, texto_negrito: t.texto_negrito ?? null,
+      texto_alinhamento: t.texto_alinhamento ?? null, texto_sombra: t.texto_sombra ?? null,
+    }
     let query = adminClient.from('artes_templates')
-      .update({
-        titulo: t.titulo, tipo: t.tipo, arte_url: t.arte_url,
-        foto_x: t.foto_x, foto_y: t.foto_y, foto_largura: t.foto_largura, foto_altura: t.foto_altura,
-        foto_redondo: t.foto_redondo, ativo: t.ativo,
-        texto_ativo: t.texto_ativo ?? false, texto_template: t.texto_template ?? null,
-        texto_fonte: t.texto_fonte ?? null,
-        texto_x: t.texto_x ?? null, texto_y: t.texto_y ?? null, texto_tamanho: t.texto_tamanho ?? null,
-        texto_cor: t.texto_cor ?? null, texto_negrito: t.texto_negrito ?? null,
-        texto_alinhamento: t.texto_alinhamento ?? null, texto_sombra: t.texto_sombra ?? null,
-      })
+      .update(payload)
       .eq('id', t.id)
     if (ctx.tenantId) query = query.eq('tenant_id', ctx.tenantId)
     await query

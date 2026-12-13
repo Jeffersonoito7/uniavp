@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 type Template = {
  id: string; tipo: string; titulo: string; arte_url: string | null;
  foto_x: number | null; foto_y: number | null; foto_largura: number | null; foto_altura: number | null;
- foto_redondo: boolean | null; ativo: boolean | null; formato: string | null;
+ foto_redondo: boolean | null; foto_sobre_template?: boolean | null; ativo: boolean | null; formato: string | null;
  texto_ativo?: boolean | null; texto_template?: string | null;
  texto_fonte?: string | null; texto_x?: number | null; texto_y?: number | null; texto_tamanho?: number | null;
  texto_cor?: string | null; texto_negrito?: boolean | null; texto_alinhamento?: string | null; texto_sombra?: boolean | null;
@@ -242,6 +242,12 @@ export default function ArtesCliente({ inicial }: { inicial: Template[] }) {
  onChange={e => atualizar(t.id, 'foto_redondo', e.target.checked)}
  style={{ width: 15, height: 15, accentColor: 'var(--avp-green)' }} />
  <span style={{ fontSize: 13, color: 'var(--avp-text-dim)' }}>Foto em formato circular</span>
+ </label>
+ <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+ <input type="checkbox" checked={t.foto_sobre_template ?? false}
+ onChange={e => atualizar(t.id, 'foto_sobre_template', e.target.checked)}
+ style={{ width: 15, height: 15, accentColor: 'var(--avp-blue)' }} />
+ <span style={{ fontSize: 13, color: 'var(--avp-text-dim)' }}>Arte com fundo solido (foto encaixada por cima da arte)</span>
  </label>
 
  {/* ── Configurações do texto sobreposto ── */}
