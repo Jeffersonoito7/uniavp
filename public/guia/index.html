@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidade AVP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#02A153;--bg:#f5f7fa;--white:#fff;--text:#1a1f2e;--muted:#6b7a8e;--border:#e3e7ef;--gold:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* HEADER */
+.app-header{background:var(--white);border-bottom:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;gap:20px}
+.app-icon{width:72px;height:72px;background:var(--g);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff;flex-shrink:0}
+.app-meta h1{font-size:22px;font-weight:800;color:var(--text)}
+.app-meta p{font-size:14px;color:var(--muted);margin-top:3px}
+.app-meta .badges{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;border:1px solid;color:var(--muted);border-color:var(--border);background:var(--bg)}
+.badge.g{color:var(--g);border-color:#02A15340;background:#02A15310}
+
+.stats-row{display:flex;gap:0;background:var(--white);border-bottom:1px solid var(--border)}
+.stat{flex:1;text-align:center;padding:14px 0;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-val{font-size:22px;font-weight:800;color:var(--text)}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ABOUT */
+.about{max-width:860px;margin:0 auto;padding:48px 32px 0;text-align:center}
+.about h2{font-size:28px;font-weight:800;color:var(--text);margin-bottom:12px}
+.about p{font-size:16px;color:var(--muted);line-height:1.75;max-width:620px;margin:0 auto}
+
+/* FEATURES ALTERNADAS */
+.features{max-width:960px;margin:0 auto;padding:40px 32px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:none}
+.row.rev .phone-col{order:2}
+.row.rev .text-col{order:1}
+
+/* PHONE */
+.phone-col{display:flex;justify-content:center}
+.phone{width:220px;background:#0a0d14;border:2px solid #1e2a3a;border-radius:32px;overflow:hidden;box-shadow:0 16px 48px #0004}
+.pnotch{height:20px;background:#0a0d14;display:flex;align-items:center;justify-content:center}
+.pnotch-bar{width:52px;height:4px;background:#1e2a3a;border-radius:4px}
+.pscreen{background:#060810}
+.sh{background:#0d1520;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e2a3a}
+.sh-logo{font-size:9px;font-weight:800;color:#fff}
+.sh-pro{background:var(--g);color:#fff;font-size:7px;font-weight:700;padding:2px 6px;border-radius:4px}
+.sh-pro.gold{background:var(--gold);color:#000}
+.sb{padding:9px;background:#060810;min-height:320px}
+.shero{background:linear-gradient(135deg,#02A15318,#060a0e);border:1px solid #02A15322;border-radius:9px;padding:10px;margin-bottom:8px}
+.sh-greet{font-size:8px;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.sh-name{font-size:13px;font-weight:800;color:#fff}
+.sh-name em{font-style:normal;color:var(--g)}
+.sh-sub{font-size:8px;color:#6b8299}
+.pbar{height:3px;background:#1e2a3a;border-radius:3px;margin-top:6px;overflow:hidden}
+.pfill{height:100%;background:var(--g);border-radius:3px}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.mini-c{background:#0d1520;border:1px solid #1e2a3a;border-radius:7px;padding:7px}
+.mini-lbl{font-size:7px;color:#6b8299;text-transform:uppercase;letter-spacing:.3px}
+.mini-val{font-size:11px;font-weight:800;color:#fff;margin-top:1px}
+.module-row{background:#0d1520;border:1px solid #1e2a3a;border-radius:7px;padding:7px;margin-bottom:5px}
+.mod-top{display:flex;justify-content:space-between;align-items:center}
+.mod-name{font-size:10px;font-weight:700;color:#fff}
+.mod-pct{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px}
+.mod-pct.done{background:var(--g);color:#fff}
+.mod-pct.wip{background:#1e2a3a;color:#6b8299}
+.mod-sub{font-size:8px;color:#6b8299;margin-top:2px}
+.live-card{background:#0d1520;border:1px solid #02A15328;border-radius:7px;padding:8px;margin-bottom:5px}
+.live-top{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--g);flex-shrink:0;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.live-plat{font-size:8px;font-weight:700;color:var(--g)}
+.live-title{font-size:10px;font-weight:700;color:#fff}
+.live-time{font-size:8px;color:#6b8299;margin-top:1px}
+.live-btn{background:var(--g);color:#fff;font-size:8px;font-weight:700;padding:4px 8px;border-radius:5px;display:inline-block;margin-top:4px}
+.doc-row{display:flex;align-items:center;gap:7px;background:#0d1520;border:1px solid #1e2a3a;border-radius:7px;padding:7px;margin-bottom:4px}
+.doc-ico{width:26px;height:26px;background:#1e2a3a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.doc-name{font-size:9px;font-weight:700;color:#fff}
+.doc-desc{font-size:8px;color:#6b8299}
+.doc-dl{font-size:8px;color:var(--g);font-weight:700;margin-left:auto;white-space:nowrap}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.art-thumb{background:#1e2a3a;border-radius:5px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:14px}
+.bnav{background:#0d1520;border-top:1px solid #1e2a3a;display:flex;justify-content:space-around;padding:5px 0}
+.ni{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:6px;color:#6b8299}
+.ni.a{color:var(--g)}
+.ni-ic{font-size:11px}
+.compare-row{display:flex;flex-direction:column;gap:4px;padding:0 4px}
+.plan-mini{background:#0d1520;border:1px solid #1e2a3a;border-radius:8px;padding:8px}
+.plan-mini.pro{border-color:#f59e0b40}
+.plan-nm{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.plan-nm.free{color:#6b8299}
+.plan-nm.pro{color:var(--gold)}
+.plan-li{font-size:8px;color:#6b8299;padding:2px 0;border-bottom:1px solid #1e2a3a;display:flex;gap:4px}
+.plan-li:last-child{border:none}
+.plan-ck{color:var(--g);flex-shrink:0}
+.plan-ck.g{color:var(--gold)}
+.plan-ck.x{color:#1e2a3a}
+
+/* TEXT */
+.sec-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.text-col h2{font-size:26px;font-weight:800;color:var(--text);margin-bottom:12px;line-height:1.25}
+.text-col p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:16px}
+.list{list-style:none}
+.list li{font-size:14px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.list li:last-child{border:none}
+.ck{color:var(--g);font-weight:700;flex-shrink:0}
+.tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:4px;vertical-align:middle}
+.tag.n{background:#02A15315;color:var(--g)}
+.tag.p{background:#f59e0b15;color:var(--gold)}
+
+/* ACCESS */
+.access{max-width:860px;margin:0 auto;padding:0 32px 64px;text-align:center}
+.access-url{display:inline-block;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 32px;font-size:17px;font-weight:700;color:var(--g);margin-top:16px}
+.access-sub{font-size:14px;color:var(--muted);margin-top:10px}
+
+@media(max-width:720px){
+  .row,.row.rev{grid-template-columns:1fr;text-align:center}
+  .row.rev .phone-col,.row.rev .text-col{order:unset}
+  .row .phone-col{order:0}
+  .app-header{padding:16px}
+  .features{padding:24px 20px}
+  .about{padding:32px 20px 0}
+  .stats-row .stat{padding:10px 0}
+  .stat-val{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="app-icon">U</div>
+  <div class="app-meta">
+    <h1>Universidade AVP</h1>
+    <p>Auto Vale Prevencoes &mdash; Plataforma de treinamento exclusiva para consultores</p>
+    <div class="badges">
+      <span class="badge g">Educacao</span>
+      <span class="badge">Plataforma Web + PWA</span>
+      <span class="badge">Acesso gratuito</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-val">2.406</div><div class="stat-lbl">Consultores</div></div>
+  <div class="stat"><div class="stat-val">57</div><div class="stat-lbl">Aulas</div></div>
+  <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">Modulos</div></div>
+  <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Ao vivo</div></div>
+  <div class="stat"><div class="stat-val">14</div><div class="stat-lbl">Artes</div></div>
+  <div class="stat"><div class="stat-val">12</div><div class="stat-lbl">Alunos PRO</div></div>
+</div>
+
+<div class="about">
+  <h2>O que e a Universidade AVP?</h2>
+  <p>A plataforma de treinamento exclusiva dos consultores da <strong>Auto Vale Prevencoes</strong>. Todo consultor cadastrado tem acesso gratuito a trilha completa de formacao, aulas ao vivo, documentos oficiais e muito mais. Funciona no celular e no computador, e pode ser instalada como app na tela inicial.</p>
+</div>
+
+<div class="features">
+
+  <div class="row">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">UNIVERSIDADE AVP</div><div class="sh-pro">PRO</div></div>
+          <div class="sb">
+            <div class="shero">
+              <div class="sh-greet">Boa tarde</div>
+              <div class="sh-name">Ola, <em>Consultor</em></div>
+              <div class="sh-sub">8 de 57 aulas concluidas</div>
+              <div class="pbar"><div class="pfill" style="width:14%"></div></div>
+            </div>
+            <div class="mini-cards">
+              <div class="mini-c"><div class="mini-lbl">Nivel</div><div class="mini-val">Iniciante</div></div>
+              <div class="mini-c"><div class="mini-lbl">Sequencia</div><div class="mini-val">5 dias</div></div>
+            </div>
+            <div class="module-row">
+              <div class="mod-top"><div class="mod-name">Modulo 2 &mdash; Captacao</div><div class="mod-pct wip">40%</div></div>
+              <div class="mod-sub">Continuar: Aula 3 de 7</div>
+              <div class="pbar" style="margin-top:5px"><div class="pfill" style="width:40%"></div></div>
+            </div>
+            <div class="module-row" style="opacity:.5">
+              <div class="mod-top"><div class="mod-name">Modulo 3 &mdash; Tecnicas de Venda</div><div class="mod-pct wip">0%</div></div>
+              <div class="mod-sub" style="color:#3a4a5a">Bloqueado</div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="ni a"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Tela inicial</div>
+      <h2>Seu painel personalizado</h2>
+      <p>Logo ao entrar voce ve seu progresso, de onde parou, seu nivel de evolucao e quantos dias seguidos esta estudando.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>Progresso geral da trilha em tempo real</li>
+        <li><span class="ck">&#10003;</span>Botao "Continuar" leva direto para a aula certa</li>
+        <li><span class="ck">&#10003;</span>Nivel: Iniciante, Intermediario, Avancado <span class="tag n">NOVO</span></li>
+        <li><span class="ck">&#10003;</span>Sequencia de dias de acesso (streak)</li>
+        <li><span class="ck">&#10003;</span>Modulos futuros ja aparecem, mas bloqueados ate chegar a hora</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row rev">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">Trilha de Treinamento</div></div>
+          <div class="sb">
+            <div class="module-row" style="border-color:#02A15340">
+              <div class="mod-top"><div class="mod-name">Mod 1 &mdash; Primeiros Passos</div><div class="mod-pct done">100%</div></div>
+              <div class="mod-sub">6 / 6 aulas</div>
+              <div class="pbar" style="margin-top:5px"><div class="pfill" style="width:100%"></div></div>
+            </div>
+            <div class="module-row">
+              <div class="mod-top"><div class="mod-name">Mod 2 &mdash; Captacao</div><div class="mod-pct wip">40%</div></div>
+              <div class="mod-sub">3 / 7 aulas</div>
+              <div class="pbar" style="margin-top:5px"><div class="pfill" style="width:40%"></div></div>
+            </div>
+            <div class="module-row" style="opacity:.5">
+              <div class="mod-top"><div class="mod-name">Mod 3 &mdash; Tecnicas de Venda</div><div class="mod-pct wip">0%</div></div>
+              <div class="mod-sub" style="color:#3a4a5a">Bloqueado</div>
+            </div>
+            <div class="module-row" style="opacity:.35">
+              <div class="mod-top"><div class="mod-name">Mod 4 &mdash; Objecoes</div><div class="mod-pct wip">0%</div></div>
+              <div class="mod-sub" style="color:#3a4a5a">Bloqueado</div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="ni"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni a"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Modulos</div>
+      <h2>57 aulas organizadas em 8 modulos</h2>
+      <p>A trilha e progressiva: o proximo modulo so abre quando o anterior e concluido. Assim o aprendizado e solido, sem pular etapas.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>8 modulos do basico ao avancado</li>
+        <li><span class="ck">&#10003;</span>57 aulas em video com materiais de apoio</li>
+        <li><span class="ck">&#10003;</span>Progresso salvo automaticamente</li>
+        <li><span class="ck">&#10003;</span>Certificado digital ao concluir o Modulo 1</li>
+        <li><span class="ck">&#10003;</span>Niveis Iniciante, Intermediario e Avancado <span class="tag n">NOVO</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">Aulas ao Vivo</div></div>
+          <div class="sb">
+            <div class="live-card">
+              <div class="live-top"><div class="live-dot"></div><div class="live-plat">Zoom &mdash; Proxima</div></div>
+              <div class="live-title">Aula Dezembro 2026</div>
+              <div class="live-time">20/12/2026, 10h00 &middot; 60 min</div>
+              <div class="live-btn">Entrar na aula</div>
+            </div>
+            <div class="live-card" style="opacity:.75;border-color:#1e2a3a">
+              <div class="live-top"><div class="live-dot" style="background:#3a4a5a;animation:none"></div><div class="live-plat" style="color:#6b8299">Google Meet &mdash; Gravacao</div></div>
+              <div class="live-title">Volume compensa inabilidade</div>
+              <div class="live-time">08/08/2026 &middot; 60 min</div>
+              <div style="background:#1e2a3a;color:#6b8299;font-size:7px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px">Ver gravacao</div>
+            </div>
+            <div class="live-card" style="opacity:.55;border-color:#1e2a3a">
+              <div class="live-top"><div class="live-dot" style="background:#3a4a5a;animation:none"></div><div class="live-plat" style="color:#6b8299">Google Meet &mdash; Gravacao</div></div>
+              <div class="live-title">UNIAVP &mdash; Abertura de Turma</div>
+              <div class="live-time">27/05/2026 &middot; 60 min</div>
+              <div style="background:#1e2a3a;color:#6b8299;font-size:7px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px">Ver gravacao</div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="ni a"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Aulas ao vivo</div>
+      <h2>Treinamentos ao vivo pelo Zoom e Google Meet</h2>
+      <p>Participe de aulas ao vivo com as liderancas da Auto Vale. Acontecem pelo Zoom ou Google Meet. Nao pode ao vivo? A gravacao fica disponivel logo apos.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>Aulas agendadas com data e horario exatos</li>
+        <li><span class="ck">&#10003;</span>Um toque para entrar pelo Zoom ou Google Meet</li>
+        <li><span class="ck">&#10003;</span>Gravacoes ficam disponiveis para rever quando quiser</li>
+        <li><span class="ck">&#10003;</span>Notificacao automatica antes de comecar <span class="tag n">NOVO</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row rev">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">Documentos</div></div>
+          <div class="sb">
+            <div class="doc-row"><div class="doc-ico">&#128196;</div><div><div class="doc-name">Manual do Consultor</div><div class="doc-desc">Guia completo de atendimento</div></div><div class="doc-dl">Baixar</div></div>
+            <div class="doc-row"><div class="doc-ico">&#127912;</div><div><div class="doc-name">Manual da Marca AVP</div><div class="doc-desc">Cores, fontes, logo</div></div><div class="doc-dl">Baixar</div></div>
+            <div class="doc-row"><div class="doc-ico">&#128203;</div><div><div class="doc-name">Script de Abordagem</div><div class="doc-desc">Roteiro de captacao</div></div><div class="doc-dl">Baixar</div></div>
+            <div class="doc-row"><div class="doc-ico">&#128202;</div><div><div class="doc-name">Tabela de Planos AVP</div><div class="doc-desc">Coberturas e valores 2026</div></div><div class="doc-dl">Baixar</div></div>
+          </div>
+          <div class="bnav">
+            <div class="ni a"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Documentos</div>
+      <h2>Material oficial sempre atualizado</h2>
+      <p>Todos os documentos da empresa em um unico lugar. Manuais, scripts e tabelas de planos atualizados pela gestao, disponiveis para baixar direto pelo celular.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>Manual do Consultor</li>
+        <li><span class="ck">&#10003;</span>Manual de uso da Marca AVP</li>
+        <li><span class="ck">&#10003;</span>Script de abordagem e captacao</li>
+        <li><span class="ck">&#10003;</span>Tabela de planos e coberturas 2026</li>
+        <li><span class="ck">&#10003;</span>Download direto no celular, sem precisar de computador</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">Artes Prontas</div><div class="sh-pro gold">PRO</div></div>
+          <div class="sb">
+            <div style="font-size:8px;color:#6b8299;margin-bottom:7px">14 templates &mdash; foto personalizada com seu nome</div>
+            <div class="art-grid">
+              <div class="art-thumb">&#128737;</div>
+              <div class="art-thumb">&#128663;</div>
+              <div class="art-thumb">&#128226;</div>
+              <div class="art-thumb">&#128188;</div>
+              <div class="art-thumb">&#127775;</div>
+              <div class="art-thumb">&#128241;</div>
+              <div class="art-thumb">&#129309;</div>
+              <div class="art-thumb">&#128200;</div>
+              <div class="art-thumb" style="font-size:9px;color:#6b8299">+6</div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="ni a"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Artes prontas</div>
+      <h2>14 templates para postar nas redes <span class="tag n">NOVO</span></h2>
+      <p>Artes ja criadas com a identidade visual da AVP. So escolher, colocar sua foto e publicar. Nao precisa de designer.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>14 templates para Instagram e WhatsApp</li>
+        <li><span class="ck">&#10003;</span>Personalizacao automatica com nome e foto</li>
+        <li><span class="ck">&#10003;</span>Ja no padrao visual da Auto Vale Prevencoes</li>
+        <li><span class="ck">&#10003;</span>Novos templates adicionados pela gestao periodicamente</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row rev">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="pnotch"><div class="pnotch-bar"></div></div>
+        <div class="pscreen">
+          <div class="sh"><div class="sh-logo">Planos</div></div>
+          <div class="sb">
+            <div class="compare-row">
+              <div class="plan-mini">
+                <div class="plan-nm free">FREE &mdash; Gratuito</div>
+                <div class="plan-li"><span class="plan-ck">&#10003;</span>8 modulos, 57 aulas</div>
+                <div class="plan-li"><span class="plan-ck">&#10003;</span>Aulas ao vivo</div>
+                <div class="plan-li"><span class="plan-ck">&#10003;</span>Documentos oficiais</div>
+                <div class="plan-li"><span class="plan-ck">&#10003;</span>14 artes prontas</div>
+                <div class="plan-li"><span class="plan-ck">&#10003;</span>Certificado digital</div>
+                <div class="plan-li" style="color:#3a4a5a"><span class="plan-ck x">&mdash;</span>Painel de equipe</div>
+                <div class="plan-li" style="color:#3a4a5a"><span class="plan-ck x">&mdash;</span>Coach IA</div>
+              </div>
+              <div class="plan-mini pro">
+                <div class="plan-nm pro">PRO &mdash; Premium</div>
+                <div class="plan-li"><span class="plan-ck g">&#10003;</span>Tudo do FREE</div>
+                <div class="plan-li"><span class="plan-ck g">&#10003;</span>Painel de equipe</div>
+                <div class="plan-li"><span class="plan-ck g">&#10003;</span>Coach IA 24h</div>
+                <div class="plan-li"><span class="plan-ck g">&#10003;</span>Metricas de captacao</div>
+                <div class="plan-li"><span class="plan-ck g">&#10003;</span>Link de captacao proprio</div>
+              </div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="ni a"><div class="ni-ic">&#127968;</div>Inicio</div>
+            <div class="ni"><div class="ni-ic">&#128218;</div>Cursos</div>
+            <div class="ni a" style="color:var(--gold)"><div class="ni-ic">&#11088;</div>PRO</div>
+            <div class="ni"><div class="ni-ic">&#128100;</div>Perfil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-col">
+      <div class="sec-label">Planos</div>
+      <h2>FREE para todos. PRO para quem lidera.</h2>
+      <p>Todo consultor entra no FREE sem pagar nada. O PRO desbloqueia ferramentas de gestao de equipe para quem quer crescer mais rapido.</p>
+      <ul class="list">
+        <li><span class="ck">&#10003;</span>FREE: acesso a tudo que precisa para se formar</li>
+        <li><span class="ck">&#10003;</span>PRO: painel para gerenciar a propria equipe</li>
+        <li><span class="ck">&#10003;</span>PRO: Coach IA para tirar duvidas 24h por dia</li>
+        <li><span class="ck">&#10003;</span>PRO: link de captacao proprio com rastreamento</li>
+        <li><span class="ck">&#10003;</span>Hoje 2.406 consultores &mdash; 12 ja sao PRO</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="access">
+  <div class="sec-label" style="text-align:center">Como acessar</div>
+  <h2 style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px">Pelo celular ou computador</h2>
+  <p style="font-size:14px;color:var(--muted)">Abra no Safari (iPhone) ou Chrome (Android). Entre com o e-mail e senha do cadastro.</p>
+  <div class="access-url">uniavp.autovaleprevencoes.org.br</div>
+  <div class="access-sub">Um aviso na tela vai orientar como instalar o icone na tela inicial do celular.</div>
+</div>
+
+</body>
+</html>
