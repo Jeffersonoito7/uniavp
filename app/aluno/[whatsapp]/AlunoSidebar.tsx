@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookOpen, MessageSquare, ShoppingBag, UserCircle, CreditCard, Home, Trophy, Menu, X } from 'lucide-react'
+import { BookOpen, MessageSquare, ShoppingBag, UserCircle, CreditCard, Home, Trophy, Menu, X, Video } from 'lucide-react'
 
 type Props = {
   whatsapp: string
@@ -11,9 +11,10 @@ type Props = {
   corPrimaria: string
   mostrarCarteira: boolean
   isPreview?: boolean
+  temAulaVivo?: boolean
 }
 
-export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria, mostrarCarteira, isPreview }: Props) {
+export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria, mostrarCarteira, isPreview, temAulaVivo }: Props) {
   const pathname = usePathname()
   const base = `/aluno/${whatsapp}`
   const pv = isPreview ? '?preview=1' : ''
@@ -28,6 +29,7 @@ export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria,
     { href: `${base}${pv}`, label: 'Início', Icon: Home },
     { href: `${base}${pv}#modulos`, label: 'Meus Cursos', Icon: BookOpen },
     { href: `${base}${pv}#ranking`, label: 'Ranking', Icon: Trophy },
+    ...(temAulaVivo ? [{ href: `${base}${pv}#ao-vivo`, label: 'Ao Vivo', Icon: Video }] : []),
     { href: `${base}/forum${pv}`, label: 'Fórum', Icon: MessageSquare },
     { href: `${base}/loja${pv}`, label: 'Loja', Icon: ShoppingBag },
     ...(mostrarCarteira ? [{ href: `${base}/carteira${pv}`, label: 'Carteira', Icon: CreditCard }] : []),

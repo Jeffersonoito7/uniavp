@@ -379,6 +379,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
      corPrimaria={siteConfig.corPrimaria}
      mostrarCarteira={mostrarCarteira}
      isPreview={isAdminPreview}
+     temAulaVivo={(aulasVivo ?? []).length > 0}
    />
 
    {/* Conteudo principal */}
@@ -424,7 +425,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  {/* ── AULAS AO VIVO ── */}
  {(aulasVivo ?? []).length> 0 && (
- <div style={{ marginBottom: 28 }}>
+ <div id="ao-vivo" style={{ marginBottom: 28 }}>
  <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 12 }}>Aulas ao Vivo</p>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
  {(aulasVivo ?? []).map((aula: any) => {

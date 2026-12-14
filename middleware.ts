@@ -96,6 +96,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/g/') ||
     pathname.startsWith('/c/') ||
     pathname.startsWith('/planos') ||
+    pathname.startsWith('/guia') ||
     pathname.startsWith('/api/') ||
     pathname.startsWith('/verificar/') ||
     pathname.startsWith('/upgrade') ||
