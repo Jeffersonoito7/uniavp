@@ -18,7 +18,9 @@ export async function POST(req: NextRequest) {
 
   const host = req.headers.get('host') || ''
   const origin = `https://${host}`
-  const dest = redirectTo || `${origin}/redefinir-senha`
+  // Rota o link pelo callback server-side para evitar falha de PKCE no cliente
+  // (admin.generateLink nao cria code_verifier, o callback faz a troca server-side)
+  const dest = redirectTo || `${origin}/api/auth/callback?next=/redefinir-senha`
   const adminClient = createServiceRoleClient()
 
   const { data, error } = await adminClient.auth.admin.generateLink({

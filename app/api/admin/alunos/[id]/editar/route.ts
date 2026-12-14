@@ -53,6 +53,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const userId = (aluno as any).user_id as string | null
 
+  // Atualizar e-mail no Supabase Auth se mudou
+  const emailAntigo = (aluno as any).email as string | null
+  if (userId && email && email !== emailAntigo) {
+    await adminClient.auth.admin.updateUserById(userId, { email })
+  }
+
   // Troca de senha por ÚLTIMO (após o update ter sido validado/gravado).
   // Mantém o fallback por email usado na rota de consultores: se o user_id do
   // banco estiver dessincronizado, localiza o auth user pelo email e corrige.
