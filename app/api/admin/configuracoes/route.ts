@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 import { getTenantId } from '@/lib/tenant'
 import { audit, getIp } from '@/lib/audit'
 
@@ -12,14 +13,11 @@ export async function PUT(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  const { data: superRecord } = await adminClient.from('super_admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord && !superRecord) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const host = req.headers.get('host') ?? ''
-  const tenantId = adminRecord?.tenant_id ?? await getTenantId(host)
+  const tenantId = ctx.tenantId ?? await getTenantId(host)
 
   let body: { chave: string; valor: string }[]
   try {
@@ -82,7 +80,7 @@ export async function PUT(req: NextRequest) {
     entidade: 'configuracoes',
     tenant_id: tenantId ?? null,
     usuario_id: user.id,
-    usuario_tipo: adminRecord ? 'admin' : 'super',
+    usuario_tipo: ctx.isSuperAdmin ? 'super' : 'admin',
     dados_novos: Object.fromEntries(body.map(({ chave, valor }) => [chave, valor])),
     ip: getIp(req),
   })

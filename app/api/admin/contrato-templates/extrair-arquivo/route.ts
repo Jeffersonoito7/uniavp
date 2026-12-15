@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 30
@@ -10,11 +11,8 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
 
   const admin = createServiceRoleClient()
-  const { data: adminRecord } = await admin.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  const { data: superRecord } = await admin.from('super_admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-  if (!adminRecord && !superRecord) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
+  const ctx = await getAdminContext(user.id, admin)
+  if (!ctx) return NextResponse.json({ error: 'Não autorizado' }, { status: 403 })
 
   const formData = await req.formData()
   const arquivo = formData.get('arquivo') as File | null

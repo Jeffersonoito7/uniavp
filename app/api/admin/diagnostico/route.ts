@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 // GET /api/admin/diagnostico?nome=Pablo
 // Retorna dados brutos do aluno e do gestor para diagnosticar PRO nao aparecendo
@@ -10,13 +11,10 @@ export async function GET(req: Request) {
   if (!user) return NextResponse.json({ error: 'nao autenticado' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const [{ data: adminRec }, { data: superRec }] = await Promise.all([
-    adminClient.from('admins').select('tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-    adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-  ])
-  if (!adminRec && !superRec) return NextResponse.json({ error: 'sem permissao' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'sem permissao' }, { status: 403 })
 
-  const tid = adminRec?.tenant_id ?? null
+  const tid = ctx.tenantId
   const { searchParams } = new URL(req.url)
   const nome = searchParams.get('nome') ?? ''
   if (!nome) return NextResponse.json({ error: 'passe ?nome=parte_do_nome' }, { status: 400 })

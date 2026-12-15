@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient()
@@ -7,14 +8,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!user) return NextResponse.json({ error: 'Nao autorizado.' }, { status: 401 })
 
   const adminClient = createServiceRoleClient()
-  const [{ data: adminRecord }, { data: superRecord }] = await Promise.all([
-    adminClient.from('admins').select('id, tenant_id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-    adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle(),
-  ])
-  if (!adminRecord && !superRecord) return NextResponse.json({ error: 'Nao autorizado.' }, { status: 403 })
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.json({ error: 'Nao autorizado.' }, { status: 403 })
 
   const { id } = await params
-  const tid = (adminRecord?.tenant_id ?? null) as string | null
+  const tid = ctx.tenantId
   const body = await req.json()
   const { nome, whatsapp, email, cpf, status, plano, plano_vencimento, nova_senha, nivel } = body as {
     nome: string; whatsapp: string; email: string; cpf: string | null
@@ -37,7 +35,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
     const userIdSenha = (aluno as any).user_id as string | null
     const ehProprioUsuario = userIdSenha && user.id === userIdSenha
-    const temPermissao = ehProprioUsuario || adminRecord || superRecord
+    const temPermissao = ehProprioUsuario || ctx
     if (!temPermissao) {
       return NextResponse.json({ error: 'Sem permissão para alterar a senha deste aluno.' }, { status: 403 })
     }

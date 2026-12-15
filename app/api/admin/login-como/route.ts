@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { getAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,15 +10,8 @@ export async function GET(req: NextRequest) {
   if (!user) return NextResponse.redirect(new URL('/entrar?p=adm', req.url))
 
   const adminClient = createServiceRoleClient()
-  const { data: adminRecord } = await adminClient.from('admins')
-    .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-
-  // Tambem aceita super admin
-  const { data: superRecord } = !adminRecord
-    ? await adminClient.from('super_admins').select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
-    : { data: null }
-
-  if (!adminRecord && !superRecord) return NextResponse.redirect(new URL('/entrar?p=adm', req.url))
+  const ctx = await getAdminContext(user.id, adminClient)
+  if (!ctx) return NextResponse.redirect(new URL('/entrar?p=adm', req.url))
 
   const whatsapp = req.nextUrl.searchParams.get('whatsapp')
   const tipo = req.nextUrl.searchParams.get('tipo') ?? 'free'
