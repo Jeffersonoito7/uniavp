@@ -12,7 +12,7 @@ export const maxDuration = 60
 
 // Roda diariamente — gerencia planos PRO: aviso de vencimento + suspensão + alerta de rede
 export async function GET(req: NextRequest) {
-  if (req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   }
 

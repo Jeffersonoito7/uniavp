@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   // Token aceito por retrocompatibilidade caso venha na query sem sufixo /pix.
   const token = req.nextUrl.searchParams.get('token')
   const expectedToken = process.env.EFI_WEBHOOK_TOKEN
-  if (expectedToken && token && !token.startsWith(expectedToken)) {
+  if (expectedToken && (!token || !token.startsWith(expectedToken))) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   }
 

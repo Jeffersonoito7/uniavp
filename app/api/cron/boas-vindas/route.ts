@@ -14,7 +14,7 @@ export const maxDuration = 60
 
 // Roda diariamente às 9h — envia mensagens de boas-vindas nos dias 1, 3, 7
 export async function GET(req: NextRequest) {
-  if (req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`)
+  if (!process.env.CRON_SECRET || req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`)
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
 
   const admin = createServiceRoleClient()

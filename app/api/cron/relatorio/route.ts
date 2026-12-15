@@ -91,7 +91,7 @@ async function enviarEmailRelatorio(para: string, nomeGestor: string, stats: {
 
 // Roda toda segunda-feira às 8h — relatório semanal para gestores e admin
 export async function GET(req: NextRequest) {
-  if (req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`)
+  if (!process.env.CRON_SECRET || req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`)
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
 
   const admin = createServiceRoleClient()

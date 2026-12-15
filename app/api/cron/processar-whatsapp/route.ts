@@ -9,7 +9,7 @@ export const maxDuration = 60
 type FilaMsg = { id: string; numero: string; mensagem: string; instancia: string | null; tentativas: number }
 
 export async function GET(req: NextRequest) {
-  if (req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || req.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
   }
 

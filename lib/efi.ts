@@ -134,7 +134,7 @@ export async function criarCobrancaPix(params: {
   return { pixCopiaECola: q.qrcode, qrcodeBase64: q.imagemQrcode, locId: c.loc.id }
 }
 
-export async function consultarPagamento(txid: string): Promise<{ status: string; pago: boolean }> {
+export async function consultarPagamento(txid: string): Promise<{ status: string; pago: boolean; valorPago?: number }> {
   const token = await getToken()
 
   // Tenta cob (PIX imediato) primeiro — é o tipo usado pelo sistema.
@@ -145,7 +145,9 @@ export async function consultarPagamento(txid: string): Promise<{ status: string
   const cobStatus = (dataCob as any)?.status
   logger.info(`[efi] cob/${txid} http=${httpCob} status=${JSON.stringify(cobStatus)}`)
   if (cobStatus && typeof cobStatus === 'string') {
-    return { status: cobStatus, pago: cobStatus === 'CONCLUIDA' }
+    const valorOriginal = (dataCob as any)?.valor?.original
+    const valorPago = valorOriginal !== undefined ? parseFloat(valorOriginal) : undefined
+    return { status: cobStatus, pago: cobStatus === 'CONCLUIDA', valorPago }
   }
 
   const { status: httpCobv, data: dataCobv } = await httpsRequest(`${BASE}/v2/cobv/${txid}`, {
@@ -154,7 +156,9 @@ export async function consultarPagamento(txid: string): Promise<{ status: string
   const cobvStatus = (dataCobv as any)?.status
   const statusStr = typeof cobvStatus === 'string' ? cobvStatus : 'DESCONHECIDO'
   logger.info(`[efi] cobv/${txid} http=${httpCobv} status=${JSON.stringify(cobvStatus)} => ${statusStr}`)
-  return { status: statusStr, pago: statusStr === 'CONCLUIDA' }
+  const valorOriginalV = (dataCobv as any)?.valor?.original
+  const valorPagoV = valorOriginalV !== undefined ? parseFloat(valorOriginalV) : undefined
+  return { status: statusStr, pago: statusStr === 'CONCLUIDA', valorPago: valorPagoV }
 }
 
 // ── BOLETO ────────────────────────────────────────────────────────────────

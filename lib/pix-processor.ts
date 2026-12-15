@@ -132,7 +132,7 @@ export async function processarPixTxid(
     if (tenantId) mpToken = await getMpAccessTokenTenant(tenantId, adminClient)
   }
 
-  const { pago } = isMpPaymentId(txid)
+  const { pago, valorPago } = isMpPaymentId(txid)
     ? await consultarPagamentoMP(txid, mpToken)
     : await consultarPagamento(txid)
   // Lança para que o webhook_event fique como 'erro' e seja reprocessado pelo cron.
@@ -147,6 +147,12 @@ export async function processarPixTxid(
     .maybeSingle()
 
   if (cobranca) {
+    // Rejeita se o valor pago divergir do cobrado em mais de R$ 0,01 (proteção contra fraude)
+    if (valorPago !== undefined && Math.abs(valorPago - Number(cobranca.valor)) > 0.01) {
+      log.error('valor pago diverge do cobrado', { txid, valorPago, valorEsperado: cobranca.valor })
+      throw new Error('valor_pago_incorreto')
+    }
+
     const { data: atualizado } = await adminClient.from('cobrancas')
       .update({ status: 'pago', pago_em: new Date().toISOString() })
       .eq('id', cobranca.id)
@@ -266,6 +272,12 @@ export async function processarPixTxid(
     .maybeSingle()
 
   if (pagGestor) {
+    // Rejeita se o valor pago divergir do cobrado em mais de R$ 0,01 (proteção contra fraude)
+    if (valorPago !== undefined && Math.abs(valorPago - Number(pagGestor.valor)) > 0.01) {
+      log.error('valor pago diverge do cobrado (gestor)', { txid, valorPago, valorEsperado: pagGestor.valor })
+      throw new Error('valor_pago_incorreto')
+    }
+
     // Tenta marcar o pagamento como pago (idempotente: só atualiza se ainda pendente).
     // Não retorna imediatamente se já estava pago — precisa garantir que o gestor
     // também foi ativado, pois uma falha entre as duas updates deixaria o usuário preso.

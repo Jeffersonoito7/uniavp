@@ -87,7 +87,7 @@ export async function criarCobrancaPixMP(params: {
   }
 }
 
-export async function consultarPagamentoMP(paymentId: string, accessToken?: string): Promise<{ status: string; pago: boolean }> {
+export async function consultarPagamentoMP(paymentId: string, accessToken?: string): Promise<{ status: string; pago: boolean; valorPago?: number }> {
   const res = await fetch(`${MP_BASE}/v1/payments/${paymentId}`, {
     headers: { Authorization: `Bearer ${getAccessToken(accessToken)}` },
   })
