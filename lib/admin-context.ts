@@ -7,7 +7,7 @@ export type AdminContext = {
 }
 
 const ctxCache = new Map<string, { ctx: AdminContext | null; ts: number }>()
-const CTX_TTL = 60_000 // 60 segundos
+const CTX_TTL = 60_000 // shortcut: in-memory cache, single-process only — use Redis if PM2 cluster mode
 
 // Retorna contexto do admin autenticado com tenant_id.
 // Reconhece tanto admins (com tenant) quanto super_admins (sem tenant, acesso global),
