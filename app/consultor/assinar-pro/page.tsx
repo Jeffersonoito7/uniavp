@@ -16,6 +16,7 @@ type Pagamento = {
 type Info = {
  jaEhPro: boolean
  valorPlano: number
+ valorCartao?: number
  valorAnual: number
  nomeSite?: string
  corPrimaria?: string
@@ -88,9 +89,9 @@ export default function AssinarProPage() {
  ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pag.pix_copia_cola)}&color=${(info?.corPrimaria || '#6366f1').replace('#', '')}&bgcolor=ffffff`
  : null
 
- const valorMensal = info?.valorPlano ?? 97
+ const valorMensal = info?.valorPlano ?? 69.9
+ const valorCartaoMensal = info?.valorCartao ?? 59.9
  const valorAnual = info?.valorAnual ?? Math.round(valorMensal * 12 * 0.824)
- const valorCartaoMensal = Math.round((valorAnual / 12) * 100) / 100
  const nomeSite = info?.nomeSite || 'Universidade'
  const nomePro = `${nomeSite} PRO`
  const cor = info?.corPrimaria || '#6366f1'
@@ -160,11 +161,11 @@ export default function AssinarProPage() {
  MELHOR OFERTA
  </div>
  <CreditCard size={24} style={{ color: '#22c55e', marginBottom: 10, display: 'block', margin: '0 auto 10px' }} />
- <p style={{ color: '#22c55e', fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>Cartão Anual</p>
+ <p style={{ color: '#22c55e', fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>Cartão Mensal</p>
  <p style={{ fontWeight: 900, fontSize: 26, color: '#fff', lineHeight: 1, marginBottom: 2 }}>
  R$ {valorCartaoMensal.toFixed(2).replace('.', ',')}
  </p>
- <p style={{ color: '#8a8fa3', fontSize: 11 }}>12x · {(12 * valorCartaoMensal).toFixed(2).replace('.', ',')} total</p>
+ <p style={{ color: '#8a8fa3', fontSize: 11 }}>/mês · renovação mensal</p>
  </button>
  </div>
  )}
@@ -214,7 +215,7 @@ export default function AssinarProPage() {
  <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Pagamento via cartão em andamento</p>
  <p style={{ color: '#8a8fa3', fontSize: 13, lineHeight: 1.6, marginBottom: 20 }}>
  Clique no botão abaixo para acessar a página de pagamento da Efí Bank.<br />
- Após pagar, o acesso PRO anual é liberado automaticamente.
+ Após pagar, o acesso PRO mensal é liberado automaticamente.
  </p>
  {pag!.payment_url && (
  <a href={pag!.payment_url} target="_blank" rel="noopener noreferrer"
@@ -224,7 +225,7 @@ export default function AssinarProPage() {
  </a>
  )}
  <div style={{ background: 'rgba(2,161,83,0.08)', border: '1px solid rgba(2,161,83,0.2)', borderRadius: 10, padding: '12px 16px', fontSize: 13, color: '#6ee7b7', lineHeight: 1.6 }}>
- Verificando confirmação do cartão... Assim que pago, o acesso PRO anual abre sozinho.
+ Verificando confirmação do cartão... Assim que pago, o acesso PRO mensal abre sozinho.
  </div>
  </div>
  )}
@@ -245,13 +246,13 @@ export default function AssinarProPage() {
  {opcao === 'cartao' && (
  <>
  <p style={{ color: '#8a8fa3', fontSize: 13, marginBottom: 16, lineHeight: 1.6 }}>
- Você será redirecionado para a página segura da Efí Bank para inserir os dados do cartão em 12x.
+ Você será redirecionado para a página segura da Efí Bank para inserir os dados do cartão.
  </p>
  <button onClick={() => gerarPagamento('cartao')} disabled={gerando} className="btn btn-green btn-full btn-lg" style={{ fontSize: 16 }}>
- {gerando ? 'Gerando link...' : `Pagar 12x R$ ${valorCartaoMensal.toFixed(2).replace('.', ',')} no cartão`}
+ {gerando ? 'Gerando link...' : `Pagar R$ ${valorCartaoMensal.toFixed(2).replace('.', ',')} no cartão`}
  </button>
  <p style={{ color: '#8a8fa3', fontSize: 11, marginTop: 10, textAlign: 'center' }}>
- Total: R$ {valorAnual.toFixed(2).replace('.', ',')} · 1 ano de acesso PRO
+ Renovação mensal · cancele quando quiser
  </p>
  </>
  )}

@@ -25,9 +25,14 @@ async function getAluno() {
 }
 
 async function getValorPlano(adminClient: any, tenantId: string | null): Promise<number> {
-  return getCfgNum('plano_pro_valor', tenantId, adminClient, 97)
+  return getCfgNum('plano_pro_valor', tenantId, adminClient, 69.9)
 }
 
+async function getValorCartao(adminClient: any, tenantId: string | null): Promise<number> {
+  return getCfgNum('plano_pro_valor_cartao', tenantId, adminClient, 59.9)
+}
+
+/** @deprecated mantido para retrocompatibilidade com GET que ainda expõe valorAnual */
 async function getValorAnual(adminClient: any, tenantId: string | null, valorMensal: number): Promise<number> {
   const anual = await getCfgNum('plano_pro_valor_anual', tenantId, adminClient, 0)
   return anual > 0 ? anual : Math.round(valorMensal * 12 * 0.824)
@@ -50,6 +55,7 @@ export async function GET() {
   const tenantIdGet: string | null = alunoCtxGet?.tenant_id ?? null
 
   const valorPlano = await getValorPlano(adminClient, tenantIdGet)
+  const valorCartaoGet = await getValorCartao(adminClient, tenantIdGet)
   const valorAnual = await getValorAnual(adminClient, tenantIdGet, valorPlano)
 
   // Verifica se já tem gestor ativo (já é PRO)
@@ -64,7 +70,7 @@ export async function GET() {
       getLimitePROGratuito(adminClient, tenantIdGet),
     ])
     const modoCobranca = await getModoCobranca(adminClient, tenantIdGet)
-    return NextResponse.json({ jaEhPro: true, valorPlano, valorAnual, prosIndicados, limiteGratuito, modoCobranca })
+    return NextResponse.json({ jaEhPro: true, valorPlano, valorCartao: valorCartaoGet, valorAnual, prosIndicados, limiteGratuito, modoCobranca })
   }
 
   // Verifica pagamento pendente
@@ -92,7 +98,7 @@ export async function GET() {
   const siteConfig = await getSiteConfig(host)
   const corPrimaria = siteConfig.corPrimaria || '#6366f1'
 
-  return NextResponse.json({ jaEhPro: false, valorPlano, valorAnual, ultimoPagamento: ultimoPag, whatsapp: aluno.whatsapp, nomeSite, corPrimaria })
+  return NextResponse.json({ jaEhPro: false, valorPlano, valorCartao: valorCartaoGet, valorAnual, ultimoPagamento: ultimoPag, whatsapp: aluno.whatsapp, nomeSite, corPrimaria })
 }
 
 export async function POST(req: Request) {
@@ -109,6 +115,7 @@ export async function POST(req: Request) {
   const tenantIdCtx: string | null = alunoCtx?.tenant_id ?? null
 
   const valorPlano = await getValorPlano(adminClient, tenantIdCtx)
+  const valorCartao = await getValorCartao(adminClient, tenantIdCtx)
   const valorAnual = await getValorAnual(adminClient, tenantIdCtx, valorPlano)
 
   // Verifica se já é PRO
@@ -202,12 +209,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    // ── CARTÃO ANUAL ─────────────────────────────────────────────────
+    // ── CARTÃO MENSAL ────────────────────────────────────────────────
     if (tipo === 'cartao') {
       const notifyUrl = `${process.env.NEXT_PUBLIC_APP_URL}/api/webhooks/efi/cartao?token=${process.env.EFI_WEBHOOK_TOKEN}`
       const { paymentUrl, chargeId } = await criarLinkCartaoAnual({
-        valor: valorAnual,
-        descricao: 'Assinatura Anual PRO',
+        valor: valorCartao,
+        descricao: 'Assinatura Mensal PRO',
         notificationUrl: notifyUrl,
       })
 
@@ -215,12 +222,12 @@ export async function POST(req: Request) {
         .insert({
           gestor_id: gestorId,
           aluno_id: aluno.id,
-          valor: valorAnual,
+          valor: valorCartao,
           status: 'pendente',
           tipo: 'cartao',
           payment_url: paymentUrl,
           charge_id: chargeId,
-          plano_meses: 12,
+          plano_meses: 1,
           vencimento: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
           ...(tenantId ? { tenant_id: tenantId } : {}),
         })

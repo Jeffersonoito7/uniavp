@@ -8,6 +8,7 @@ export type CfgChave =
   | 'logo_favicon_url'
   | 'whatsapp_admin'
   | 'plano_pro_valor'
+  | 'plano_pro_valor_cartao'
   | 'plano_pro_valor_anual'
   | 'pro_cobranca_modo'
   | 'pros_gratuito_limite'
