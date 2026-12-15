@@ -69,17 +69,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }
     let { error: errSenha } = await adminClient.auth.admin.updateUserById(authUserId, { password: nova_senha })
     if (errSenha) {
-      // user_id defasado — procura o auth user pelo email atual do aluno
+      // user_id defasado — varre 1 pagina de 1000 (caso raro; loop removido para evitar timeout)
       const emailBusca = (aluno as any).email as string | undefined
       let authEncontrado: string | null = null
-      let page = 1
-      while (!authEncontrado && page <= 50 && emailBusca) {
-        const { data: lista } = await adminClient.auth.admin.listUsers({ page, perPage: 1000 })
-        if (!lista?.users?.length) break
-        const encontrado = lista.users.find(u => u.email === emailBusca)
-        if (encontrado) { authEncontrado = encontrado.id; break }
-        if (lista.users.length < 1000) break
-        page++
+      if (emailBusca) {
+        const { data: lista } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
+        authEncontrado = lista?.users?.find(u => u.email === emailBusca)?.id ?? null
       }
       if (authEncontrado) {
         await (adminClient.from('alunos') as any).update({ user_id: authEncontrado }).eq('id', id)

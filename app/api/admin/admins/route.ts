@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
-import { getAdminContext } from '@/lib/admin-context'
+import { getAdminContext, invalidateAdminContext } from '@/lib/admin-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -93,7 +93,10 @@ export async function PUT(req: NextRequest) {
     }
 
     if (ativo !== undefined) {
+      const { data: target } = await adminClient.from('admins')
+        .select('user_id').eq('id', id).maybeSingle()
       await adminClient.from('admins').update({ ativo }).eq('id', id)
+      if (target?.user_id) invalidateAdminContext(target.user_id)
     }
 
     return NextResponse.json({ ok: true })

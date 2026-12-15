@@ -95,17 +95,12 @@ export async function PUT(req: NextRequest) {
     // Atualiza APENAS a senha (sem misturar email na mesma chamada — evita conflito com fluxo de confirmação)
     const { error: senhaErr } = await adminClient.auth.admin.updateUserById(authUserId, { password: nova_senha })
     if (senhaErr) {
-      // user_id no banco pode estar desatualizado — busca pelo email ANTIGO (que o auth ainda tem)
+      // user_id no banco pode estar desatualizado — varre 1 pagina de 1000 (caso raro; loop removido)
       const emailBusca = (dadosAnteriores?.email as string | undefined) ?? aluno.email
       let authEncontrado: string | null = null
-      let page = 1
-      while (!authEncontrado && page <= 50) {
-        const { data: lista } = await adminClient.auth.admin.listUsers({ page, perPage: 1000 })
-        if (!lista?.users?.length) break
-        const encontrado = lista.users.find(u => u.email === emailBusca)
-        if (encontrado) { authEncontrado = encontrado.id; break }
-        if (lista.users.length < 1000) break
-        page++
+      if (emailBusca) {
+        const { data: lista } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
+        authEncontrado = lista?.users?.find(u => u.email === emailBusca)?.id ?? null
       }
       if (authEncontrado) {
         await (adminClient.from('alunos') as any).update({ user_id: authEncontrado }).eq('id', id)
@@ -175,16 +170,9 @@ export async function DELETE(req: NextRequest) {
   if (aluno?.user_id) {
     await adminClient.auth.admin.deleteUser(aluno.user_id).catch(() => {})
   } else if (aluno?.email) {
-    let authExistente = null
-    let page = 1
-    while (!authExistente && page <= 50) {
-      const { data: lista } = await adminClient.auth.admin.listUsers({ page, perPage: 1000 })
-      if (!lista?.users?.length) break
-      authExistente = lista.users.find(u => u.email === aluno.email) ?? null
-      if (authExistente || lista.users.length < 1000) break
-      page++
-    }
-    if (authExistente) await adminClient.auth.admin.deleteUser(authExistente.id).catch(() => {})
+    const { data: lista } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
+    const found = lista?.users?.find(u => u.email === aluno.email)
+    if (found) await adminClient.auth.admin.deleteUser(found.id).catch(() => {})
   }
 
   await audit({
