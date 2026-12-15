@@ -112,6 +112,11 @@ export async function POST(req: NextRequest) {
       contarAlunosTenant(tenantId, adminClient),
     ])
     if (total >= limites.limiteConsultores) {
+      captureException(new Error('limite_consultores_atingido'), {
+        endpoint: 'POST /api/cadastro',
+        tenantId: tenantId ?? undefined,
+        extra: { total, limiteConsultores: limites.limiteConsultores },
+      })
       return NextResponse.json(
         { erro: 'Limite de consultores do plano atingido. Entre em contato com o suporte.' },
         { status: 403 }
