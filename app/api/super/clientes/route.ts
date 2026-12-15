@@ -1,6 +1,8 @@
 import { traduzirErro } from '@/lib/erros'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import type { Database } from '@/lib/database.types'
+type ClienteUpdate = Database['public']['Tables']['clientes']['Update']
 
 export const dynamic = 'force-dynamic'
 
@@ -33,8 +35,8 @@ export async function PUT(req: NextRequest) {
 
   const body = await req.json()
   const { id } = body
-  const CAMPOS_PERMITIDOS = ['nome', 'dominio', 'contato_nome', 'contato_whatsapp', 'contato_email', 'observacoes', 'gestor_ativo', 'limite_consultores', 'ativo'] as const
-  const fields = Object.fromEntries(CAMPOS_PERMITIDOS.filter(k => k in body).map(k => [k, body[k]]))
+  const CAMPOS_PERMITIDOS: (keyof ClienteUpdate)[] = ['nome', 'dominio', 'contato_nome', 'contato_whatsapp', 'contato_email', 'observacoes', 'gestor_ativo', 'limite_consultores', 'ativo']
+  const fields = CAMPOS_PERMITIDOS.reduce<ClienteUpdate>((acc, k) => { if (k in body) (acc as Record<string, unknown>)[k] = body[k]; return acc }, {})
   const { data, error } = await adminClient.from('clientes').update(fields).eq('id', id).select().single()
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 500 })
   return NextResponse.json(data)
