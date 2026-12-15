@@ -321,7 +321,7 @@ export async function processarPixTxid(
       if (updateErr) throw new Error(`Falha ao ativar gestor ${gestor.id}: ${updateErr.message}`)
 
       // Dupla escrita: espelha PRO em alunos (Fase 2 da migration gestores→alunos)
-      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch {}
+      try { await adminClient.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', gestor.whatsapp) } catch (e) { log.error('dupla escrita alunos PRO falhou', { err: String(e), gestor_id: gestor.id }) }
 
       await audit({
         acao: 'pagamento.confirmado',

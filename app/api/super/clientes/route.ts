@@ -32,7 +32,9 @@ export async function PUT(req: NextRequest) {
   if (!await getSuperAdmin(user, adminClient)) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
   const body = await req.json()
-  const { id, ...fields } = body
+  const { id } = body
+  const CAMPOS_PERMITIDOS = ['nome', 'dominio', 'contato_nome', 'contato_whatsapp', 'contato_email', 'observacoes', 'gestor_ativo', 'limite_consultores', 'ativo'] as const
+  const fields = Object.fromEntries(CAMPOS_PERMITIDOS.filter(k => k in body).map(k => [k, body[k]]))
   const { data, error } = await adminClient.from('clientes').update(fields).eq('id', id).select().single()
   if (error) return NextResponse.json({ error: traduzirErro(error) }, { status: 500 })
   return NextResponse.json(data)
