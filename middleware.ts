@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-
-const SUPABASE_PROJECT_REF = 'chntghqjogoqdhyuargf'
+import { createServerClient } from '@supabase/ssr'
 
 // Rate limiting em memória por instância edge (proteção básica contra abuso)
 // Chave: `${ip}:${endpoint}` → [contagem, timestamp janela]
@@ -34,14 +33,33 @@ function checkRateLimit(ip: string, pathname: string, method: string): { blocked
   return { blocked: false }
 }
 
-function hasSession(request: NextRequest): boolean {
-  return request.cookies.getAll().some(c =>
-    c.name.startsWith(`sb-${SUPABASE_PROJECT_REF}-auth-token`)
+// Renova o token do Supabase no middleware (único lugar onde cookies são mutáveis no SSR).
+// Retorna a response com os cookies atualizados e se há sessão válida.
+async function updateSession(request: NextRequest): Promise<{ response: NextResponse; hasUser: boolean }> {
+  let response = NextResponse.next({ request })
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() { return request.cookies.getAll() },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+          response = NextResponse.next({ request })
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+        },
+      },
+    }
   )
+
+  // getUser() valida o JWT e renova o access_token se necessário
+  const { data: { user } } = await supabase.auth.getUser()
+  return { response, hasUser: !!user }
 }
 
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const hostname = request.headers.get('host') || ''
   const method = request.method
@@ -62,20 +80,6 @@ export function middleware(request: NextRequest) {
         'Retry-After': String(rl.retryAfter ?? 60),
       },
     })
-  }
-
-  // ── Roteamento por subdomínio ───────────────────────────────────
-
-  // adm.dominio → painel admin
-  if (hostname.startsWith('adm.') && pathname === '/') {
-    if (!hasSession(request)) {
-      const url = new URL(request.url)
-      url.pathname = '/entrar'
-      return NextResponse.redirect(url)
-    }
-    const url = new URL(request.url)
-    url.pathname = '/admin'
-    return NextResponse.rewrite(url)
   }
 
   // ── Proteção de rotas (domínio principal) ───────────────────────
@@ -105,13 +109,28 @@ export function middleware(request: NextRequest) {
 
   if (isPublic) return NextResponse.next()
 
-  if (!hasSession(request)) {
+  // ── Roteamento por subdomínio ───────────────────────────────────
+  const { response, hasUser } = await updateSession(request)
+
+  // adm.dominio → painel admin
+  if (hostname.startsWith('adm.') && pathname === '/') {
+    if (!hasUser) {
+      const url = new URL(request.url)
+      url.pathname = '/entrar'
+      return NextResponse.redirect(url)
+    }
+    const url = new URL(request.url)
+    url.pathname = '/admin'
+    return NextResponse.rewrite(url)
+  }
+
+  if (!hasUser) {
     const url = new URL(request.url)
     url.pathname = '/entrar'
     return NextResponse.redirect(url)
   }
 
-  return NextResponse.next()
+  return response
 }
 
 export const config = {

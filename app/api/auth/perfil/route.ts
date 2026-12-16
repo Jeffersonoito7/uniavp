@@ -44,21 +44,16 @@ export async function GET(req: Request) {
     const { getSiteConfig } = await import('@/lib/site-config')
     const cfg = await getSiteConfig(host)
     const dominioFree = cfg.dominioCustomizado || host.replace(/^adm\./, '')
-    if (alunoRecord?.plano === 'pro') return NextResponse.json({ tipo: 'gestor', redirect: `https://${dominioFree}/pro` })
+    if (alunoRecord?.plano === 'pro' && alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `https://${dominioFree}/aluno/${alunoRecord.whatsapp}` })
+    if (alunoRecord?.plano === 'pro') return NextResponse.json({ tipo: 'gestor_inativo' })
     if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `https://${dominioFree}/aluno/${alunoRecord.whatsapp}` })
     return NextResponse.json({ tipo: 'acesso_negado' })
   }
 
   if (alunoRecord) {
-    if (alunoRecord.plano === 'pro') return NextResponse.json({ tipo: 'gestor', redirect: '/pro' })
-    if (alunoRecord.plano !== 'pro') {
-      // Upgrade pendente — aluno FREE que tentou acessar /pro
-      if (alunoRecord.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })
-      return NextResponse.json({ tipo: 'gestor_inativo' })
-    }
+    if (alunoRecord.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })
+    return NextResponse.json({ tipo: 'gestor_inativo' })
   }
-
-  if (alunoRecord?.whatsapp) return NextResponse.json({ tipo: 'aluno', redirect: `/aluno/${alunoRecord.whatsapp}` })
 
   return NextResponse.json({ tipo: null })
 }

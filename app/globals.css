@@ -134,7 +134,7 @@ html.light .stat-value-violet { color: #1e3a5f; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--avp-black); color: var(--avp-text); -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
-html { overflow-x: hidden; }
+html { overflow-x: clip; }
 body { min-height: 100vh; }
 .text-gradient { background: var(--grad-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .bg-gradient { background: var(--grad-brand); }

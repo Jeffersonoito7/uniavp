@@ -67,7 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
  }
  `}</style>
  </head>
- <body style={{ overflowX: 'hidden' }}>
+ <body style={{ overflowX: 'clip' }}>
  {/* Aplica tema antes da hidratação para evitar flash */}
  <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem('avp-theme')==='light'){var e=document.documentElement;e.classList.add('light');var v={'--avp-black':'#eef2f8','--avp-dark':'#e2e8f0','--avp-card':'#ffffff','--avp-card-hover':'#f5f7fb','--avp-border':'#d4dce9','--avp-text':'#111827','--avp-text-dim':'#6b7280','--avp-header-bg':'rgba(238,242,248,0.97)','--avp-sidebar':'#ffffff','--avp-bg':'#eef2f8','--avp-accent':'#1c6ef2'};Object.keys(v).forEach(function(k){e.style.setProperty(k,v[k])})}}catch(e){}})()` }} />
  <RegisterSW />

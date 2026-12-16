@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookOpen, MessageSquare, ShoppingBag, UserCircle, CreditCard, Home, Trophy, Menu, X, Video } from 'lucide-react'
+import { BookOpen, MessageSquare, ShoppingBag, UserCircle, CreditCard, Home, Trophy, Menu, X, Video, Library } from 'lucide-react'
 
 type Props = {
   whatsapp: string
@@ -30,6 +30,7 @@ export default function AlunoSidebar({ whatsapp, siteNome, logoUrl, corPrimaria,
     { href: `${base}${pv}#modulos`, label: 'Meus Cursos', Icon: BookOpen },
     { href: `${base}${pv}#ranking`, label: 'Ranking', Icon: Trophy },
     ...(temAulaVivo ? [{ href: `${base}${pv}#ao-vivo`, label: 'Ao Vivo', Icon: Video }] : []),
+    { href: `${base}/biblioteca${pv}`, label: 'Biblioteca do Poder', Icon: Library },
     { href: `${base}/forum${pv}`, label: 'Fórum', Icon: MessageSquare },
     { href: `${base}/loja${pv}`, label: 'Loja', Icon: ShoppingBag },
     ...(mostrarCarteira ? [{ href: `${base}/carteira${pv}`, label: 'Carteira', Icon: CreditCard }] : []),

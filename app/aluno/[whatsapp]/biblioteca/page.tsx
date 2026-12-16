@@ -23,9 +23,11 @@ export default async function BibliotecaPage({ params, searchParams }: { params:
  .select('*').eq('tenant_id', aluno.tenant_id ?? '').eq('ativo', true)
  .order('ordem').order('created_at', { ascending: false })
 
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ const typedItems = (items ?? []) as any[]
  return (
  <BibliotecaCliente
- items={items ?? []}
+ items={typedItems}
  whatsapp={params.whatsapp}
  alunoNome={aluno.nome}
  />

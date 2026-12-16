@@ -13,6 +13,7 @@ type Item = {
  categoria: string | null
  plano: string | null
  duracao: string | null
+ resumo_youtube_url: string | null
 }
 
 function getYouTubeId(url: string) {
@@ -74,6 +75,8 @@ function TipoIcon({ tipo }: { tipo: string | null }) {
 
 function CapaCard({ item, ativo, onClick }: { item: Item; ativo: boolean; onClick: () => void }) {
  const [hover, setHover] = useState(false)
+ const [capaErro, setCapaErro] = useState(false)
+ const semCapa = !item.capa_url || capaErro
 
  return (
  <button
@@ -89,15 +92,21 @@ function CapaCard({ item, ativo, onClick }: { item: Item; ativo: boolean; onClic
 >
  <div style={{
  width: '100%', aspectRatio: '2/3', borderRadius: 10, position: 'relative', overflow: 'hidden',
- background: item.capa_url
- ? `url(${item.capa_url}) center/cover`
- : 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
+ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
  boxShadow: ativo
  ? '0 0 0 2px #a78bfa, 0 12px 40px rgba(139,92,246,0.45)'
  : hover ? '0 12px 40px rgba(0,0,0,0.65)' : '0 4px 16px rgba(0,0,0,0.35)',
  transition: 'box-shadow 0.2s ease',
  }}>
- {!item.capa_url && (
+ {item.capa_url && !capaErro && (
+ <img
+ src={item.capa_url}
+ alt={item.titulo}
+ onError={() => setCapaErro(true)}
+ style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+ />
+ )}
+ {semCapa && (
  <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 10px' }}>
  <TipoIcon tipo={item.tipo} />
  <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', textAlign: 'center', lineHeight: 1.3 }}>{item.titulo}</span>
@@ -184,6 +193,13 @@ function Secao({ titulo, items, ativo, onSelect }: {
 export default function BibliotecaCliente({ items, whatsapp }: { items: Item[]; whatsapp: string; alunoNome: string }) {
  const [ativo, setAtivo] = useState<Item | null>(null)
  const [busca, setBusca] = useState('')
+ const [aba, setAba] = useState<'livro' | 'resumo'>('livro')
+
+ function selecionar(item: Item) {
+   setAtivo(item)
+   setAba('livro')
+   window.scrollTo({ top: 0, behavior: 'smooth' })
+ }
 
  const filtrados = busca
  ? items.filter(i =>
@@ -292,7 +308,38 @@ export default function BibliotecaCliente({ items, whatsapp }: { items: Item[]; 
  </button>
  </div>
  </div>
- <Player item={ativo} />
+ {/* Abas Livro / Resumo */}
+ {ativo.resumo_youtube_url && (
+ <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+ <button onClick={() => setAba('livro')} style={{
+ background: aba === 'livro' ? 'rgba(167,139,250,0.2)' : 'transparent',
+ border: `1px solid ${aba === 'livro' ? 'rgba(167,139,250,0.5)' : 'rgba(255,255,255,0.1)'}`,
+ borderRadius: 6, padding: '4px 10px', color: aba === 'livro' ? '#a78bfa' : '#6b7280',
+ cursor: 'pointer', fontSize: 11, fontWeight: 600,
+ }}>Ouvir Livro</button>
+ <button onClick={() => setAba('resumo')} style={{
+ background: aba === 'resumo' ? 'rgba(167,139,250,0.2)' : 'transparent',
+ border: `1px solid ${aba === 'resumo' ? 'rgba(167,139,250,0.5)' : 'rgba(255,255,255,0.1)'}`,
+ borderRadius: 6, padding: '4px 10px', color: aba === 'resumo' ? '#a78bfa' : '#6b7280',
+ cursor: 'pointer', fontSize: 11, fontWeight: 600,
+ }}>Ouvir Resumo</button>
+ </div>
+ )}
+ {(aba === 'livro' || !ativo.resumo_youtube_url)
+ ? <Player item={ativo} />
+ : (() => {
+ const id = getYouTubeId(ativo.resumo_youtube_url!)
+ if (!id) return <p style={{ color: '#888', fontSize: 12 }}>Link de resumo inválido</p>
+ return (
+ <div style={{ borderRadius: 8, overflow: 'hidden', aspectRatio: '16/9', width: '100%', maxHeight: 180 }}>
+ <iframe width="100%" height="100%"
+ src={`https://www.youtube.com/embed/${id}?autoplay=1`}
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+ allowFullScreen style={{ border: 'none', display: 'block' }} />
+ </div>
+ )
+ })()
+ }
  </div>
  </div>
  </div>
@@ -307,7 +354,7 @@ export default function BibliotecaCliente({ items, whatsapp }: { items: Item[]; 
  </p>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 18 }}>
  {filtrados.map(item => (
- <CapaCard key={item.id} item={item} ativo={ativo?.id === item.id} onClick={() => setAtivo(item)} />
+ <CapaCard key={item.id} item={item} ativo={ativo?.id === item.id} onClick={() => selecionar(item)} />
  ))}
  </div>
  {filtrados.length === 0 && (
@@ -322,7 +369,7 @@ export default function BibliotecaCliente({ items, whatsapp }: { items: Item[]; 
  ) : (
  <>
  {porCategoria.map(({ cat, items: catItems }) => (
- <Secao key={cat} titulo={cat} items={catItems} ativo={ativo} onSelect={setAtivo} />
+ <Secao key={cat} titulo={cat} items={catItems} ativo={ativo} onSelect={selecionar} />
  ))}
  {items.length === 0 && (
  <div style={{ textAlign: 'center', padding: '80px 0', color: '#4b5563' }}>
