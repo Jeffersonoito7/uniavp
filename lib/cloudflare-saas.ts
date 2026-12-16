@@ -43,8 +43,6 @@ export async function adicionarCustomHostname(
           type: 'dv',
           settings: { min_tls_version: '1.2', http2: 'on' },
           bundle_method: 'ubiquitous',
-          // wildcard cobre *.dominio além do domínio raiz — 1 entrada, $2/mês em vez de $8
-          wildcard: true,
         },
       }),
     })

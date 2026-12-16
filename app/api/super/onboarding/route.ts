@@ -59,7 +59,6 @@ export async function POST(req: NextRequest) {
   if (dominio_proprio) {
     if (!/^[a-z0-9][a-z0-9.\-]{1,253}$/.test(dominio_proprio))
       return NextResponse.json({ error: 'dominio_proprio inválido' }, { status: 400 })
-    // Um único registro wildcard cobre *.dominio_proprio e dominio_proprio ($2/mês em vez de $8)
     const cf = await adicionarCustomHostname(dominio_proprio)
     if (cf.ok) {
       // Escreve cf_hostnames antes de tenant_domains — se falhar, nenhum registro fica órfão
@@ -69,21 +68,21 @@ export async function POST(req: NextRequest) {
       if (dbErr) {
         resultados.push(`⚠️ CF registrado mas banco falhou: ${dbErr.message} — remova manualmente o ID ${cf.id} no CF`)
       } else {
-        // Registra no roteador todos os subdomínios que o wildcard CF cobre
         const subdomainsProprios = [dominio_proprio, `adm.${dominio_proprio}`, `free.${dominio_proprio}`, `pro.${dominio_proprio}`]
         await registrarDominiosTenant(cliente_id, subdomainsProprios).catch(() => {})
         cnameDominiosProprios.push({ hostname: dominio_proprio, cnameTarget: cf.cnameTarget })
-        resultados.push(`✅ Cloudflare for SaaS: *.${dominio_proprio} (wildcard, status: ${cf.status})`)
+        resultados.push(`✅ Cloudflare for SaaS: ${dominio_proprio} (status: ${cf.status})`)
       }
     } else {
       resultados.push(`⚠️ Cloudflare for SaaS: ${cf.error}`)
     }
 
     if (cnameDominiosProprios.length > 0) {
-      resultados.push('📋 Instrua o cliente a criar estes CNAMEs no DNS do domínio próprio dele:')
+      resultados.push('Instrua o cliente a criar CNAMEs no DNS do domínio próprio dele:')
       resultados.push(`   CNAME  ${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
-      resultados.push(`   CNAME  *.${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
-      resultados.push('   (O wildcard cobre adm., free., pro. e qualquer subdomínio futuro)')
+      resultados.push(`   CNAME  adm.${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
+      resultados.push(`   CNAME  free.${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
+      resultados.push(`   CNAME  pro.${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
     }
   }
 
