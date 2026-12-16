@@ -74,7 +74,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  const [clientes, setClientes] = useState<Cliente[]>(inicial)
  const [aba, setAba] = useState<'dashboard' | 'clientes' | 'novo' | 'testar' | 'cobranca' | 'boleto_avulso' | 'configuracoes' | 'planos' | 'implantacao' | 'contratos' | 'monitoramento' | 'nfse' | 'pix'>('dashboard')
  const [onboardingId, setOnboardingId] = useState<string | null>(null)
- const [onboardingForm, setOnboardingForm] = useState({ admin_email: '', admin_nome: '', dominio: '', whatsapp_instancia: '' })
+ const [onboardingForm, setOnboardingForm] = useState({ admin_email: '', admin_nome: '', dominio: '', dominio_proprio: '', whatsapp_instancia: '' })
  const [onboardingMsg, setOnboardingMsg] = useState<string[]>([])
  const [onboardingLoading, setOnboardingLoading] = useState(false)
  const [isMobile, setIsMobile] = useState(false)
@@ -637,7 +637,7 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  <p style={{ fontSize: 11, color: `${C.dim}80`, marginTop: 4 }}>Desde {c.created_at ? new Date(c.created_at).toLocaleDateString('pt-BR') : '—'}</p>
  </div>
  <div style={{ display: 'flex', gap: 6, flexShrink: 0, flexWrap: 'wrap' }}>
- <button onClick={() => { setOnboardingId(c.id); setOnboardingForm({ admin_email: c.contato_email || '', admin_nome: c.contato_nome || '', dominio: c.dominio || '', whatsapp_instancia: c.whatsapp_instancia || '' }); setOnboardingMsg([]) }}
+ <button onClick={() => { setOnboardingId(c.id); setOnboardingForm({ admin_email: c.contato_email || '', admin_nome: c.contato_nome || '', dominio: c.dominio || '', dominio_proprio: '', whatsapp_instancia: c.whatsapp_instancia || '' }); setOnboardingMsg([]) }}
  style={{ ...btn, display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', fontSize: 12 }}>
  {Icons.rocket} Onboarding
  </button>
@@ -1736,7 +1736,8 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
  {[
  { label: 'Nome do Admin *', key: 'admin_nome', type: 'text', placeholder: 'Nome do responsável' },
  { label: 'E-mail do Admin *', key: 'admin_email', type: 'email', placeholder: 'admin@empresa.com.br' },
- { label: 'Domínio (opcional)', key: 'dominio', type: 'text', placeholder: 'uni.empresa.com.br' },
+ { label: 'Subdomínio na plataforma (opcional)', key: 'dominio', type: 'text', placeholder: 'uni.empresa.universidadeppm.com.br' },
+ { label: 'Domínio próprio do cliente (opcional)', key: 'dominio_proprio', type: 'text', placeholder: 'universidade.empresaxyz.com.br' },
  { label: 'Instância WhatsApp (Evolution API)', key: 'whatsapp_instancia', type: 'text', placeholder: 'ex: assoc-xyz' },
  ].map(f => (
  <div key={f.key}>

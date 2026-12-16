@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import { registrarDominiosTenant } from '@/lib/tenant'
 import { SERVIDOR_IP } from '@/lib/constants'
+import { adicionarCustomHostname } from '@/lib/cloudflare-saas'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
     .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
   if (!sa) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
-  const { cliente_id, admin_email, admin_nome, dominio, whatsapp_instancia } = await req.json()
+  const { cliente_id, admin_email, admin_nome, dominio, dominio_proprio, whatsapp_instancia } = await req.json()
   if (!cliente_id || !admin_email || !admin_nome)
     return NextResponse.json({ error: 'cliente_id, admin_email e admin_nome são obrigatórios' }, { status: 400 })
 
@@ -51,6 +52,39 @@ export async function POST(req: NextRequest) {
       console.error('[onboarding] Falha ao registrar domínios no banco:', e)
     })
     resultados.push(`✅ Domínios registrados: ${dominios.join(', ')}`)
+  }
+
+  // ── 2c. Domínio próprio do cliente (Cloudflare for SaaS) ──────
+  let cnameDominiosProprios: { hostname: string; cnameTarget: string }[] = []
+  if (dominio_proprio) {
+    if (!/^[a-z0-9][a-z0-9.\-]{1,253}$/.test(dominio_proprio))
+      return NextResponse.json({ error: 'dominio_proprio inválido' }, { status: 400 })
+    // Um único registro wildcard cobre *.dominio_proprio e dominio_proprio ($2/mês em vez de $8)
+    const cf = await adicionarCustomHostname(dominio_proprio)
+    if (cf.ok) {
+      // Escreve cf_hostnames antes de tenant_domains — se falhar, nenhum registro fica órfão
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error: dbErr } = await (adminClient as any).from('tenant_cf_hostnames')
+        .upsert({ tenant_id: cliente_id, hostname: dominio_proprio, cf_hostname_id: cf.id, status: cf.status }, { onConflict: 'hostname' })
+      if (dbErr) {
+        resultados.push(`⚠️ CF registrado mas banco falhou: ${dbErr.message} — remova manualmente o ID ${cf.id} no CF`)
+      } else {
+        // Registra no roteador todos os subdomínios que o wildcard CF cobre
+        const subdomainsProprios = [dominio_proprio, `adm.${dominio_proprio}`, `free.${dominio_proprio}`, `pro.${dominio_proprio}`]
+        await registrarDominiosTenant(cliente_id, subdomainsProprios).catch(() => {})
+        cnameDominiosProprios.push({ hostname: dominio_proprio, cnameTarget: cf.cnameTarget })
+        resultados.push(`✅ Cloudflare for SaaS: *.${dominio_proprio} (wildcard, status: ${cf.status})`)
+      }
+    } else {
+      resultados.push(`⚠️ Cloudflare for SaaS: ${cf.error}`)
+    }
+
+    if (cnameDominiosProprios.length > 0) {
+      resultados.push('📋 Instrua o cliente a criar estes CNAMEs no DNS do domínio próprio dele:')
+      resultados.push(`   CNAME  ${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
+      resultados.push(`   CNAME  *.${dominio_proprio}  →  ${cnameDominiosProprios[0].cnameTarget}`)
+      resultados.push('   (O wildcard cobre adm., free., pro. e qualquer subdomínio futuro)')
+    }
   }
 
   // Subdomínios que serão configurados no Vercel e no DNS
