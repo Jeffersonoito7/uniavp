@@ -19,10 +19,12 @@ export default async function SuperPage() {
  .select('id, nome').eq('user_id', user.id).eq('ativo', true).maybeSingle()
  if (!sa) redirect('/super/login')
 
+ const agora = new Date().toISOString()
  const [
  { data: clientesRaw },
  { count: totalAlunos },
- { count: totalGestores },
+ { count: totalProPagante },
+ { count: totalTrialAtivo },
  { count: totalAdmins },
  { count: totalModulos },
  { count: totalAulas },
@@ -32,7 +34,8 @@ export default async function SuperPage() {
  ] = await Promise.all([
  adminClient.from('clientes').select('*').order('created_at'),
  adminClient.from('alunos').select('*', { count: 'exact', head: true }),
- (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro'),
+ (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').or(`trial_expira_em.is.null,trial_expira_em.lt.${agora}`),
+ (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').gte('trial_expira_em', agora),
  adminClient.from('admins').select('*', { count: 'exact', head: true }),
  adminClient.from('modulos').select('*', { count: 'exact', head: true }),
  adminClient.from('aulas').select('*', { count: 'exact', head: true }),
@@ -58,7 +61,7 @@ export default async function SuperPage() {
  <SuperDashboard
  nome={sa.nome}
  clientes={clientes}
- stats={{ totalAlunos: totalAlunos ?? 0, totalGestores: totalGestores ?? 0, totalAdmins: totalAdmins ?? 0, totalModulos: totalModulos ?? 0, totalAulas: totalAulas ?? 0 }}
+ stats={{ totalAlunos: totalAlunos ?? 0, totalGestores: totalProPagante ?? 0, totalTrialAtivo: totalTrialAtivo ?? 0, totalAdmins: totalAdmins ?? 0, totalModulos: totalModulos ?? 0, totalAulas: totalAulas ?? 0 }}
  recentesAlunos={recentesAlunos ?? []}
  configs={(configs ?? []).map(c => ({ ...c, valor: c.valor != null ? String(c.valor) : null }))}
  />

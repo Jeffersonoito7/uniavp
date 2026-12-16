@@ -7,7 +7,7 @@ import { TogglePill } from '@/app/components/TogglePill'
 import { FileCheck2, Building2, ShieldCheck, RefreshCw, XCircle, CheckCircle2, AlertTriangle, Upload, Eye, EyeOff, Trash2 } from 'lucide-react'
 
 type Cliente = { id: string; nome: string; dominio: string | null; ativo: boolean | null; contato_nome: string | null; contato_whatsapp: string | null; contato_email: string | null; observacoes: string | null; created_at: string | null; gestor_ativo: boolean | null; limite_consultores: number | null; cpf_cnpj?: string | null; sede_mei?: string | null; cnpj_mei?: string | null; mensalidade?: number | null; status_pagamento?: string | null; vencimento_dia?: number | null; pix_txid?: string | null; ultimo_pagamento?: string | null; whatsapp_instancia?: string | null; pro_modo?: string | null; pro_valor?: number | null }
-type Stats = { totalAlunos: number; totalGestores: number; totalAdmins: number; totalModulos: number; totalAulas: number }
+type Stats = { totalAlunos: number; totalGestores: number; totalTrialAtivo: number; totalAdmins: number; totalModulos: number; totalAulas: number }
 type Config = { chave: string; valor: string | null; descricao?: string | null }
 type PlanoSaaS = { id: string; nome: string; descricao: string; preco: number; preco_label?: string; gestor_ativo: boolean; limite_consultores: number; destaque: boolean; ativo: boolean; recursos: string[] }
 
@@ -479,9 +479,10 @@ export default function SuperDashboard({ nome, clientes: inicial, stats, recente
 
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12, marginBottom: 24 }}>
  {[
- { label: 'FREE', valor: stats.totalAlunos, color: '#1c6ef2' },
- { label: 'PRO', valor: stats.totalGestores, color: '#f59e0b' },
- { label: 'Admins', valor: stats.totalAdmins, color: '#22c55e' },
+ { label: 'Total', valor: stats.totalAlunos, color: '#1c6ef2' },
+ { label: 'PRO pagante', valor: stats.totalGestores, color: '#22c55e' },
+ { label: 'Trial ativo', valor: stats.totalTrialAtivo, color: '#f59e0b' },
+ { label: 'Admins', valor: stats.totalAdmins, color: '#6366f1' },
  { label: 'Módulos', valor: stats.totalModulos, color: '#3b82f6' },
  { label: 'Aulas', valor: stats.totalAulas, color: '#a855f7' },
  ].map(s => (
