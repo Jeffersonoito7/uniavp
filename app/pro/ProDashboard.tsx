@@ -636,7 +636,7 @@ export default function ProDashboard({
  </div>
  )}
 
- <ProLayout aba={aba} setAba={handleSetAba} nomeGestor={gestor.nome} fotoPerfil={fotoPerfilAtual} painelGestao={(gestor as any).painel_gestao === true}>
+ <ProLayout aba={aba} setAba={handleSetAba} nomeGestor={gestor.nome} fotoPerfil={fotoPerfilAtual} painelGestao={(gestor as any).painel_gestao === true} whatsappGestor={gestor.whatsapp}>
 
  {/* ── DASHBOARD ── */}
  {aba === 'dashboard' && (

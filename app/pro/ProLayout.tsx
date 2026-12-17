@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
-import { Users, Calendar, Smartphone, Menu, X, ChevronLeft, ChevronRight, LayoutDashboard, BookOpen, Palette, UserCircle, Video, BarChart2 } from 'lucide-react'
+import { Users, Calendar, Smartphone, Menu, X, ChevronLeft, ChevronRight, LayoutDashboard, BookOpen, Palette, UserCircle, Video, BarChart2, Library } from 'lucide-react'
 import SupportChat from '@/app/components/SupportChat'
 import ThemeToggle from '@/app/components/ThemeToggle'
 
@@ -23,6 +23,7 @@ export default function ProLayout({
  nomeGestor,
  fotoPerfil,
  painelGestao,
+ whatsappGestor,
 }: {
  children: React.ReactNode
  aba: string
@@ -30,6 +31,7 @@ export default function ProLayout({
  nomeGestor: string
  fotoPerfil?: string | null
  painelGestao?: boolean
+ whatsappGestor?: string
 }) {
  const [siteNome, setSiteNome] = useState('')
  const [siteLogoUrl, setSiteLogoUrl] = useState('')
@@ -192,6 +194,22 @@ export default function ProLayout({
  </button>
  )
  })}
+ {whatsappGestor && (
+   <a href={`/aluno/${whatsappGestor}/biblioteca`}
+     className="pro-nav-item"
+     title={colapsada && !isMobile ? 'Biblioteca' : undefined}
+     style={{
+       display: 'flex', alignItems: 'center', gap: colapsada && !isMobile ? 0 : 10,
+       padding: colapsada && !isMobile ? '10px 0' : '10px 12px',
+       justifyContent: colapsada && !isMobile ? 'center' : 'flex-start',
+       borderRadius: 9, cursor: 'pointer', border: 'none',
+       color: 'var(--avp-text-dim)', fontWeight: 400, fontSize: 14,
+       width: '100%', textDecoration: 'none',
+     }}>
+     <Library size={18} />
+     {(!colapsada || isMobile) && <span>Biblioteca</span>}
+   </a>
+ )}
  {painelGestao && (
    <a href="/pro/painel-equipe"
      className="pro-nav-item"
