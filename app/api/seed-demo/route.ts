@@ -146,7 +146,7 @@ export async function GET(req: NextRequest) {
   }
 
   return NextResponse.json({ ok: true, log, instrucoes: {
-    gestor: { email: 'carlos.gestor@uniavp.demo', senha: DEMO_PASSWORD, link: '/gestor' },
+    gestor: { email: 'carlos.gestor@uniavp.demo', senha: DEMO_PASSWORD, link: '/pro' },
     consultor: { email: 'ana.consultora@uniavp.demo', senha: DEMO_PASSWORD, link: '/login' },
     admin: 'Acesse /admin para ver o módulo e os usuários criados',
   }})

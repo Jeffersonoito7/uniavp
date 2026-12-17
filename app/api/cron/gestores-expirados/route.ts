@@ -39,12 +39,15 @@ export async function GET(req: NextRequest) {
     return limiteCache.get(key)!
   }
 
-  // ── 1. Busca PROs ativos com plano ativo (não trial) ─────────────
+  // ── 1. Busca apenas PROs com ação pendente: vence em ≤3 dias ou já expirado
+  // Filtra no banco para não iterar sobre todos os PROs (evita timeout)
+  const daqui3dias = new Date(agora.getTime() + 3 * 86400000).toISOString()
   const { data: gestores } = await (admin.from('alunos') as any)
     .select('gestor_id, nome, whatsapp, plano_vencimento, status_assinatura, indicado_por_gestor_id, tenant_id')
     .eq('plano', 'pro')
     .eq('status_assinatura', 'ativo')
     .not('plano_vencimento', 'is', null)
+    .lte('plano_vencimento', daqui3dias)
 
   for (const g of gestores ?? []) {
     const vencimento = new Date(g.plano_vencimento)

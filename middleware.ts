@@ -69,6 +69,13 @@ export async function middleware(request: NextRequest) {
     return new NextResponse(null, { status: 404 })
   }
 
+  // Redirect legado: /gestor/* → /pro/*
+  if (pathname === '/gestor' || pathname.startsWith('/gestor/')) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.replace(/^\/gestor/, '/pro')
+    return NextResponse.redirect(url, 301)
+  }
+
   // Rate limiting
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
   const rl = checkRateLimit(ip, pathname, method)
@@ -89,8 +96,8 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/login') ||
     pathname.startsWith('/consultor/login') ||
     pathname.startsWith('/consultor/otp') ||
-    pathname.startsWith('/gestor/login') ||
-    pathname.startsWith('/gestor/otp') ||
+    pathname.startsWith('/pro/login') ||
+    pathname.startsWith('/pro/otp') ||
     pathname.startsWith('/cadastro') ||
     pathname.startsWith('/captacao') ||
     pathname.startsWith('/recuperar-senha') ||

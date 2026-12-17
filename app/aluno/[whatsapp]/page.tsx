@@ -168,7 +168,7 @@ export default async function AlunoHomePage({ params, searchParams }: { params: 
 
  // Fase 3: plano PRO lido direto de alunos; redireciona para painel gestor
  const ehPrAtivo = aluno?.plano === 'pro' && aluno?.status_assinatura === 'ativo'
- if (ehPrAtivo && !isAdminPreview) redirect('/gestor')
+ if (ehPrAtivo && !isAdminPreview) redirect('/pro')
 
  const freeMaxModulos = parseInt(String(parseJsonbValue(certMap['free_max_modulos'], 0))) || 0
  const limiteIndicacoes = parseInt(String(parseJsonbValue(certMap['pros_gratuito_limite'], 20))) || 20

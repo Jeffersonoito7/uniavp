@@ -51,7 +51,7 @@ export default function CpfAlertPopup({ alunoId, tipo }: Props) {
     }
     setSalvando(true)
     try {
-      const url = tipo === 'gestor' ? '/api/gestor/perfil' : '/api/perfil'
+      const url = tipo === 'gestor' ? '/api/pro/perfil' : '/api/perfil'
       const body = tipo === 'gestor'
         ? { cpf }
         : { aluno_id: alunoId, cpf }

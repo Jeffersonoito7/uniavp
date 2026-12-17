@@ -202,8 +202,20 @@ export default function AlunosCliente({ alunos: alunosIniciais }: { alunos: Alun
     return buscaOk && planoOk && statusOk
   })
 
+  const totalPro = alunos.filter(a => a.plano === 'PRO').length
+  const totalFree = alunos.filter(a => a.plano === 'Free').length
+
   return (
     <>
+      <div style={{ marginBottom: 24 }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>Alunos</h1>
+        <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>
+          {busca
+            ? `${filtrados.length} resultado(s) para "${busca}"`
+            : `${alunos.length} alunos: ${totalPro} PRO / ${totalFree} Free`}
+        </p>
+      </div>
+
       {/* Modal Editar */}
       {editando && (
         <div

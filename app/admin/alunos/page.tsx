@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
 import AlunosCliente from './AlunosCliente'
 
-export default async function AlunosPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function AlunosPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/entrar?p=adm')
@@ -65,30 +65,10 @@ export default async function AlunosPage({ searchParams }: { searchParams: Promi
     }
   })
 
-  const totalPro = alunos.filter(a => a.plano === 'PRO').length
-  const totalFree = alunos.filter(a => a.plano === 'Free').length
-
-  const sp = await searchParams
-  const q = (sp?.q ?? '').toLowerCase().trim()
-  const filtrados = q
-    ? alunos.filter(a =>
-        a.nome.toLowerCase().includes(q) ||
-        a.whatsapp.includes(q) ||
-        a.email.toLowerCase().includes(q) ||
-        (a.cpf ?? '').replace(/\D/g, '').includes(q.replace(/\D/g, ''))
-      )
-    : alunos
-
   return (
     <>
-      <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--avp-text)' }}>Alunos</h1>
-        <p style={{ color: 'var(--avp-text-dim)', fontSize: 14, marginTop: 4 }}>
-          {q ? `${filtrados.length} resultado(s) para "${sp?.q}"` : `${alunos.length} alunos: ${totalPro} PRO / ${totalFree} Free`}
-        </p>
-      </div>
       <Suspense fallback={null}>
-        <AlunosCliente alunos={filtrados} />
+        <AlunosCliente alunos={alunos} />
       </Suspense>
     </>
   )

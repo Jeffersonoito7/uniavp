@@ -42,7 +42,7 @@ export default function IndicadorPopup({ entityId, entityWhatsapp, tipo }: Props
     }
     setSalvando(true)
     try {
-      const endpoint = tipo === 'gestor' ? '/api/gestor/indicador' : '/api/perfil'
+      const endpoint = tipo === 'gestor' ? '/api/pro/indicador' : '/api/perfil'
       const body = tipo === 'gestor'
         ? { gestor_id: entityId, indicador_whatsapp: digits }
         : { aluno_id: entityId, indicador_whatsapp: digits }
