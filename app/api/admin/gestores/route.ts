@@ -28,8 +28,9 @@ export async function POST(request: NextRequest) {
 
   if (authError?.message?.toLowerCase().includes('already')) {
     // Email já existe em auth.users — tenta reutilizar
+    // shortcut: listUsers não pagina além de 1000; migrar para getUserByEmail quando disponível no SDK
     const { data: list } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
-    const existing = list?.users?.find(u => u.email === email)
+    const existing = list?.users?.find(u => u.email === email) ?? null
     if (!existing) {
       return NextResponse.json({ error: 'Email já cadastrado' }, { status: 400 })
     }

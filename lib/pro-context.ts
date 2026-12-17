@@ -60,7 +60,7 @@ export async function getProByUserId(
  *  com filtro por user_id confirmado no banco, então um JWT adulterado
  *  simplesmente não encontraria registro.
  */
-function decodeJwtPayload(token: string): { sub?: string; email?: string } | null {
+function decodeJwtPayload(token: string): { sub?: string; email?: string; exp?: number } | null {
   try {
     const part = token.split('.')[1]
     if (!part) return null
@@ -99,7 +99,7 @@ export async function autenticarPro(
   }
   if (!accessToken) return null
   const payload = decodeJwtPayload(accessToken)
-  if (!payload?.sub) return null
+  if (!payload?.sub || (payload.exp && payload.exp < Date.now() / 1000)) return null
   const user = { id: payload.sub, email: payload.email }
   const admin = createServiceRoleClient()
   const gestor = await getProByUserId(user.id, admin)

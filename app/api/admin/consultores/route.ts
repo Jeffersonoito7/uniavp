@@ -99,6 +99,7 @@ export async function PUT(req: NextRequest) {
       const emailBusca = (dadosAnteriores?.email as string | undefined) ?? aluno.email
       let authEncontrado: string | null = null
       if (emailBusca) {
+        // shortcut: listUsers não pagina além de 1000; migrar para getUserByEmail quando disponível no SDK
         const { data: lista } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
         authEncontrado = lista?.users?.find(u => u.email === emailBusca)?.id ?? null
       }
@@ -170,6 +171,7 @@ export async function DELETE(req: NextRequest) {
   if (aluno?.user_id) {
     await adminClient.auth.admin.deleteUser(aluno.user_id).catch(() => {})
   } else if (aluno?.email) {
+    // shortcut: listUsers não pagina além de 1000; migrar para getUserByEmail quando disponível no SDK
     const { data: lista } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
     const found = lista?.users?.find(u => u.email === aluno.email)
     if (found) await adminClient.auth.admin.deleteUser(found.id).catch(() => {})
