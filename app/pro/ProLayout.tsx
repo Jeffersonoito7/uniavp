@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { Users, Calendar, Smartphone, Menu, X, ChevronLeft, ChevronRight, LayoutDashboard, BookOpen, Palette, UserCircle, Video, BarChart2 } from 'lucide-react'
 import SupportChat from '@/app/components/SupportChat'
@@ -83,25 +83,6 @@ export default function ProLayout({
  </button>
  )
 
- const audioCtxRef = useRef<AudioContext | null>(null)
- function playHover() {
- try {
- if (!audioCtxRef.current) audioCtxRef.current = new AudioContext()
- const ctx = audioCtxRef.current
- if (ctx.state === 'suspended') ctx.resume()
- const osc = ctx.createOscillator()
- const gain = ctx.createGain()
- osc.connect(gain)
- gain.connect(ctx.destination)
- osc.type = 'sine'
- osc.frequency.setValueAtTime(880, ctx.currentTime)
- osc.frequency.exponentialRampToValueAtTime(550, ctx.currentTime + 0.06)
- gain.gain.setValueAtTime(0.05, ctx.currentTime)
- gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08)
- osc.start(ctx.currentTime)
- osc.stop(ctx.currentTime + 0.08)
- } catch { /* AudioContext indisponível */ }
- }
 
  const sidebarW = colapsada ? 56 : 220
  const hoverCSS = `
@@ -186,7 +167,7 @@ export default function ProLayout({
  const ativo = aba === item.id
  return (
  <button key={item.id} onClick={() => handleNav(item.id)}
- onMouseEnter={() => playHover()}
+
  className={ativo ? 'pro-nav-active' : 'pro-nav-item'}
  title={colapsada && !isMobile ? item.label : undefined}
  style={{
