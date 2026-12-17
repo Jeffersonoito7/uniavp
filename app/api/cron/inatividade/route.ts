@@ -35,20 +35,14 @@ export async function GET(req: NextRequest) {
       return instanciaCache.get(key) ?? null
     }
 
+    // Busca todos os alunos ativos com ultimo_estudo_em — 1 query batch em vez de N queries de progresso
     const { data: alunos } = await adminClient.from('alunos')
-      .select('id, nome, whatsapp, gestor_nome, gestor_whatsapp, status, created_at, tenant_id')
+      .select('id, nome, whatsapp, gestor_nome, gestor_whatsapp, status, created_at, tenant_id, ultimo_estudo_em')
       .eq('status', 'ativo')
 
     for (const aluno of alunos ?? []) {
-      const { data: ultimoProgresso } = await adminClient.from('progresso')
-        .select('created_at')
-        .eq('aluno_id', aluno.id)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle()
-
-      const dataRef = ultimoProgresso
-        ? new Date(ultimoProgresso.created_at ?? agora)
+      const dataRef = aluno.ultimo_estudo_em
+        ? new Date(aluno.ultimo_estudo_em)
         : new Date(aluno.created_at ?? agora)
 
       const dias = Math.floor((agora.getTime() - dataRef.getTime()) / 86400000)

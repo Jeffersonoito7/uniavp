@@ -68,8 +68,8 @@ export async function GET() {
   const tenantsSemInstancia = [...porTenant.values()].filter(e => e.comInstancia === 0).length
 
   // ── Estimativa de tempo dos crons ────────────────────────────────
-  // Cada aluno = ~50ms de query + processamento no cron de inatividade
-  const MS_POR_ALUNO = 50
+  // Cron de inatividade usa batch: 1 query fixa + ~0.5ms de CPU por aluno
+  const MS_POR_ALUNO = 0.5
   const LIMITE_VERCEL_MS = 60000
   const cronInativMs = (totalAlunos ?? 0) * MS_POR_ALUNO
   const cronInativPerc = Math.min(100, Math.round(cronInativMs / LIMITE_VERCEL_MS * 100))
