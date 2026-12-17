@@ -15,6 +15,8 @@ const RL_RULES: { match: (p: string, m: string) => boolean; max: number; windowM
 
 function checkRateLimit(ip: string, pathname: string, method: string): { blocked: boolean; retryAfter?: number } {
   const now = Date.now()
+  // Limpa entradas expiradas para evitar crescimento ilimitado do Map (bots, IPs rotativos)
+  for (const [k, v] of RL_STORE) { if (now - v[1] > 3_600_000) RL_STORE.delete(k) }
   for (const rule of RL_RULES) {
     if (!rule.match(pathname, method)) continue
     const key = `${ip}:${pathname}`
@@ -77,8 +79,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301)
   }
 
-  // Rate limiting
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  // Rate limiting — usa x-real-ip (injetado pelo Nginx com $remote_addr, não spoofável pelo cliente)
+  const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
   const rl = checkRateLimit(ip, pathname, method)
   if (rl.blocked) {
     return new NextResponse(JSON.stringify({ error: 'Too Many Requests' }), {
