@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
       await admin.from('gestores')
         .update({ status_assinatura: 'free', plano_vencimento: null })
         .eq('id', g.gestor_id)
-      try { await admin.from('alunos').update({ plano: 'free', status_assinatura: 'free', plano_vencimento: null }).eq('whatsapp', g.whatsapp) } catch {}
+      try { await admin.from('alunos').update({ plano: 'free', status_assinatura: 'free', plano_vencimento: null }).eq('gestor_id', g.gestor_id) } catch {}
 
       await enviarWhatsApp(g.whatsapp,
         await getMensagem('pro_suspenso', varsGestor, admin, g.tenant_id), instancia)
@@ -117,19 +117,26 @@ export async function GET(req: NextRequest) {
     .eq('ativo', true)
     .in('status_assinatura', ['free', 'suspenso'])
 
-  let reativadosPorPagamento = 0
-  for (const g of gestoresComPagamentoPendente ?? []) {
-    try {
-      // Pega o pagamento mais recente com pago_em preenchido
-      const { data: pagamento } = await admin.from('gestor_pagamentos')
-        .select('id, plano_meses, pago_em')
-        .eq('gestor_id', g.id)
+  // Busca todos os pagamentos pago dos gestores suspensos em uma única query (evita N+1)
+  const gestorIdsSuspensos = (gestoresComPagamentoPendente ?? []).map((g: any) => g.id)
+  const { data: todosPagamentos } = gestorIdsSuspensos.length > 0
+    ? await admin.from('gestor_pagamentos')
+        .select('gestor_id, plano_meses, pago_em')
+        .in('gestor_id', gestorIdsSuspensos)
         .eq('status', 'pago')
         .not('pago_em', 'is', null)
         .order('pago_em', { ascending: false })
-        .limit(1)
-        .maybeSingle()
+    : { data: [] as any[] }
+  // Map gestor_id -> pagamento mais recente (array já ordenado por pago_em desc)
+  const pagMap = new Map<string, { plano_meses: number; pago_em: string }>()
+  for (const p of todosPagamentos ?? []) {
+    if (!pagMap.has(p.gestor_id)) pagMap.set(p.gestor_id, p)
+  }
 
+  let reativadosPorPagamento = 0
+  for (const g of gestoresComPagamentoPendente ?? []) {
+    try {
+      const pagamento = pagMap.get(g.id) ?? null
       if (!pagamento) continue
 
       // Verifica se o período do plano ainda está vigente
@@ -148,8 +155,8 @@ export async function GET(req: NextRequest) {
 
       if (updErr) continue
 
-      // Dupla escrita: espelha reativação PRO em alunos
-      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: venc }).eq('whatsapp', g.whatsapp) } catch {}
+      // Dupla escrita: espelha reativação PRO em alunos (filtra por gestor_id, não por whatsapp)
+      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: venc }).eq('gestor_id', g.id) } catch {}
 
       const instancia = await instanciaDo(g.tenant_id)
       const appUrl2 = await getAppUrl(g.tenant_id)
@@ -177,8 +184,8 @@ export async function GET(req: NextRequest) {
         .update({ ativo: true, status_assinatura: 'ativo', plano_vencimento: vencimento })
         .eq('id', g.id)
 
-      // Dupla escrita: espelha reativação gratuita PRO em alunos
-      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('whatsapp', g.whatsapp) } catch {}
+      // Dupla escrita: espelha reativação gratuita PRO em alunos (filtra por gestor_id, não por whatsapp)
+      try { await admin.from('alunos').update({ plano: 'pro', status_assinatura: 'ativo', plano_vencimento: vencimento }).eq('gestor_id', g.id) } catch {}
 
       const instancia = await instanciaDo(g.tenant_id)
       await enviarWhatsApp(g.whatsapp,
