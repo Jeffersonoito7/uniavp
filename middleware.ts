@@ -53,9 +53,10 @@ async function updateSession(request: NextRequest): Promise<{ response: NextResp
     }
   )
 
-  // getUser() valida o JWT e renova o access_token se necessário
-  const { data: { user } } = await supabase.auth.getUser()
-  return { response, hasUser: !!user }
+  // getSession() decodifica o JWT localmente sem chamada de rede
+  // (evita o hang que getUser() causa ao tentar renovar token expirado)
+  const { data: { session } } = await supabase.auth.getSession()
+  return { response, hasUser: !!session?.user }
 }
 
 

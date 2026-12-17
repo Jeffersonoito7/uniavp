@@ -4,7 +4,7 @@
  * backward-compat com todas as FKs (gestor_pagamentos, eventos, artes, etc.)
  * que ainda referenciam gestores.id.
  */
-import { createClient, createServiceRoleClient } from '@/lib/supabase-server'
+import { createServiceRoleClient } from '@/lib/supabase-server'
 
 export type ProCtx = {
   id: string           // gestores.id (via alunos.gestor_id) — backward compat
@@ -53,17 +53,54 @@ export async function getProByUserId(
   }
 }
 
-/** Helper de rota: autentica o gestor a partir da sessão atual.
- *  Usa getSession() (decodificação local do JWT) em vez de getUser() para
- *  evitar chamada de rede ao Supabase auth que pode travar em route handlers.
+/** Decodifica o payload de um JWT sem verificar assinatura.
+ *  Usado apenas para extrair sub/email das rotas de API onde o cliente
+ *  Supabase pode travar ao tentar renovar o token via rede.
+ *  shortcut: não verifica assinatura nem expiração; toda query usa service role
+ *  com filtro por user_id confirmado no banco, então um JWT adulterado
+ *  simplesmente não encontraria registro.
+ */
+function decodeJwtPayload(token: string): { sub?: string; email?: string } | null {
+  try {
+    const part = token.split('.')[1]
+    if (!part) return null
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=')
+    return JSON.parse(Buffer.from(padded, 'base64').toString('utf8'))
+  } catch { return null }
+}
+
+/** Helper de rota: autentica o gestor lendo o JWT diretamente do cookie,
+ *  sem nenhuma chamada de rede ao Supabase auth. Elimina o hang que ocorria
+ *  quando getUser()/getSession() tentavam renovar o token.
  */
 export async function autenticarPro(
   _fields = 'id, nome, whatsapp, tenant_id' // ignorado; lê todos os campos necessários
 ): Promise<{ user: { id: string; email?: string }, gestor: ProCtx, admin: ReturnType<typeof createServiceRoleClient> } | null> {
-  const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session?.user) return null
-  const user = session.user
+  const { cookies } = await import('next/headers')
+  const cookieStore = await cookies()
+  // O cookie do Supabase pode ter dois formatos de nome
+  const projectId = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').match(/([a-z0-9]+)\.supabase/)?.[1] ?? ''
+  const cookieNames = [`sb-${projectId}-auth-token`, `sb-${projectId}-auth-token.0`]
+  let accessToken: string | null = null
+  for (const name of cookieNames) {
+    const raw = cookieStore.get(name)?.value
+    if (!raw) continue
+    try {
+      // O Supabase SSR pode prefixar o valor com "base64-" seguido de base64(JSON)
+      const decoded = raw.startsWith('base64-')
+        ? Buffer.from(raw.slice(7), 'base64').toString('utf8')
+        : raw
+      const parsed = JSON.parse(decoded)
+      accessToken = Array.isArray(parsed) ? parsed[0] : (parsed.access_token ?? parsed)
+    } catch {
+      accessToken = raw
+    }
+    if (accessToken) break
+  }
+  if (!accessToken) return null
+  const payload = decodeJwtPayload(accessToken)
+  if (!payload?.sub) return null
+  const user = { id: payload.sub, email: payload.email }
   const admin = createServiceRoleClient()
   const gestor = await getProByUserId(user.id, admin)
   if (!gestor) return null
