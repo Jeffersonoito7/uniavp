@@ -53,13 +53,17 @@ export async function getProByUserId(
   }
 }
 
-/** Helper de rota: autentica o gestor a partir da sessão atual. */
+/** Helper de rota: autentica o gestor a partir da sessão atual.
+ *  Usa getSession() (decodificação local do JWT) em vez de getUser() para
+ *  evitar chamada de rede ao Supabase auth que pode travar em route handlers.
+ */
 export async function autenticarPro(
   _fields = 'id, nome, whatsapp, tenant_id' // ignorado; lê todos os campos necessários
 ): Promise<{ user: { id: string; email?: string }, gestor: ProCtx, admin: ReturnType<typeof createServiceRoleClient> } | null> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return null
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session?.user) return null
+  const user = session.user
   const admin = createServiceRoleClient()
   const gestor = await getProByUserId(user.id, admin)
   if (!gestor) return null
