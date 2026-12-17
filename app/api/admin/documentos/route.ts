@@ -14,8 +14,9 @@ async function verificarAdmin(req: NextRequest) {
   return ctx ? adminClient : null
 }
 
-export async function GET() {
-  const adminClient = createServiceRoleClient()
+export async function GET(req: NextRequest) {
+  const adminClient = await verificarAdmin(req)
+  if (!adminClient) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
   const { data } = await adminClient.from('documentos_painel')
     .select('*')
     .order('ordem', { ascending: true })

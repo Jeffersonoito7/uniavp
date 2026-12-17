@@ -34,10 +34,6 @@ const nextConfig = {
 
   async rewrites() {
     return [
-      // ── UNIAVP PRO (antes /gestor) ──────────────────────────────
-      { source: '/pro',               destination: '/gestor' },
-      { source: '/pro/:path*',        destination: '/gestor/:path*' },
-
       // ── UNIAVP FREE (antes /aluno) ──────────────────────────────
       { source: '/free/:whatsapp',        destination: '/aluno/:whatsapp' },
       { source: '/free/:whatsapp/:path*', destination: '/aluno/:whatsapp/:path*' },

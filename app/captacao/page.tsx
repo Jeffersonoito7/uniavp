@@ -65,7 +65,9 @@ export default async function CaptacaoPage({ searchParams }: { searchParams?: { 
  if (ref && tenantId) {
    const { data: gestorRef } = await (adminClient.from('alunos') as any)
      .select('meta_pixel_id').eq('whatsapp', ref).eq('tenant_id', tenantId).eq('plano', 'pro').maybeSingle()
-   gestorPixelId = (gestorRef as any)?.meta_pixel_id || null
+   const rawPixelId = (gestorRef as any)?.meta_pixel_id || null
+  // Aceita apenas dígitos: evita XSS via dangerouslySetInnerHTML
+  gestorPixelId = rawPixelId && /^\d+$/.test(rawPixelId) ? rawPixelId : null
  }
 
  return (

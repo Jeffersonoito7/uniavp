@@ -15,12 +15,14 @@ export async function POST(req: NextRequest) {
   const ctx = await getAdminContext(user.id, adminClient)
   if (!ctx) return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
 
+  const ALLOWED_BUCKETS = ['artes', 'avatares', 'capas', 'documentos-painel']
   const formData = await req.formData()
   const file = formData.get('file') as File
   const bucket = (formData.get('bucket') as string) || 'artes'
   const path = formData.get('path') as string
 
   if (!file || !path) return NextResponse.json({ error: 'Arquivo ou caminho ausente' }, { status: 400 })
+  if (!ALLOWED_BUCKETS.includes(bucket)) return NextResponse.json({ error: 'Bucket não permitido' }, { status: 400 })
 
   const arrayBuffer = await file.arrayBuffer()
   const buffer = Buffer.from(arrayBuffer)
