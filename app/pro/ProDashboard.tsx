@@ -406,16 +406,21 @@ export default function ProDashboard({
 
  async function carregarAulas() {
  if (aulasCarregadas) return
- const res = await fetch('/api/pro/aulas')
- const data = await res.json()
- const mods = (data.modulos ?? []) as { id: string; titulo: string; ordem: number; capa_url?: string | null }[]
- const auls = (data.aulas ?? []) as AulaGestor[]
- const agrupado = mods.map(m => ({
- ...m,
- aulas: auls.filter(a => a.modulo_id === m.id).sort((a, b) => a.ordem - b.ordem),
- }))
- setModulosAulas(agrupado)
- setAulasCarregadas(true)
+ try {
+   const res = await fetch('/api/pro/aulas')
+   const data = await res.json()
+   const mods = (data.modulos ?? []) as { id: string; titulo: string; ordem: number; capa_url?: string | null }[]
+   const auls = (data.aulas ?? []) as AulaGestor[]
+   const agrupado = mods.map(m => ({
+     ...m,
+     aulas: auls.filter(a => a.modulo_id === m.id).sort((a, b) => a.ordem - b.ordem),
+   }))
+   setModulosAulas(agrupado)
+ } catch {
+   // silently ignore; tela sai do loading mesmo sem dados
+ } finally {
+   setAulasCarregadas(true)
+ }
  }
 
  async function salvarEvento(e: React.FormEvent) {
@@ -446,14 +451,15 @@ export default function ProDashboard({
 
  async function carregarAulasVivo() {
  if (aulasVivoCarregadas) return
-  const res = await fetch(`/api/aulas-ao-vivo?modo=gestor&pro_id=${gestor.id}`)
- if (res.ok) {
- const data = await res.json()
- // Defensivo: só aceita array (a API pode responder {error} em alguns caminhos).
- setAulasVivo(Array.isArray(data) ? data : [])
- }
+ try {
+   const res = await fetch(`/api/aulas-ao-vivo?modo=gestor&pro_id=${gestor.id}`)
+   if (res.ok) {
+     const data = await res.json()
+     // Defensivo: só aceita array (a API pode responder {error} em alguns caminhos).
+     setAulasVivo(Array.isArray(data) ? data : [])
+   }
+ } catch { /* silently ignore */ }
  setAulasVivoCarregadas(true)
-
  }
 
  async function criarAulaVivo(e: React.FormEvent) {
