@@ -1,4 +1,5 @@
 import { getSiteConfig } from '@/lib/site-config'
+import { getTenantId } from '@/lib/tenant'
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { headers } from 'next/headers'
 import { Users, BarChart2, Link2, Image as ImageIcon, MessageCircle, BookOpen, Award, Bell, Gift, Zap, Check } from 'lucide-react'
@@ -25,8 +26,11 @@ export default async function PlanoProPage() {
  const config = await getSiteConfig(host)
  const admin = createServiceRoleClient()
 
- const { data: valorCfg } = await admin.from('configuracoes')
- .select('valor').eq('chave', 'plano_pro_valor').maybeSingle()
+ const tenantId = await getTenantId(host)
+ const valorQuery = admin.from('configuracoes').select('valor').eq('chave', 'plano_pro_valor')
+ if (tenantId) valorQuery.eq('tenant_id', tenantId)
+ else valorQuery.is('tenant_id', null)
+ const { data: valorCfg } = await valorQuery.maybeSingle()
  const valorPro = Math.max(1, parseFloat(String(valorCfg?.valor ?? '').replace(/"/g, '')) || 97)
 
  const { count: totalPros } = await (admin.from('alunos') as any)
