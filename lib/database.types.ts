@@ -533,6 +533,14 @@ export type Database = {
           pix_txid: string | null
           gestor_origem_id: string | null
           gestor_id: string | null
+          whatsapp_instancia: string | null
+          trial_expira_em: string | null
+          indicado_por_aluno_id: string | null
+          painel_gestao: boolean | null
+          meta_pixel_id: string | null
+          termos_aceitos_em: string | null
+          ultimo_acesso_em: string | null
+          nivel: string | null
         }
         Insert: {
           bio?: string | null
@@ -567,6 +575,14 @@ export type Database = {
           user_id?: string | null
           whatsapp: string
           whatsapp_validado?: boolean | null
+          whatsapp_instancia?: string | null
+          trial_expira_em?: string | null
+          indicado_por_aluno_id?: string | null
+          painel_gestao?: boolean | null
+          meta_pixel_id?: string | null
+          termos_aceitos_em?: string | null
+          ultimo_acesso_em?: string | null
+          nivel?: string | null
         }
         Update: {
           bio?: string | null
@@ -601,6 +617,14 @@ export type Database = {
           user_id?: string | null
           whatsapp?: string
           whatsapp_validado?: boolean | null
+          whatsapp_instancia?: string | null
+          trial_expira_em?: string | null
+          indicado_por_aluno_id?: string | null
+          painel_gestao?: boolean | null
+          meta_pixel_id?: string | null
+          termos_aceitos_em?: string | null
+          ultimo_acesso_em?: string | null
+          nivel?: string | null
         }
         Relationships: [
           {

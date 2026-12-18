@@ -15,7 +15,7 @@ export default async function VerProPage() {
  ])
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
 
- const { data: gestores } = await (adminClient.from('alunos') as any)
+ const { data: gestores } = await adminClient.from('alunos')
  .select('gestor_id, nome, whatsapp, email, plano')
  .eq('plano', 'pro')
  .order('nome')

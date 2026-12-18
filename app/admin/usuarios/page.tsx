@@ -19,7 +19,7 @@ export default async function UsuariosPage() {
  adminClient.from('alunos')
  .select('id, nome, whatsapp, email, status, created_at, gestor_nome, gestor_whatsapp, user_id, indicador:indicadores(whatsapp, nome)')
  .order('created_at', { ascending: false }),
- (adminClient.from('alunos') as any)
+ adminClient.from('alunos')
  .select('gestor_id, nome, email, whatsapp, plano, created_at, user_id')
  .eq('plano', 'pro')
  .order('created_at', { ascending: false }),

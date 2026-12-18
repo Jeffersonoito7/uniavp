@@ -16,7 +16,8 @@ import { verificarContratoObrigatorio } from '@/lib/contrato-obrigatorio'
 
 export default async function GestorPage({ searchParams }: { searchParams?: { preview?: string; wpp?: string } }) {
  const supabase = await createClient()
- const { data: { user } } = await supabase.auth.getUser()
+ const { data: { session } } = await supabase.auth.getSession()
+ const user = session?.user ?? null
  if (!user) redirect('/entrar?p=pro')
 
  const adminClient = createServiceRoleClient()
@@ -32,22 +33,19 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  isAdminPreview = !!(adminRec || superRec)
  }
 
- const { data: gestor } = await (adminClient.from('gestores') as any)
-  .select('id, nome, email, whatsapp, foto_perfil, status_assinatura, trial_expira_em, plano_vencimento, tenant_id, indicado_por_gestor_id, link_externo, cpf, ativo, painel_gestao, meta_pixel_id')
+ const { data: gestor } = await adminClient.from('alunos')
+  .select('id, nome, email, whatsapp, foto_perfil, status_assinatura, trial_expira_em, plano_vencimento, plano, tenant_id, indicado_por_aluno_id, link_externo, cpf, painel_gestao, meta_pixel_id')
  .eq(isAdminPreview ? 'whatsapp' : 'user_id', isAdminPreview ? searchParams!.wpp! : user.id)
  .maybeSingle()
  if (!gestor) redirect(isAdminPreview ? '/admin/ver-pro' : '/entrar?p=pro')
 
 
- const gestorSemCpf = !(gestor as any).cpf
+ const gestorSemCpf = !gestor.cpf
 
  // Se trial sem data de expiração → auto-concede 7 dias (bug da migration DEFAULT)
  if (!isAdminPreview && gestor.status_assinatura === 'trial' && !gestor.trial_expira_em) {
  const trialExpira = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
- await adminClient.from('gestores')
- .update({ trial_expira_em: trialExpira })
- .eq('id', gestor.id)
- try { await (adminClient.from('alunos') as any).update({ trial_expira_em: trialExpira }).eq('whatsapp', gestor.whatsapp) } catch {}
+ await adminClient.from('alunos').update({ trial_expira_em: trialExpira }).eq('id', gestor.id)
  gestor.trial_expira_em = trialExpira
  }
 
@@ -63,9 +61,8 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
 
  // Back-fill defensivo: se o acesso é válido mas o flag `ativo` ficou
  // dessincronizado (false), corrige na origem para não repetir a inconsistência.
- if (!isAdminPreview && (trialAtivo || planoAtivo) && (gestor as any).ativo === false) {
-   await adminClient.from('gestores').update({ ativo: true }).eq('id', gestor.id)
-   try { await adminClient.from('alunos').update({ plano: 'pro' }).eq('user_id', user.id) } catch {}
+ if (!isAdminPreview && (trialAtivo || planoAtivo) && gestor.plano !== 'pro') {
+   await adminClient.from('alunos').update({ plano: 'pro' }).eq('id', gestor.id)
  }
 
 
@@ -168,17 +165,17 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  const { count: totalIndicados } = await adminClient.from('alunos')
    .select('id', { count: 'exact', head: true })
    .eq('gestor_whatsapp', gestor.whatsapp)
-   .eq('tenant_id', gestor.tenant_id)
- const { count: prosViaLink } = await (adminClient.from('alunos') as any)
+   .eq('tenant_id', gestor.tenant_id ?? '')
+ const { count: prosViaLink } = await adminClient.from('alunos')
    .select('id', { count: 'exact', head: true })
-   .eq('indicado_por_gestor_id', gestor.id)
-   .eq('tenant_id', gestor.tenant_id)
+   .eq('indicado_por_aluno_id', gestor.id)
+   .eq('tenant_id', gestor.tenant_id ?? '')
 
  // PROs ativos indicados por este gestor (para o benefício de PRO gratuito)
  const [{ count: prosIndicados }, limiteProGratuito] = await Promise.all([
- (adminClient.from('alunos') as any)
+ adminClient.from('alunos')
  .select('id', { count: 'exact', head: true })
- .eq('indicado_por_gestor_id', gestor.id)
+ .eq('indicado_por_aluno_id', gestor.id)
  .eq('plano', 'pro')
  .eq('status_assinatura', 'ativo'),
  getLimitePROGratuito(adminClient, gestor.tenant_id),
@@ -190,7 +187,7 @@ export default async function GestorPage({ searchParams }: { searchParams?: { pr
  {!isAdminPreview && gestorSemCpf && (
  <CpfAlertPopup tipo="gestor" />
  )}
- {!isAdminPreview && !gestor.indicado_por_gestor_id && (
+ {!isAdminPreview && !gestor.indicado_por_aluno_id && (
  <IndicadorPopup entityId={gestor.id} entityWhatsapp={gestor.whatsapp} tipo="gestor" />
  )}
  {isAdminPreview && (

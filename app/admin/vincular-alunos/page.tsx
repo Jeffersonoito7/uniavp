@@ -26,7 +26,7 @@ export default async function VincularAlunosPage() {
   const { data: semGestor } = await q
 
   // PROs disponiveis
-  let gq = (adminClient.from('alunos') as any)
+  let gq = adminClient.from('alunos')
     .select('gestor_id, nome, whatsapp, plano, status_assinatura')
     .eq('plano', 'pro')
     .order('nome')

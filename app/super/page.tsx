@@ -34,8 +34,8 @@ export default async function SuperPage() {
  ] = await Promise.all([
  adminClient.from('clientes').select('*').order('created_at'),
  adminClient.from('alunos').select('*', { count: 'exact', head: true }),
- (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').or(`trial_expira_em.is.null,trial_expira_em.lt.${agora}`),
- (adminClient.from('alunos') as any).select('id', { count: 'exact', head: true }).eq('plano', 'pro').gte('trial_expira_em', agora),
+ adminClient.from('alunos').select('id', { count: 'exact', head: true }).eq('plano', 'pro').or(`trial_expira_em.is.null,trial_expira_em.lt.${agora}`),
+ adminClient.from('alunos').select('id', { count: 'exact', head: true }).eq('plano', 'pro').gte('trial_expira_em', agora),
  adminClient.from('admins').select('*', { count: 'exact', head: true }),
  adminClient.from('modulos').select('*', { count: 'exact', head: true }),
  adminClient.from('aulas').select('*', { count: 'exact', head: true }),

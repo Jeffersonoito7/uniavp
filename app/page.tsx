@@ -28,7 +28,7 @@ export default async function HomePage() {
  .select('id').eq('user_id', user.id).eq('ativo', true).maybeSingle()
  if (adminRecord) redirect('/admin')
 
- const { data: aluno } = await (adminClient.from('alunos') as any)
+ const { data: aluno } = await adminClient.from('alunos')
  .select('whatsapp, plano, termos_aceitos_em, ultimo_acesso_em, tenant_id, created_at')
  .eq('user_id', user.id).maybeSingle() as { data: { whatsapp: string; plano: string; termos_aceitos_em: string | null; ultimo_acesso_em: string | null; tenant_id: string | null; created_at: string } | null }
 

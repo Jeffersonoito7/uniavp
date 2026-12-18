@@ -15,7 +15,7 @@ export default async function GestoresPage() {
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
  const tid = (adminRecord?.tenant_id ?? null) as string | null
 
- let q = (adminClient.from('alunos') as any)
+ let q = adminClient.from('alunos')
  .select('gestor_id, nome, email, whatsapp, plano, created_at, status_assinatura, plano_vencimento, trial_expira_em, cpf, painel_gestao')
  .eq('plano', 'pro')
  .order('created_at', { ascending: false })

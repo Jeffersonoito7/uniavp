@@ -18,7 +18,7 @@ export default async function BoletoAvulsoPage() {
   const tid = (adminRecord?.tenant_id ?? null) as string | null
 
   // Carrega alunos para o autocomplete (nome + cpf + whatsapp + email)
-  let qAlunos = (adminClient.from('alunos') as any)
+  let qAlunos = adminClient.from('alunos')
     .select('id, nome, cpf, whatsapp, email')
     .order('nome', { ascending: true })
     .limit(500)

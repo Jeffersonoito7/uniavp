@@ -35,13 +35,13 @@ export default async function AlunosPage() {
   }
 
   // PROs por email para enriquecer a lista de alunos
-  let prosQ = (adminClient.from('alunos') as any)
+  let prosQ = adminClient.from('alunos')
     .select('email, status_assinatura, plano_vencimento')
     .eq('plano', 'pro')
   if (tid) prosQ = prosQ.eq('tenant_id', tid)
   const { data: prosAtivos } = await prosQ
 
-  const gestoresPorEmail: Record<string, { status_assinatura: string; plano_vencimento: string | null }> = {}
+  const gestoresPorEmail: Record<string, { status_assinatura: string | null; plano_vencimento: string | null }> = {}
   for (const g of prosAtivos ?? []) {
     const key = (g.email as string ?? '').toLowerCase()
     if (key) gestoresPorEmail[key] = g

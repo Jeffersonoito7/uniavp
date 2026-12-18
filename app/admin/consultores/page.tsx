@@ -16,8 +16,8 @@ export default async function ConsultoresPage() {
  if (!adminRecord && !superRecord) redirect('/entrar?p=adm')
  const tid = (adminRecord?.tenant_id ?? null) as string | null
 
- let q = (adminClient.from('alunos') as any)
- .select('id, nome, whatsapp, email, status, created_at, user_id, gestor_nome, gestor_whatsapp, cpf, especialista, funil_estado, nivel, indicador:indicadores(nome, whatsapp)')
+ let q = adminClient.from('alunos')
+ .select('id, nome, whatsapp, email, status, created_at, user_id, gestor_nome, gestor_whatsapp, cpf, especialista, nivel, indicador:indicadores(nome, whatsapp)')
  .order('created_at', { ascending: false })
  if (tid) q = q.eq('tenant_id', tid)
 

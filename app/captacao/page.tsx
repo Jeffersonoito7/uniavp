@@ -63,7 +63,7 @@ export default async function CaptacaoPage({ searchParams }: { searchParams?: { 
  // Pixel do gestor indicador (dispara na página de captação dele)
  let gestorPixelId: string | null = null
  if (ref && tenantId) {
-   const { data: gestorRef } = await (adminClient.from('alunos') as any)
+   const { data: gestorRef } = await adminClient.from('alunos')
      .select('meta_pixel_id').eq('whatsapp', ref).eq('tenant_id', tenantId).eq('plano', 'pro').maybeSingle()
    const rawPixelId = (gestorRef as any)?.meta_pixel_id || null
   // Aceita apenas dígitos: evita XSS via dangerouslySetInnerHTML
