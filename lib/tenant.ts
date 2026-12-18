@@ -1,5 +1,6 @@
 import { createServiceRoleClient } from '@/lib/supabase-server'
 
+// shortcut: cache por processo; perde em multi-instancia. Upgradar para Upstash se escalar.
 const cache = new Map<string, { id: string; ts: number }>()
 const TTL = 60_000 // 1 minuto
 

@@ -1,6 +1,9 @@
 import { createServiceRoleClient } from './supabase-server'
 
 const CACHE_TTL = 300_000 // 5 minutos
+// shortcut: cache por processo; em multi-instancia cada worker tem cache proprio.
+// Impacto: config editada leva ate 5 min para propagar nas outras instancias.
+// Upgradar para Upstash (igual ao rate-limit.ts) se escalar horizontalmente.
 const cache = new Map<string, { valor: string | null; ts: number }>()
 
 /**

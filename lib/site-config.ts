@@ -1,6 +1,7 @@
 import { createServiceRoleClient } from '@/lib/supabase-server'
 import { getTenantId } from '@/lib/tenant'
 
+// shortcut: cache por processo; perde em multi-instancia. Upgradar para Upstash se escalar.
 const configCache = new Map<string, { config: SiteConfig; ts: number }>()
 const CACHE_TTL = 300_000 // 5 minutos
 
