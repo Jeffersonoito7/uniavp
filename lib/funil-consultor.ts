@@ -22,26 +22,28 @@ type AlunoFunil = {
 async function getConfig(chave: string, tenantId: string | null, adminClient: AdminClient): Promise<string | null> {
   // Tenta config do tenant primeiro
   if (tenantId) {
-    const { data } = await adminClient.from('configuracoes' as any)
+    const { data } = await adminClient.from('configuracoes')
       .select('valor')
       .eq('chave', chave)
       .eq('tenant_id', tenantId)
       .maybeSingle()
-    if ((data as any)?.valor != null) return JSON.parse(JSON.stringify((data as any).valor)).toString().replace(/^"|"$/g, '')
+    if (data?.valor != null) return JSON.parse(JSON.stringify(data.valor)).toString().replace(/^"|"$/g, '')
   }
   // Fallback global
-  const { data } = await adminClient.from('configuracoes' as any)
+  const { data } = await adminClient.from('configuracoes')
     .select('valor')
     .eq('chave', chave)
     .is('tenant_id', null)
     .maybeSingle()
-  const raw = (data as any)?.valor
+  const raw = data?.valor
   if (!raw) return null
   if (typeof raw === 'string') return raw.replace(/^"|"$/g, '')
   return String(raw)
 }
 
 async function getPerguntas(tenantId: string | null, adminClient: AdminClient): Promise<Pergunta[]> {
+  // shortcut: funil_perguntas não está no database.types.ts; remover cast quando migration for gerada
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let q = (adminClient.from('funil_perguntas' as any) as any)
     .select('id, ordem, texto, alternativas')
     .eq('ativa', true)
@@ -111,7 +113,7 @@ async function processarEstado1(
 
   if (sim.some(p => msg === p || msg.startsWith(p + ' '))) {
     const linkVideo = await getConfig('funil_video_pp', aluno.tenant_id, adminClient)
-    await (adminClient.from('alunos') as any).update({ funil_estado: 2 }).eq('id', aluno.id)
+    await adminClient.from('alunos').update({ funil_estado: 2 }).eq('id', aluno.id)
     await enviarWhatsApp(
       aluno.whatsapp,
       `Que otimo, ${aluno.nome.split(' ')[0]}! Estou feliz com sua decisao.\n\n` +
@@ -124,7 +126,7 @@ async function processarEstado1(
   }
 
   if (nao.some(p => msg === p || msg.startsWith(p + ' '))) {
-    await (adminClient.from('alunos') as any).update({ funil_estado: -1 }).eq('id', aluno.id)
+    await adminClient.from('alunos').update({ funil_estado: -1 }).eq('id', aluno.id)
     await enviarWhatsApp(
       aluno.whatsapp,
       `Tudo bem, ${aluno.nome.split(' ')[0]}! Se mudar de ideia e so me chamar. Sucesso!`,
@@ -157,7 +159,7 @@ async function processarEstado2(
       return
     }
 
-    await (adminClient.from('alunos') as any)
+    await adminClient.from('alunos')
       .update({ funil_estado: 3, funil_pergunta_atual: 0, funil_respostas: [] })
       .eq('id', aluno.id)
 
@@ -197,7 +199,7 @@ async function processarEstado3(
   const proxima = aluno.funil_pergunta_atual + 1
 
   if (proxima < perguntas.length) {
-    await (adminClient.from('alunos') as any)
+    await adminClient.from('alunos')
       .update({ funil_pergunta_atual: proxima, funil_respostas: respostas })
       .eq('id', aluno.id)
     await enviarWhatsApp(
@@ -219,7 +221,7 @@ async function processarEstado3(
   const notaCorteStr = await getConfig('funil_nota_corte', aluno.tenant_id, adminClient)
   const notaCorte = parseInt(notaCorteStr ?? '70', 10)
 
-  await (adminClient.from('alunos') as any)
+  await adminClient.from('alunos')
     .update({ funil_respostas: respostas, funil_nota_quiz: nota })
     .eq('id', aluno.id)
 
@@ -229,7 +231,7 @@ async function processarEstado3(
   }
 
   // Reprovado — reiniciar quiz
-  await (adminClient.from('alunos') as any)
+  await adminClient.from('alunos')
     .update({ funil_pergunta_atual: 0, funil_respostas: [] })
     .eq('id', aluno.id)
 
@@ -248,7 +250,7 @@ async function concluirFunil(
   adminClient: AdminClient,
 ) {
   const linkSouth = await getConfig('funil_link_south', aluno.tenant_id, adminClient)
-  await (adminClient.from('alunos') as any)
+  await adminClient.from('alunos')
     .update({ funil_estado: 4, funil_concluido_em: new Date().toISOString() })
     .eq('id', aluno.id)
   await enviarWhatsApp(
@@ -267,15 +269,15 @@ export async function iniciarFunil(
   instancia: string | null | undefined,
   adminClient: AdminClient,
 ): Promise<{ ok: boolean; erro?: string }> {
-  const { data: aluno } = await (adminClient.from('alunos') as any)
+  const { data: aluno } = await adminClient.from('alunos')
     .select('id, nome, whatsapp, tenant_id, funil_estado')
     .eq('id', alunoId)
-    .maybeSingle() as { data: { id: string; nome: string; whatsapp: string; tenant_id: string | null; funil_estado: number } | null }
+    .maybeSingle()
 
   if (!aluno) return { ok: false, erro: 'Consultor nao encontrado' }
   if (aluno.funil_estado === 4) return { ok: false, erro: 'Funil ja concluido para este consultor' }
 
-  await (adminClient.from('alunos') as any)
+  await adminClient.from('alunos')
     .update({ funil_estado: 1, funil_pergunta_atual: 0, funil_respostas: [], funil_iniciado_em: new Date().toISOString(), funil_nota_quiz: null, funil_concluido_em: null })
     .eq('id', alunoId)
 

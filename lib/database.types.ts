@@ -541,6 +541,12 @@ export type Database = {
           termos_aceitos_em: string | null
           ultimo_acesso_em: string | null
           nivel: string | null
+          funil_estado: number | null
+          funil_pergunta_atual: number | null
+          funil_respostas: number[] | null
+          funil_iniciado_em: string | null
+          funil_concluido_em: string | null
+          funil_nota_quiz: number | null
         }
         Insert: {
           bio?: string | null
@@ -583,6 +589,12 @@ export type Database = {
           termos_aceitos_em?: string | null
           ultimo_acesso_em?: string | null
           nivel?: string | null
+          funil_estado?: number | null
+          funil_pergunta_atual?: number | null
+          funil_respostas?: number[] | null
+          funil_iniciado_em?: string | null
+          funil_concluido_em?: string | null
+          funil_nota_quiz?: number | null
         }
         Update: {
           bio?: string | null
@@ -625,6 +637,12 @@ export type Database = {
           termos_aceitos_em?: string | null
           ultimo_acesso_em?: string | null
           nivel?: string | null
+          funil_estado?: number | null
+          funil_pergunta_atual?: number | null
+          funil_respostas?: number[] | null
+          funil_iniciado_em?: string | null
+          funil_concluido_em?: string | null
+          funil_nota_quiz?: number | null
         }
         Relationships: [
           {
