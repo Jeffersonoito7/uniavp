@@ -245,7 +245,7 @@ function EntrarForm() {
           .ep-mobile-banner{display:block;}
           .ep-main{padding:32px 20px 48px;}
           .ep-card{padding:28px 22px;}
-          .ep-logo{display:none!important;}
+          .ep-logo img{max-height:60px;width:auto;}
           .ep-wrap{max-width:100%;}
         }
         @media(max-width:480px){
