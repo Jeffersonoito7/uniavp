@@ -5,6 +5,7 @@ import { contarPROsAtivosIndicados, getLimitePROGratuito } from '@/lib/pros-indi
 import { reconciliarEquipeGestor } from '@/lib/pix-processor'
 import { captureException } from '@/lib/monitor'
 import { vencimentoMeses } from '@/lib/date-utils'
+import { getConfig } from '@/lib/get-config'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,10 +28,8 @@ export async function POST() {
   }
 
   // ── Modo de cobrança do tenant ────────────────────────────────────
-  const modoCfg = gestor.tenant_id
-    ? await adminClient.from('configuracoes').select('valor').eq('chave', 'pro_cobranca_modo').eq('tenant_id', gestor.tenant_id).maybeSingle()
-    : { data: null }
-  const modo = modoCfg.data?.valor ? String(modoCfg.data.valor).replace(/"/g, '') : 'individual'
+  const modoRaw = await getConfig('pro_cobranca_modo', gestor.tenant_id)
+  const modo = modoRaw ? modoRaw.replace(/"/g, '') : 'individual'
 
   if (modo === 'incluso') {
     const vencimento = vencimentoMeses(1)
@@ -72,11 +71,8 @@ export async function POST() {
   }
 
   // Lê valor configurado para o tenant (padrão 97)
-  const { data: valorCfg } = gestor.tenant_id
-    ? await adminClient.from('configuracoes').select('valor').eq('chave', 'plano_pro_valor').eq('tenant_id', gestor.tenant_id).maybeSingle()
-    : { data: null }
-  const valorStr = valorCfg?.valor ? String(valorCfg.valor).replace(/"/g, '') : ''
-  const valorParsed = parseFloat(valorStr)
+  const valorRaw = await getConfig('plano_pro_valor', gestor.tenant_id)
+  const valorParsed = parseFloat((valorRaw ?? '').replace(/"/g, ''))
   const valorPlano = isNaN(valorParsed) ? 97 : Math.max(1, valorParsed)
 
   // Gera vencimento: 3 dias a partir de hoje
@@ -142,16 +138,12 @@ export async function GET() {
     .limit(1)
     .maybeSingle()
 
-  const { data: valorCfgGet } = gestor.tenant_id
-    ? await adminClient.from('configuracoes').select('valor').eq('chave', 'plano_pro_valor').eq('tenant_id', gestor.tenant_id).maybeSingle()
-    : { data: null }
-  const valorParsedGet = parseFloat(String(valorCfgGet?.valor ?? '').replace(/"/g, ''))
+  const valorRawGet = await getConfig('plano_pro_valor', gestor.tenant_id)
+  const valorParsedGet = parseFloat((valorRawGet ?? '').replace(/"/g, ''))
   const valorPlanoGet = isNaN(valorParsedGet) ? 97 : Math.max(1, valorParsedGet)
 
-  const { data: modoCfgGet } = gestor.tenant_id
-    ? await adminClient.from('configuracoes').select('valor').eq('chave', 'pro_cobranca_modo').eq('tenant_id', gestor.tenant_id).maybeSingle()
-    : { data: null }
-  const modoCobranca = modoCfgGet?.valor ? String(modoCfgGet.valor).replace(/"/g, '') : 'individual'
+  const modoRawGet = await getConfig('pro_cobranca_modo', gestor.tenant_id)
+  const modoCobranca = modoRawGet ? modoRawGet.replace(/"/g, '') : 'individual'
 
   const [prosIndicados, limiteGratuito] = await Promise.all([
     contarPROsAtivosIndicados(gestor.id, gestor.whatsapp, adminClient),
