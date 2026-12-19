@@ -410,8 +410,8 @@ export default function ProDashboard({
    const ctrl = new AbortController()
    const tid = setTimeout(() => ctrl.abort(), 15000)
    const res = await fetch('/api/pro/aulas', { signal: ctrl.signal })
-   clearTimeout(tid)
    const data = await res.json()
+   clearTimeout(tid)
    const mods = (data.modulos ?? []) as { id: string; titulo: string; ordem: number; capa_url?: string | null }[]
    const auls = (data.aulas ?? []) as AulaGestor[]
    const agrupado = mods.map(m => ({
